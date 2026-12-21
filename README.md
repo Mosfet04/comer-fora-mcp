@@ -1,5 +1,7 @@
 # Comer Fora Parceiro: servidor MCP
 
+[![CI](https://github.com/Mosfet04/comer-fora-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Mosfet04/comer-fora-mcp/actions/workflows/ci.yml)
+
 Servidor MCP que responde regras e calcula o Giftback do Comer Fora para donos e gerentes de restaurante. Ele é consumido por um orquestrador de agentes, por streamable HTTP.
 
 **Todos os dados são fictícios** e foram criados para um case técnico. Nada aqui representa regra, taxa ou dado real do iFood.
@@ -156,6 +158,27 @@ O gate sai com 1 se Hit@3, MRR ou "vigente acima do revogado" ficarem abaixo do 
 O gate ignora o `.env` e o `COVERAGE_THRESHOLD` do ambiente: usa o limiar de cobertura de fábrica. Para rodar localmente: `python -m evals.gate_recuperacao --modos bm25 hybrid`. Se os números melhoraram, suba `ultimo` no YAML; baixar um piso exige dizer o motivo no mesmo commit.
 
 **Cache de embeddings versionado.** `evals/embeddings_cache/` tem um vetor por seção da base e por pergunta dos casos (131 vetores, 540 KB). Embeddings não são segredo. O cache usa a mesma classe e a mesma chave do servidor, mas o gate nunca chama a API: vetor ausente é erro. Quando uma seção de `kb/` ou uma pergunta de `casos.yaml` muda, o passo hybrid falha dizendo que o cache não cobre. A correção é local: `python -m evals.gate_recuperacao --atualizar-cache` (usa a chave do `.env`, aproveita o cache local, gera só o que falta e deixa no diretório apenas o que o eval usa), e o resultado entra no mesmo commit da mudança. O passo bm25 não depende do cache.
+
+**Checks obrigatórios na `main`.** `qualidade` e `gate-da-base` são checks obrigatórios para merge na `main` (proteção de branch do GitHub, ativa desde 21/12/2026; o plano gratuito de repositório público a permite). Duas ressalvas:
+
+- `enforce_admins` é uma opção à parte: desligada, o dono do repositório ainda pode dar push direto na `main` e contornar os checks; ligada, todo merge, inclusive o do dono, passa por PR com os dois checks verdes. O comando abaixo cria a regra com `false`; troque por `true` para valer também para o dono.
+- A regra mora nas configurações do GitHub, não no repositório. Para recriá-la:
+
+```bash
+gh api -X PUT repos/Mosfet04/comer-fora-mcp/branches/main/protection --input - <<'EOF'
+{"required_status_checks": {"strict": false, "contexts": ["qualidade", "gate-da-base"]},
+ "enforce_admins": false, "required_pull_request_reviews": null, "restrictions": null}
+EOF
+```
+
+**O gate reprova de verdade.** Primeira execução na `main`, com os dois jobs verdes: [run 50891161523](https://github.com/Mosfet04/comer-fora-mcp/actions/runs/50891161523). Para provar o contrário, o [PR #1](https://github.com/Mosfet04/comer-fora-mcp/pull/1) desligou de propósito a regra "vigente na frente do revogado" (`_priorizar_vigentes`) e foi fechado sem merge:
+
+| Job | Resultado no PR #1 |
+|---|---|
+| `gate-da-base` | reprovou: vigente acima do revogado 0,20 no bm25 (piso 1,00; casos C01, C03, C04 e C05) e MRR 0,757 (piso 0,793) |
+| `qualidade` | reprovou no `pytest`: `test_vigente_vem_antes_do_revogado_do_mesmo_assunto_sem_mover` |
+
+O GitHub marcou o PR como `BLOCKED` por causa dos dois checks. A regra tem duas redes: o teste unitário e o gate sobre a base real.
 
 O gate mede só o recuperador, nos 30 casos de recuperação. Ele não substitui o eval de resposta, que depende do agente e do juiz e fica fora da CI.
 
