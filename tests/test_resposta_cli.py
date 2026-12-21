@@ -209,3 +209,20 @@ def test_credencial_recusada_interrompe_com_codigo_2_sem_vazar_a_chave(
     assert codigo == 2
     assert "ORQ_RUN_KEY" in saida.err
     assert CHAVE not in saida.out + saida.err
+
+
+def test_rotulo_entra_no_nome_do_relatorio_e_dois_runs_do_mesmo_dia_coexistem(
+    ambiente: Orquestrador, tmp_path: Path
+) -> None:
+    assert rodar(["--no-judge", "--only", "C01", "--rotulo", "antes"]) == 0
+    assert rodar(["--no-judge", "--only", "C01", "--rotulo", "depois"]) == 0
+
+    nomes = sorted(p.name for p in (tmp_path / "resultados").glob("*.md"))
+    assert [n.rsplit("_", 1)[1] for n in nomes] == ["antes.md", "depois.md"]
+    assert all("_parcial_sem-juiz_" in n for n in nomes)
+
+
+@pytest.mark.parametrize("rotulo", ["Antes", "a b", "../x", "-x", "a" * 40, ""])
+def test_rotulo_invalido_e_recusado(ambiente: Orquestrador, rotulo: str) -> None:
+    with pytest.raises(SystemExit):
+        rodar(["--no-judge", "--only", "C01", "--rotulo", rotulo])

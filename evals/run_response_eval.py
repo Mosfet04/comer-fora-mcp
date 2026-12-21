@@ -12,6 +12,7 @@ Variáveis em .env.example. Nada de segredo vai a log, checkpoint ou relatório.
 import argparse
 import json
 import logging
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -41,9 +42,17 @@ def selecionar(casos: list[CasoResposta], ids: list[str] | None) -> list[CasoRes
     return [c for c in casos if c.id in set(pedidos)]
 
 
-def caminho_do_relatorio(parcial: bool, sem_juiz: bool) -> Path:
-    sufixo = ("_parcial" if parcial else "") + ("_sem-juiz" if sem_juiz else "")
+def caminho_do_relatorio(parcial: bool, sem_juiz: bool, rotulo: str | None = None) -> Path:
+    sufixo = (
+        ("_parcial" if parcial else "") + ("_sem-juiz" if sem_juiz else "") + (f"_{rotulo}" if rotulo else "")
+    )
     return RESULTADOS / f"resposta_{date.today()}{sufixo}"
+
+
+def _rotulo(valor: str) -> str:
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,30}", valor):
+        raise argparse.ArgumentTypeError("use só letras minúsculas, números e hífen (até 31 caracteres)")
+    return valor
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -51,6 +60,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--only", nargs="+", metavar="ID", help="roda só estes casos (ex.: C01 K01, ou C01,K01)")
     ap.add_argument("--resume", metavar="RUN_ID", help="retoma um run: pula os casos concluídos")
     ap.add_argument("--no-judge", action="store_true", help="só checks determinísticos, sem chamar o juiz")
+    ap.add_argument(
+        "--rotulo",
+        type=_rotulo,
+        metavar="NOME",
+        help="acrescenta _NOME ao arquivo do relatório (ex.: antes, depois)",
+    )
     args = ap.parse_args(argv)
     logging.getLogger("httpx").setLevel(logging.WARNING)  # o log do httpx traz a URL de cada chamada
 
@@ -130,7 +145,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     dados = relatorio.construir(run_id, str(date.today()), casos, registros, cabecalhos, base, regra, precos)
     markdown = relatorio.formatar_markdown(dados)
-    saida = caminho_do_relatorio(parcial=bool(args.only), sem_juiz=args.no_judge)
+    saida = caminho_do_relatorio(parcial=bool(args.only), sem_juiz=args.no_judge, rotulo=args.rotulo)
     saida.parent.mkdir(parents=True, exist_ok=True)
     saida.with_suffix(".json").write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", "utf-8")
     saida.with_suffix(".md").write_text(markdown, "utf-8")

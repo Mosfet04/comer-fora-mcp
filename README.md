@@ -219,6 +219,46 @@ Nenhum dos dois preços tem faixa por tamanho de prompt nem data de mudança na 
 
 **Sobre o juiz.** O `gemini-helium` está nas páginas de preços, de modelos e de descontinuações do Google (<https://aistudio.google.com/docs/models>, <https://aistudio.google.com/docs/deprecations>), sem data de desligamento anunciada; a página de modelos não rotula o estágio dele (estável ou preview). O `gemini-2.5-pro` não serve: a página de descontinuações o dá como descontinuado e, desde 01/12/2026, roteia as chamadas dele para o `gemini-3.8-flash`, apesar de a API ainda descrevê-lo como "Stable". Confira a página de descontinuações antes de trocar de modelo, e se a sua chave tem cota para ele.
 
+### Medir uma mudança no agente: antes e depois
+
+O agente não é determinístico, então um run por lado não basta. O roteiro tem três medidas, todas sem o juiz (só checks determinísticos), para rodar em poucos minutos e sem depender da cota do juiz.
+
+```bash
+# 1. Antes: o run completo e a repetição dos casos que provocam a falha
+EVAL_RPM=3 .venv/bin/python -m evals.run_response_eval --no-judge --rotulo antes
+.venv/bin/python -m evals.repetir_casos --rotulo antes --vezes 5      # K02 e K05, 5 vezes cada
+
+# 2. Muda o agente (abaixo)
+
+# 3. Depois: os mesmos dois passos, e a comparação
+EVAL_RPM=3 .venv/bin/python -m evals.run_response_eval --no-judge --rotulo depois
+.venv/bin/python -m evals.repetir_casos --rotulo depois --vezes 5
+.venv/bin/python -m evals.comparar evals/resultados/resposta_<data>_sem-juiz_antes.json \
+                                   evals/resultados/resposta_<data>_sem-juiz_depois.json
+.venv/bin/python -m evals.repetir_casos --comparar antes depois
+```
+
+`--rotulo` acrescenta `_antes` ou `_depois` ao nome do relatório, e os dois coexistem no mesmo dia. `evals.comparar` mostra a aprovação geral e por tipo, as falhas por check e quais casos foram corrigidos, pioraram ou continuam reprovados, com os motivos. `evals.repetir_casos` conta quantas vezes o agente chamou `simular_giftback` com um argumento que não está na pergunta (por exemplo, a taxa de retorno). Boa mudança é a que atinge o caso e o check esperados e não derruba os outros.
+
+**Mudar o prompt do agente.** O prompt fica no MongoDB do orquestrador (coleção `agents_config`, campo `prompt`) e só se altera pelas rotas de administração, com a `API_KEY_ADMIN` (a chave de run recebe 403). A escrita usa `If-Match` com o `ETag` lido, e o orquestrador guarda o histórico:
+
+```bash
+export API_KEY_ADMIN=...   # nunca no repositório
+U="$ORQ_BASE_URL/admin/config/agents/copiloto-comer-fora"
+curl -si -H "Authorization: Bearer $API_KEY_ADMIN" "$U"                       # lê o documento e o ETag ("2")
+# edite o campo "prompt" e envie o documento inteiro de volta:
+curl -s -X PUT -H "Authorization: Bearer $API_KEY_ADMIN" -H 'Content-Type: application/json' \
+     -H 'If-Match: "2"' --data @agente.json "$U"                              # troca a quente, sem reiniciar
+curl -s -H "Authorization: Bearer $API_KEY_ADMIN" "$U/history"                # versões anteriores
+curl -s -X POST -H "Authorization: Bearer $API_KEY_ADMIN" -H 'If-Match: "3"' "$U/history/2/restore"   # volta atrás
+```
+
+A linha acrescentada ao prompt, logo depois da que manda usar `simular_giftback` para valores do Giftback:
+
+> Nunca assuma, estime nem preencha por conta própria a taxa de retorno, o ticket médio ou o número de reservas. Se algum desses dados faltar na pergunta, peça-o ao usuário antes de chamar simular_giftback.
+
+O prompt já tinha "nunca invente ticket médio, reservas ou taxa de retorno", e o agente violava isso no K02 e no K05. A linha nova é uma versão mais explícita da mesma regra. Os relatórios `resposta_*_antes` e `resposta_*_depois`, as repetições, a comparação e o resumo da mudança (`mudanca_prompt_taxa_de_retorno.md`) estão em `evals/resultados/`.
+
 ### Cuidados com a leitura
 
 - O `user_id` é `eval-runner-<run_id>` (prefixo em `EVAL_USER_ID_PREFIXO`): um usuário novo a cada run, e o mesmo em `--resume`. Se o agente guardar memória por usuário, os casos do mesmo run ainda podem vazar contexto uns para os outros. O relatório lista as tools fora do MCP que o agente chamou, e uma tool de memória ali é o sinal.
