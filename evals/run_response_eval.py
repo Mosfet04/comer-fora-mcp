@@ -98,9 +98,15 @@ def main(argv: list[str] | None = None) -> int:
         segredos=config.segredos(),
     )
     juiz = None
+    fallback_modelo = None if args.no_judge else config.judge_fallback_model
+    if fallback_modelo is not None and fallback_modelo == config.judge_model:
+        ap.error("JUDGE_FALLBACK_MODEL deve ser outro modelo, diferente de JUDGE_MODEL")
     if not args.no_judge:
         assert config.gemini_api_key is not None and config.judge_model is not None  # garantido acima
-        juiz = Juiz(GeminiJuiz(config.gemini_api_key, config.judge_model), limitador, backoff)
+        fallback = GeminiJuiz(config.gemini_api_key, fallback_modelo) if fallback_modelo else None
+        juiz = Juiz(
+            GeminiJuiz(config.gemini_api_key, config.judge_model), limitador, backoff, fallback=fallback
+        )
 
     checkpoint.anexar(
         Cabecalho(
@@ -108,6 +114,7 @@ def main(argv: list[str] | None = None) -> int:
             iniciado_em=agora(),
             retomado=bool(args.resume),
             juiz_modelo=None if args.no_judge else config.judge_model,
+            juiz_fallback_modelo=fallback_modelo,
             eval_rpm=config.eval_rpm,
             casos=len(casos),
         )
@@ -115,6 +122,7 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"run {run_id}: {len(casos)} casos, {config.eval_rpm:g} req/min, "
         f"juiz: {'não' if args.no_judge else config.judge_model}"
+        + (f", fallback: {fallback_modelo}" if fallback_modelo else "")
     )
     print(f"checkpoint: {checkpoint.caminho}")
     try:
@@ -142,6 +150,8 @@ def main(argv: list[str] | None = None) -> int:
         config.preco_agente_saida_1m,
         config.preco_juiz_entrada_1m,
         config.preco_juiz_saida_1m,
+        config.preco_juiz_fallback_entrada_1m,
+        config.preco_juiz_fallback_saida_1m,
     )
     dados = relatorio.construir(run_id, str(date.today()), casos, registros, cabecalhos, base, regra, precos)
     markdown = relatorio.formatar_markdown(dados)

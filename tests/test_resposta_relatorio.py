@@ -41,9 +41,15 @@ def juiz(c: int, f: int, b: int, texto: str = "Justificativa.") -> dict[str, Any
     }
 
 
-def cabecalho(juiz_modelo: str | None) -> Cabecalho:
+def cabecalho(juiz_modelo: str | None, fallback: str | None = None) -> Cabecalho:
     return Cabecalho(
-        run_id="run-x", iniciado_em=agora(), retomado=False, juiz_modelo=juiz_modelo, eval_rpm=5, casos=4
+        run_id="run-x",
+        iniciado_em=agora(),
+        retomado=False,
+        juiz_modelo=juiz_modelo,
+        juiz_fallback_modelo=fallback,
+        eval_rpm=5,
+        casos=4,
     )
 
 
@@ -59,13 +65,14 @@ def relatorio_de(
     juiz_modelo: str | None,
     kb_dir: Path,
     precos: relatorio.Precos | None = None,
+    fallback: str | None = None,
 ) -> dict[str, Any]:
     return relatorio.construir(
         "run-x",
         "2026-12-21",
         casos,
         {r.caso_id: r for r in registros},
-        [cabecalho(juiz_modelo)],
+        [cabecalho(juiz_modelo, fallback)],
         Base.carregar(kb_dir),
         carregar_regra_giftback(kb_dir),
         precos or relatorio.Precos(),
@@ -109,6 +116,7 @@ def test_aprovacao_so_com_checks_conta_os_casos_ok_e_deixa_o_erro_infra_de_fora(
         "avaliados": 3,
         "erro_infra": 1,
         "judge_error": 0,
+        "pendentes_do_juiz": 0,
         "nao_executados": [],
     }
     assert r["aprovacao"]["geral"] == {"aprovados": 2, "avaliados": 3, "taxa": 0.667}
@@ -289,3 +297,142 @@ def test_tool_fora_do_mcp_e_listada_para_avisar_de_memoria(casos: list[CasoRespo
 
     assert r["tools_fora_do_mcp"] == {"update_user_memory": 1}
     assert "update_user_memory" in relatorio.formatar_markdown(r)
+
+
+# --- Juiz com fallback: o relatório nunca mistura juízes em silêncio ---------------------------------------
+
+
+def julgado_por(
+    modelo: str, tentados: list[str], tokens_fallback: Tokens | None = None, **nota: Any
+) -> dict[str, Any]:
+    n = NotaJuiz(correcao=2, fidelidade_a_fonte=2, comportamento=2, justificativa="Ok.")
+    return {
+        "juiz_estado": "ok",
+        "juiz": ResultadoJuiz(nota=n, modelo=modelo, **nota),
+        "judge_model_used": modelo,
+        "judge_models_tried": tentados,
+        "juiz_tokens": None if modelo == "fb" else Tokens(entrada=1000, saida=100, total=1100),
+        "juiz_tokens_fallback": tokens_fallback,
+    }
+
+
+def registros_mistos() -> list[RegistroCaso]:
+    registros = registros_base()
+    registros[0] = registros[0].model_copy(update=julgado_por("j", ["j"]))
+    registros[1] = registros[1].model_copy(
+        update=julgado_por("fb", ["j", "fb"], Tokens(entrada=2000, saida=200, total=2200))
+    )
+    registros[2] = registros[2].model_copy(
+        update={
+            "juiz_estado": "judge_error",
+            "juiz_erro": "provedor do juiz 'j' indisponível; o fallback também falhou",
+            "judge_models_tried": ["j", "fb"],
+        }
+    )
+    return registros
+
+
+def test_relatorio_conta_quantos_casos_cada_modelo_julgou_e_onde_o_fallback_entrou(
+    casos: list[CasoResposta], kb_dir: Path
+) -> None:
+    r = relatorio_de(casos, registros_mistos(), "j", kb_dir, fallback="fb")
+
+    assert r["juiz_modelo"] == "j" and r["juiz_fallback_modelo"] == "fb"
+    assert r["juiz"]["julgados_por_modelo"] == {"j": 1, "fb": 1}
+    assert r["juiz"]["fallback_tentado"] == ["K01", "S01"]  # S01 tentou o fallback e ficou sem nota
+    assert [x["caso"] for x in r["juiz"]["judge_error"]] == ["S01"]
+    assert r["casos"]["judge_error"] == 1
+
+
+def test_markdown_mostra_o_cabecalho_a_contagem_por_modelo_e_a_ressalva_do_fallback(
+    casos: list[CasoResposta], kb_dir: Path
+) -> None:
+    md = relatorio.formatar_markdown(relatorio_de(casos, registros_mistos(), "j", kb_dir, fallback="fb"))
+
+    assert "Juiz: `j`, fallback: `fb`." in md
+    assert "Casos julgados por modelo: `fb` 1, `j` 1; sem nota (`judge_error`): 1; pendentes: 0." in md
+    assert "O fallback foi chamado em: K01, S01." in md
+    assert "não são comparáveis" in md
+
+
+def test_sem_fallback_e_com_um_so_juiz_o_markdown_nao_ganha_bloco_novo(
+    casos: list[CasoResposta], kb_dir: Path
+) -> None:
+    registros = registros_base()
+    registros[0] = registros[0].model_copy(update=julgado_por("j", ["j"]))
+
+    md = relatorio.formatar_markdown(relatorio_de(casos, registros, "j", kb_dir))
+
+    assert "Juiz: `j`." in md and "fallback" not in md.lower()
+    assert "Casos julgados por modelo" not in md
+
+
+def test_checkpoint_antigo_sem_judge_model_used_conta_pelo_modelo_dentro_do_resultado(
+    casos: list[CasoResposta], kb_dir: Path
+) -> None:
+    registros = registros_base()
+    registros[0] = registros[0].model_copy(
+        update=juiz(2, 2, 2)
+    )  # sem judge_model_used: modelo "j" no resultado
+
+    r = relatorio_de(casos, registros, "j", kb_dir)
+
+    assert r["juiz"]["julgados_por_modelo"] == {"j": 1}
+
+
+def test_versao_que_o_provedor_respondeu_diferente_da_pedida_aparece_no_relatorio(
+    casos: list[CasoResposta], kb_dir: Path
+) -> None:
+    registros = registros_base()
+    registros[0] = registros[0].model_copy(update=julgado_por("j", ["j"], modelo_versao="j-roteado"))
+    registros[1] = registros[1].model_copy(update=julgado_por("j", ["j"], modelo_versao="j"))
+
+    r = relatorio_de(casos, registros, "j", kb_dir)
+    md = relatorio.formatar_markdown(r)
+
+    assert r["juiz"]["versao_diferente_da_pedida"] == [
+        {"caso": "C01", "pedido": "j", "respondeu": "j-roteado"}
+    ]
+    assert "C01 (pedido `j`, respondeu `j-roteado`)" in md
+
+
+def test_custo_do_fallback_usa_o_preco_dele_e_sem_preco_o_total_vem_marcado_como_incompleto(
+    casos: list[CasoResposta], kb_dir: Path
+) -> None:
+    com_preco = relatorio.Precos(0, 0, 1.0, 5.0, 2.0, 10.0)
+    r = relatorio_de(casos, registros_mistos(), "j", kb_dir, com_preco, fallback="fb")
+
+    # Primário: 1100 tokens em C01 (1000 + 100). Fallback: 2000 + 200 em K01, cada um com o seu preço.
+    assert r["tokens"]["juiz"] == {"entrada": 1000, "saida": 100, "total": 1100}
+    assert r["tokens"]["juiz_fallback"] == {"entrada": 2000, "saida": 200, "total": 2200}
+    assert r["custo_estimado"]["juiz"] == pytest.approx(0.0015)  # 1000/1e6 x 1 + 100/1e6 x 5
+    assert r["custo_estimado"]["juiz_fallback"] == pytest.approx(0.006)  # 2000/1e6 x 2 + 200/1e6 x 10
+    assert r["custo_estimado"]["incompleto"] is False
+
+    sem_preco = relatorio.Precos(0, 0, 1.0, 5.0)
+    r2 = relatorio_de(casos, registros_mistos(), "j", kb_dir, sem_preco, fallback="fb")
+
+    assert r2["custo_estimado"]["juiz_fallback"] is None
+    assert r2["custo_estimado"]["incompleto"] is True
+    assert r2["custo_estimado"]["total"] == pytest.approx(0.0015)  # só o que tem preço, e diz que é parcial
+    assert "**Incompleto:**" in relatorio.formatar_markdown(r2)
+
+
+def test_caso_que_o_juiz_nunca_tentou_e_pendente_e_nao_judge_error(
+    casos: list[CasoResposta], kb_dir: Path
+) -> None:
+    registros = registros_base()
+    registros[0] = registros[0].model_copy(update=juiz(2, 2, 2))
+    registros[1] = registros[1].model_copy(
+        update={"juiz_estado": "judge_error", "juiz_erro": "provedor indisponível"}
+    )
+    # registros[2] (S01) fica com o estado de fábrica, "nao_executado": o juiz não chegou nele.
+
+    r = relatorio_de(casos, registros, "modelo-juiz", kb_dir)
+    md = relatorio.formatar_markdown(r)
+
+    assert (r["casos"]["judge_error"], r["casos"]["pendentes_do_juiz"], r["casos"]["avaliados"]) == (1, 1, 1)
+    assert r["juiz"]["judge_error"] == [{"caso": "K01", "motivo": "provedor indisponível"}]
+    assert r["juiz"]["pendentes"] == ["S01"]
+    assert "1 com `judge_error` e 1 pendentes de julgamento" in md
+    assert "Pendentes de julgamento (o juiz não rodou neles): S01." in md

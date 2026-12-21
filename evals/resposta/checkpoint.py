@@ -15,7 +15,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from evals.resposta.agente import ErroInfra
 from evals.resposta.juiz import ResultadoJuiz
@@ -37,6 +37,7 @@ class Cabecalho(BaseModel):
     juiz_modelo: str | None
     eval_rpm: float
     casos: int
+    juiz_fallback_modelo: str | None = None
 
 
 class RegistroCaso(BaseModel):
@@ -53,7 +54,12 @@ class RegistroCaso(BaseModel):
     juiz_estado: EstadoJuiz = "nao_executado"
     juiz: ResultadoJuiz | None = None
     juiz_erro: str | None = None
-    juiz_tokens: Tokens | None = None  # inclui o gasto de tentativas que não geraram nota válida
+    juiz_tokens: Tokens | None = None  # gasto no modelo primário, inclusive de tentativas sem nota válida
+    juiz_tokens_fallback: Tokens | None = None  # gasto no fallback, separado: o preço é de outro modelo
+    # Qual modelo deu a nota (o pedido: JUDGE_MODEL ou JUDGE_FALLBACK_MODEL). Nulo sem nota.
+    judge_model_used: str | None = None
+    # Todos os modelos chamados neste caso, em ordem. Mais de um: o fallback entrou, tenha dado nota ou não.
+    judge_models_tried: list[str] = Field(default_factory=list)
     registrado_em: str
 
 

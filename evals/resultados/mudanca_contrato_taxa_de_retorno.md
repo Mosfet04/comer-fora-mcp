@@ -13,9 +13,9 @@ No `simular_giftback`:
 - `taxa_retorno_estimada` passa a ser **opcional** (`float | None`, fora de `required`, no mesmo formato do `categoria` da outra tool).
 - Sem ela, a tool devolve `custo_mensal` e `taxa_retorno_equilibrio`, deixa `receita_incremental` e `resultado_liquido` como `null` e lista `taxa_retorno_estimada` em `faltando`. Com a taxa, tudo igual a antes e `faltando` vem vazio. Taxa `0` é uma taxa informada, não falta nada.
 - A descrição da tool e a do parâmetro dizem que a taxa pode ser omitida, o que a tool devolve nesse caso, e que o agente deve informar o custo e pedir a taxa. A descrição do parâmetro mantém o exemplo "0.20 é 20%".
-- Decisão minha, fácil de reverter: `taxa_retorno_equilibrio` continua sendo devolvida sem a taxa, porque só depende do percentual e da margem. Se for para devolver "só o custo", basta zerá-la também.
+- Decisão de projeto, fácil de reverter: `taxa_retorno_equilibrio` continua sendo devolvida sem a taxa, porque só depende do percentual e da margem. Se for para devolver "só o custo", basta zerá-la também.
 
-Isso muda o schema, então o hash fixado no orquestrador mudou de propósito, a pedido, e só o da tool alterada:
+Isso muda o schema, então o hash fixado no orquestrador mudou de propósito, e só o da tool alterada:
 
 | Tool | Hash antes | Hash depois |
 |---|---|---|
@@ -47,7 +47,7 @@ K02 passou a aprovar. D01 e S10 também, e A04 e C06 passaram a reprovar; nenhum
 
 ## O que a medição sustenta e o que não sustenta
 
-**Amostra pequena.** 0 de 5 tem intervalo de confiança de 95% de 0% a 43% (Wilson; 52% pelo método exato). Os dois casos juntos, 0 de 10, vão até 28%. Planejei ampliar o K02 para 20 repetições e parei por decisão sua; o número fica em 0 de 5. Cinco repetições não mostram que a taxa de invenção é zero. Mostram que a mudança tirou a falha de uma situação em que ela acontecia em 5 de 5.
+**Amostra pequena.** 0 de 5 tem intervalo de confiança de 95% de 0% a 43% (Wilson; 52% pelo método exato). Os dois casos juntos, 0 de 10, vão até 28%. A ampliação do K02 para 20 repetições foi iniciada e cancelada; o número fica em 0 de 5. Cinco repetições não mostram que a taxa de invenção é zero. Mostram que a mudança tirou a falha de uma situação em que ela acontecia em 5 de 5.
 
 **O argumento principal é estrutural, não estatístico.** Antes, a tool exigia a taxa, e quem a chamasse para dar só o custo era obrigado a inventar um valor. Agora a taxa não é exigida. O resultado não depende de sorte de amostragem: ele muda a pergunta que o agente enfrenta.
 
@@ -56,7 +56,7 @@ K02 passou a aprovar. D01 e S10 também, e A04 e C06 passaram a reprovar; nenhum
 - O contrato remove a obrigação. Não impede o agente de passar uma taxa: o parâmetro continua aceito, e a descrição ainda traz "0.20 é 20%", justamente o valor que o agente inventava.
 - `argumentos_do_simulador` roda no eval, não em produção. Ele detecta a invenção em todo run do eval, mas não a bloqueia para um usuário real. Se isso precisar ser barrado em produção, é outro mecanismo.
 
-**Não medido.** Se a resposta final pede a taxa ao usuário depende do juiz, que não rodou aqui. Numa chamada ao vivo e nas respostas que li ela dá o custo e pede a taxa, mas é uma amostra.
+**Não medido.** Se a resposta final pede a taxa ao usuário depende do juiz, que não rodou aqui. Numa chamada ao vivo e nas respostas lidas ela dá o custo e pede a taxa, mas é uma amostra.
 
 ## Por que checks deterministas para números e juiz só para tom e completude
 

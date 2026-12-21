@@ -1,0 +1,48 @@
+# O que mudou por causa dos evals
+
+Cada entrada liga uma medição a uma mudança. Os números vêm dos relatórios desta pasta, que são a fonte. Todas as datas são de 21/12/2026, exceto onde indicado. O agente não é determinístico: com 5 repetições, uma diferença de 1 ou 2 casos não é evidência.
+
+## 1. Check `argumentos_do_simulador` (eval)
+
+**Medição.** No smoke, o agente chamou `simular_giftback` no K05 com `taxa_retorno_estimada = 0,2`, que a pergunta não traz.
+**Mudança.** Novo check: todo argumento numérico passado ao simulador precisa estar escrito na pergunta. Os números que o agente repete das descrições dos parâmetros ("0.10 é 10%") passaram a ser aceitos no `sem_numero_inventado`, porque o check lê essas descrições do schema MCP (caso K04).
+**Limite.** O check roda no eval, não em produção.
+
+## 2. Linha no prompt do agente (configuração v2 → v3)
+
+**Medição.** 5 repetições por lado, só checks em código ([`repeticoes_2026-12-21_antes_depois.md`](repeticoes_2026-12-21_antes_depois.md)):
+
+| Caso | Taxa inventada, prompt original | Taxa inventada, prompt novo |
+|---|---|---|
+| K02 | 5 de 5 | 5 de 5 |
+| K05 | 4 de 5 | 1 de 5 |
+
+**Mudança.** Uma linha a mais no prompt: nunca assumir a taxa de retorno, o ticket médio nem as reservas; pedir ao usuário. Resolveu o K05 em parte e não mexeu no K02.
+**Falso alarme.** No run completo, o total caiu de 33 para 31 de 36 (S11 e A04). O S11 não falhou em nenhuma das 5 repetições dos dois lados. O A04 falha em 12 de 20 execuções com o prompt original e em 14 de 20 com o novo (Fisher p = 0,74): é instável por si e anterior à mudança. Detalhe: [`mudanca_prompt_taxa_de_retorno.md`](mudanca_prompt_taxa_de_retorno.md).
+
+## 3. Taxa de retorno opcional no contrato da tool (servidor 0.1.0 → 0.2.0)
+
+**Medição.** O K02 não traz a taxa, e a tool a exigia: o agente tinha que inventá-la para chamar o simulador, e o prompt não resolvia. 5 repetições ([`repeticoes_2026-12-21_contrato-antes_contrato-depois.md`](repeticoes_2026-12-21_contrato-antes_contrato-depois.md)):
+
+| Caso | Taxa inventada, contrato 0.1.0 | Taxa inventada, contrato 0.2.0 | Simulador chamado, 0.1.0 → 0.2.0 |
+|---|---|---|---|
+| K02 | 5 de 5 | 0 de 5 | 5 de 5 → 5 de 5 |
+| K05 | 1 de 5 | 0 de 5 | 1 de 5 → 5 de 5 |
+
+**Mudança.** `simular_giftback` aceita a chamada sem a taxa: devolve o custo e a taxa de equilíbrio, deixa a receita e o líquido nulos e lista `taxa_retorno_estimada` em `faltando`. O hash fixado no orquestrador do `simular_giftback` mudou de `a6e4ac6b00d2…` para `414aa4cf6341…`; o do `buscar_regras_comer_fora` ficou em `2c9c2c07b0cf…`. O caso K02 passou a esperar a chamada do simulador e o pedido da taxa.
+**Limites.** 0 de 5 tem intervalo de confiança de 95% de 0% a 43% (Wilson). O argumento é estrutural: o contrato tira a obrigação, mas não impede o agente de passar uma taxa. Não foi medido se a resposta final pede a taxa. Detalhe: [`mudanca_contrato_taxa_de_retorno.md`](mudanca_contrato_taxa_de_retorno.md).
+
+## 4. Números e argumentos por código; juiz só para tom e completude
+
+**Medição.** Numa chamada de juiz sobre uma resposta real do K05, com a taxa inventada, o juiz deu 2, 2 e 2 (a nota máxima). A rubrica olha o que a resposta afirma, e a taxa inventada estava no argumento da tool ([`juiz_taxa_inventada_K05.md`](juiz_taxa_inventada_K05.md)). É um caso, não uma estatística.
+**Mudança.** O que o código consegue conferir (números, argumentos de tool, citação, tools chamadas) é conferido por código. O juiz fica com tom e completude.
+
+## 5. Juiz com modelo reserva
+
+**Medição.** No dia, o provedor devolveu 503 e 429 em boa parte das chamadas do juiz, e os quatro relatórios completos de resposta do dia ficaram sem nota de juiz.
+**Mudança.** `JUDGE_FALLBACK_MODEL`: só depois de esgotar os retries de 429, 503 ou timeout no primário, o mesmo caso é julgado pelo reserva. O modelo que julgou cada caso fica registrado (`judge_model_used`), e se o reserva também falhar o caso fica `judge_error`, nunca misturado em silêncio. O relatório e o [`RESUMO.md`](RESUMO.md) dizem quantos casos cada modelo julgou e quantos ficaram sem nota. Aprovação final e médias do juiz são calculadas só sobre os casos julgados.
+
+## 6. Gate de recuperação na CI
+
+**Medição.** Hit@3, MRR e "vigente acima do revogado" da recuperação em bm25 e hybrid, em [`retrieval_2026-12-21.json`](retrieval_2026-12-21.json).
+**Mudança.** `evals/limiares.yaml` guarda o último resultado e a folga de cada métrica, e o job `gate-da-base` falha se uma métrica cair abaixo do piso. Para provar que ele reprova, o PR #1 desligou de propósito a regra "vigente na frente do revogado": o gate falhou com vigente acima do revogado em 0,20 no bm25 (piso 1,00) e o PR foi fechado sem merge.

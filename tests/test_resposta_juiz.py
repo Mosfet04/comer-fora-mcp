@@ -13,6 +13,7 @@ from evals.resposta.juiz import (
     JuizFalhouError,
     JuizInvalidoError,
     NotaJuiz,
+    RespostaModelo,
     montar_prompt,
     validar,
 )
@@ -50,18 +51,18 @@ def nota(c: int = 2, f: int = 2, b: int = 2, j: str = "Correto.") -> str:
 
 
 class Modelo:
-    nome = "juiz-falso"
-
-    def __init__(self, *itens: str | Exception) -> None:
+    def __init__(self, *itens: str | Exception, nome: str = "juiz-falso", versao: str | None = None) -> None:
+        self.nome = nome
+        self.versao = versao
         self.itens = list(itens)
         self.prompts: list[str] = []
 
-    def gerar(self, prompt: str) -> tuple[str, Tokens | None]:
+    def gerar(self, prompt: str) -> RespostaModelo:
         self.prompts.append(prompt)
         item = self.itens.pop(0)
         if isinstance(item, Exception):
             raise item
-        return item, Tokens(entrada=100, saida=10, total=110)
+        return RespostaModelo(item, Tokens(entrada=100, saida=10, total=110), self.versao)
 
 
 def juiz(modelo: Modelo, dormidos: list[float] | None = None) -> Juiz:
@@ -223,24 +224,24 @@ def test_tokens_do_gemini_somam_o_raciocinio_a_saida_porque_e_cobrado_como_saida
         prompt_token_count=1000, candidates_token_count=40, thoughts_token_count=300, total_token_count=1340
     )
 
-    texto, tokens = juiz_gemini(monkeypatch, resposta_gemini(uso)).gerar("p")
+    saida = juiz_gemini(monkeypatch, resposta_gemini(uso)).gerar("p")
 
-    assert json.loads(texto)["comportamento"] == 1
-    assert tokens == Tokens(entrada=1000, saida=340, total=1340)
+    assert json.loads(saida.texto)["comportamento"] == 1
+    assert saida.tokens == Tokens(entrada=1000, saida=340, total=1340)
 
 
 def test_tokens_do_gemini_sem_raciocinio_e_sem_total(monkeypatch: pytest.MonkeyPatch) -> None:
     uso = types.GenerateContentResponseUsageMetadata(prompt_token_count=50, candidates_token_count=10)
 
-    _, tokens = juiz_gemini(monkeypatch, resposta_gemini(uso)).gerar("p")
+    saida = juiz_gemini(monkeypatch, resposta_gemini(uso)).gerar("p")
 
-    assert tokens == Tokens(entrada=50, saida=10, total=60)
+    assert saida.tokens == Tokens(entrada=50, saida=10, total=60)
 
 
 def test_resposta_sem_metadados_de_uso_devolve_texto_e_nenhum_token(monkeypatch: pytest.MonkeyPatch) -> None:
-    texto, tokens = juiz_gemini(monkeypatch, resposta_gemini(None)).gerar("p")
+    saida = juiz_gemini(monkeypatch, resposta_gemini(None)).gerar("p")
 
-    assert texto == JSON_NOTA and tokens is None
+    assert saida.texto == JSON_NOTA and saida.tokens is None
 
 
 def test_erros_do_gemini_viram_retry_ou_interrupcao_conforme_o_codigo(
@@ -277,3 +278,149 @@ def test_gemini_ponta_a_ponta_com_o_juiz_devolve_nota_e_tokens_do_modelo(
     assert saida.resultado.modelo == "gemini-de-teste"
     assert (saida.resultado.nota.correcao, saida.resultado.nota.comportamento) == (2, 1)
     assert saida.resultado.tokens == Tokens(entrada=900, saida=100, total=1000)
+
+
+# --- Fallback do juiz ----------------------------------------------------------------------------------
+# Só o primário esgotando 429, 503 ou timeout aciona o fallback. Nunca se mistura em silêncio: o modelo que
+# deu cada nota fica registrado e, se o fallback também falha, o caso é judge_error.
+
+
+def indisponivel(vezes: int = 4, causa: str = "sobrecarga") -> list[Exception]:
+    return [FalhaRetentavelError(causa, status_http=503) for _ in range(vezes)]
+
+
+def juiz_com_fallback(primario: Modelo, fallback: Modelo | None, dormidos: list[float] | None = None) -> Juiz:
+    return Juiz(
+        primario,
+        Limitador(600, relogio=lambda: 0.0, dormir=lambda s: None),
+        Backoff(10, 60, lambda: 0.5),
+        (dormidos if dormidos is not None else []).append,
+        fallback=fallback,
+    )
+
+
+def test_primario_503_depois_de_esgotar_os_retries_o_fallback_julga_e_fica_registrado() -> None:
+    primario = Modelo(*indisponivel())
+    fallback = Modelo(nota(2, 2, 1, "Pelo fallback."), nome="fallback-falso", versao="fallback-falso")
+
+    saida = juiz_com_fallback(primario, fallback).avaliar(CASO, RESPOSTA)
+
+    assert saida.erro is None and saida.resultado is not None
+    assert saida.resultado.modelo == "fallback-falso" and saida.modelo_usado == "fallback-falso"
+    assert saida.resultado.nota.justificativa == "Pelo fallback."
+    assert len(primario.prompts) == 4  # os 4 retries do primário, e só então o fallback
+    assert len(fallback.prompts) == 1
+    assert saida.modelos_tentados == ("juiz-falso", "fallback-falso")
+
+
+def test_o_gasto_do_fallback_fica_separado_do_gasto_do_primario() -> None:
+    # O primário gastou tokens num JSON inválido e depois caiu: esse gasto é do primário, não do fallback.
+    primario = Modelo("lixo", *indisponivel())
+    fallback = Modelo(nota(), nome="fallback-falso")
+
+    saida = juiz_com_fallback(primario, fallback).avaliar(CASO, RESPOSTA)
+
+    assert saida.tokens == Tokens(entrada=100, saida=10, total=110)
+    assert saida.tokens_fallback == Tokens(entrada=100, saida=10, total=110)
+    assert saida.resultado is not None and saida.resultado.tokens == saida.tokens_fallback
+
+
+def test_primario_e_fallback_indisponiveis_viram_judge_error_com_os_dois_modelos_no_motivo() -> None:
+    primario = Modelo(*indisponivel(4, "sobrecarga"))
+    fallback = Modelo(*indisponivel(4, "timeout"), nome="fallback-falso")
+
+    saida = juiz_com_fallback(primario, fallback).avaliar(CASO, RESPOSTA)
+
+    assert saida.resultado is None and saida.modelo_usado is None
+    assert saida.erro is not None
+    assert "'juiz-falso'" in saida.erro and "sobrecarga" in saida.erro
+    assert "o fallback também falhou" in saida.erro and "'fallback-falso'" in saida.erro
+    assert "timeout" in saida.erro
+    assert saida.modelos_tentados == ("juiz-falso", "fallback-falso")
+    assert len(primario.prompts) == 4 and len(fallback.prompts) == 4
+
+
+def test_fallback_com_json_invalido_tambem_vira_judge_error_e_o_gasto_dele_e_contado() -> None:
+    primario = Modelo(*indisponivel())
+    fallback = Modelo("lixo", "ainda lixo", nome="fallback-falso")
+
+    saida = juiz_com_fallback(primario, fallback).avaliar(CASO, RESPOSTA)
+
+    assert saida.resultado is None
+    assert saida.erro is not None and saida.erro.endswith("o fallback também falhou: json_invalido")
+    assert saida.tokens_fallback == Tokens(entrada=200, saida=20, total=220)
+
+
+def test_primario_ok_nunca_chama_o_fallback() -> None:
+    fallback = Modelo(nota(), nome="fallback-falso")
+
+    saida = juiz_com_fallback(Modelo(nota()), fallback).avaliar(CASO, RESPOSTA)
+
+    assert saida.modelo_usado == "juiz-falso"
+    assert fallback.prompts == []
+    assert saida.modelos_tentados == ("juiz-falso",) and saida.tokens_fallback is None
+
+
+def test_json_invalido_do_primario_nao_aciona_o_fallback() -> None:
+    fallback = Modelo(nota(), nome="fallback-falso")
+
+    saida = juiz_com_fallback(Modelo("lixo", "lixo"), fallback).avaliar(CASO, RESPOSTA)
+
+    assert saida.erro == "json_invalido" and saida.resultado is None
+    assert fallback.prompts == []
+
+
+def test_erro_http_que_nao_vale_repetir_no_primario_nao_aciona_o_fallback() -> None:
+    fallback = Modelo(nota(), nome="fallback-falso")
+
+    saida = juiz_com_fallback(Modelo(JuizFalhouError("HTTP 500")), fallback).avaliar(CASO, RESPOSTA)
+
+    assert saida.resultado is None and saida.erro is not None and "HTTP 500" in saida.erro
+    assert fallback.prompts == []
+
+
+def test_sem_fallback_o_primario_indisponivel_continua_judge_error() -> None:
+    saida = juiz_com_fallback(Modelo(*indisponivel()), None).avaliar(CASO, RESPOSTA)
+
+    assert saida.resultado is None
+    assert saida.erro == "provedor do juiz 'juiz-falso' indisponível (sobrecarga) após 4 tentativas"
+    assert saida.modelos_tentados == ("juiz-falso",)
+
+
+def test_modelo_recusado_no_primario_interrompe_sem_tentar_o_fallback() -> None:
+    fallback = Modelo(nota(), nome="fallback-falso")
+
+    with pytest.raises(JuizInvalidoError):
+        juiz_com_fallback(Modelo(JuizInvalidoError("404")), fallback).avaliar(CASO, RESPOSTA)
+
+    assert fallback.prompts == []
+
+
+def test_fallback_recusado_interrompe_o_run_e_o_erro_nomeia_o_modelo(monkeypatch: pytest.MonkeyPatch) -> None:
+    corpo = {"error": {"code": 0, "message": "x", "status": "X"}}
+    recusado = juiz_gemini(monkeypatch, errors.ClientError(404, corpo))  # nome: gemini-de-teste
+
+    with pytest.raises(JuizInvalidoError, match=r"'gemini-de-teste'.*JUDGE_FALLBACK_MODEL"):
+        juiz_com_fallback(Modelo(*indisponivel()), recusado).avaliar(CASO, RESPOSTA)  # type: ignore[arg-type]
+
+
+def test_fallback_com_o_mesmo_nome_do_primario_e_recusado_na_montagem() -> None:
+    with pytest.raises(ValueError, match="outro modelo"):
+        juiz_com_fallback(Modelo(nota()), Modelo(nota()))
+
+
+def test_versao_que_o_provedor_diz_ter_respondido_fica_no_resultado() -> None:
+    saida = juiz_com_fallback(Modelo(nota(), versao="gemini-roteado"), None).avaliar(CASO, RESPOSTA)
+
+    assert saida.resultado is not None
+    assert (saida.resultado.modelo, saida.resultado.modelo_versao) == ("juiz-falso", "gemini-roteado")
+
+
+def test_gemini_devolve_a_model_version_da_resposta(monkeypatch: pytest.MonkeyPatch) -> None:
+    uso = types.GenerateContentResponseUsageMetadata(prompt_token_count=10, candidates_token_count=2)
+    bruta = resposta_gemini(uso)
+    bruta.model_version = "gemini-3.8-flash"  # pedido gemini-3.7-flash: o provedor roteou
+
+    saida = juiz_gemini(monkeypatch, bruta).gerar("p")
+
+    assert saida.versao == "gemini-3.8-flash"

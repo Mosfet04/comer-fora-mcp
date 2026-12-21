@@ -97,6 +97,9 @@ def _julgar(caso: CasoResposta, registro: RegistroCaso, juiz: Juiz) -> RegistroC
             "juiz": saida.resultado,
             "juiz_erro": saida.erro,
             "juiz_tokens": saida.tokens,
+            "juiz_tokens_fallback": saida.tokens_fallback,
+            "judge_model_used": saida.modelo_usado,
+            "judge_models_tried": list(saida.modelos_tentados),
             "registrado_em": agora(),
         }
     )

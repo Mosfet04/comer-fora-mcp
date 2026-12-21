@@ -19,6 +19,8 @@ class ConfigEval(BaseSettings):
     orq_base_url: str | None = None
     orq_run_key: SecretStr | None = None
     judge_model: str | None = None
+    # Julga o caso quando o primário esgota os retries de 429, 503 ou timeout. Vazio: sem fallback.
+    judge_fallback_model: str | None = None
     gemini_api_key: SecretStr | None = None
     eval_rpm: float = Field(default=5, gt=0, le=60)
     # O user_id enviado ao orquestrador é "<prefixo>-<run_id>": um usuário novo a cada run.
@@ -30,6 +32,8 @@ class ConfigEval(BaseSettings):
     preco_agente_saida_1m: float | None = Field(default=None, ge=0)
     preco_juiz_entrada_1m: float | None = Field(default=None, ge=0)
     preco_juiz_saida_1m: float | None = Field(default=None, ge=0)
+    preco_juiz_fallback_entrada_1m: float | None = Field(default=None, ge=0)
+    preco_juiz_fallback_saida_1m: float | None = Field(default=None, ge=0)
 
     @field_validator("orq_base_url")
     @classmethod

@@ -25,6 +25,8 @@ class Precos:
     agente_saida: float | None = None
     juiz_entrada: float | None = None
     juiz_saida: float | None = None
+    juiz_fallback_entrada: float | None = None
+    juiz_fallback_saida: float | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -42,6 +44,13 @@ def baixas_do_juiz(caso: CasoResposta, nota: NotaJuiz) -> list[str]:
     if caso.tem_comportamento and NOTA_MINIMA <= nota.comportamento < NOTA_COMPORTAMENTO:
         baixas.append(f"comportamento={nota.comportamento}")
     return baixas
+
+
+def modelo_que_julgou(registro: RegistroCaso) -> str | None:
+    """O modelo que deu a nota. Checkpoints antigos só trazem o nome dentro do resultado do juiz."""
+    if registro.judge_model_used is not None:
+        return registro.judge_model_used
+    return registro.juiz.modelo if registro.juiz is not None else None
 
 
 def avaliar(
@@ -107,12 +116,16 @@ def construir(
 ) -> dict[str, Any]:
     ultimo = cabecalhos[-1] if cabecalhos else None
     juiz_modelo = ultimo.juiz_modelo if ultimo else None
+    juiz_fallback_modelo = ultimo.juiz_fallback_modelo if ultimo else None
     juiz_pedido = juiz_modelo is not None
     por_id = {c.id: c for c in casos}
     executados = [r for cid, r in registros.items() if cid in por_id]
     infra = [r for r in executados if r.desfecho == "erro_infra"]
     com_resposta = [r for r in executados if r.desfecho == "ok"]
     sem_nota = [r for r in com_resposta if juiz_pedido and r.juiz_estado != "ok"]
+    # "pendente": o juiz nunca chegou a rodar no caso. "judge_error": rodou e não deu nota.
+    pendentes = [r for r in sem_nota if r.juiz_estado == "nao_executado"]
+    com_erro = [r for r in sem_nota if r.juiz_estado != "nao_executado"]
     avaliacoes = [avaliar(por_id[r.caso_id], r, base, regra, juiz_pedido) for r in com_resposta]
     # Sem nota do juiz, o caso não é aprovado nem reprovado: ficaria só com os checks e inflaria a taxa.
     avaliados = [a for a in avaliacoes if a.registro not in sem_nota]
@@ -146,9 +159,24 @@ def construir(
     latencias = [r.latencia_s for r in com_resposta if r.latencia_s is not None]
     tokens_agente = _somar([r.resposta.tokens for r in com_resposta if r.resposta])
     tokens_juiz = _somar([r.juiz_tokens for r in com_resposta])
+    tokens_juiz_fallback = _somar([r.juiz_tokens_fallback for r in com_resposta])
     sem_tokens = sum(1 for r in com_resposta if r.resposta and r.resposta.tokens is None)
     custo_agente = _custo(tokens_agente, precos.agente_entrada, precos.agente_saida)
     custo_juiz = _custo(tokens_juiz, precos.juiz_entrada, precos.juiz_saida)
+    custo_juiz_fallback = _custo(
+        tokens_juiz_fallback, precos.juiz_fallback_entrada, precos.juiz_fallback_saida
+    )
+    # Tokens do fallback sem o preço dele: o custo do juiz fica incompleto, e o relatório diz isso.
+    custo_parcial = tokens_juiz_fallback is not None and custo_juiz_fallback is None
+    custos = [c for c in (custo_agente, custo_juiz, custo_juiz_fallback) if c is not None]
+    julgados_por = Counter(
+        m for r in com_resposta if r.juiz_estado == "ok" and (m := modelo_que_julgou(r)) is not None
+    )
+    versoes_diferentes = [
+        {"caso": r.caso_id, "pedido": r.juiz.modelo, "respondeu": r.juiz.modelo_versao}
+        for r in com_resposta
+        if r.juiz is not None and r.juiz.modelo_versao not in (None, r.juiz.modelo)
+    ]
 
     fora_do_mcp: Counter[str] = Counter(
         t.nome for r in com_resposta if r.resposta for t in r.resposta.tools if t.nome not in TOOLS_MCP
@@ -157,6 +185,7 @@ def construir(
         "data": data,
         "run_id": run_id,
         "juiz_modelo": juiz_modelo,
+        "juiz_fallback_modelo": juiz_fallback_modelo,
         "so_checks_deterministicos": not juiz_pedido,
         "eval_rpm": ultimo.eval_rpm if ultimo else None,
         "casos": {
@@ -164,7 +193,8 @@ def construir(
             "executados": len(executados),
             "avaliados": len(avaliados),
             "erro_infra": len(infra),
-            "judge_error": len(sem_nota),
+            "judge_error": len(com_erro),
+            "pendentes_do_juiz": len(pendentes),
             "nao_executados": [c.id for c in casos if c.id not in registros],
         },
         "aprovacao": {"geral": _resumo(avaliados), "por_tipo": por_tipo},
@@ -184,7 +214,12 @@ def construir(
         },
         "juiz": {
             "medias": medias,
-            "judge_error": [{"caso": r.caso_id, "motivo": r.juiz_erro} for r in sem_nota],
+            "judge_error": [{"caso": r.caso_id, "motivo": r.juiz_erro} for r in com_erro],
+            "pendentes": [r.caso_id for r in pendentes],
+            # Quantos casos cada modelo julgou. Mais de um modelo aqui: o run misturou juízes.
+            "julgados_por_modelo": dict(julgados_por),
+            "fallback_tentado": [r.caso_id for r in com_resposta if len(r.judge_models_tried) > 1],
+            "versao_diferente_da_pedida": versoes_diferentes,
         },
         "latencia_s": {
             "n": len(latencias),
@@ -194,15 +229,16 @@ def construir(
         "tokens": {
             "agente": tokens_agente,
             "juiz": tokens_juiz,
+            "juiz_fallback": tokens_juiz_fallback,
             "runs_sem_dado_de_tokens": sem_tokens,
             "runs": len(com_resposta),
         },
         "custo_estimado": {
             "agente": custo_agente,
             "juiz": custo_juiz,
-            "total": None
-            if custo_agente is None and custo_juiz is None
-            else round((custo_agente or 0) + (custo_juiz or 0), 6),
+            "juiz_fallback": custo_juiz_fallback,
+            "total": round(sum(custos), 6) if custos else None,
+            "incompleto": custo_parcial,
             "precos_informados": any(v is not None for v in vars_de(precos)),
         },
         "tools_fora_do_mcp": dict(fora_do_mcp),
@@ -216,7 +252,14 @@ def construir(
 
 
 def vars_de(precos: Precos) -> list[float | None]:
-    return [precos.agente_entrada, precos.agente_saida, precos.juiz_entrada, precos.juiz_saida]
+    return [
+        precos.agente_entrada,
+        precos.agente_saida,
+        precos.juiz_entrada,
+        precos.juiz_saida,
+        precos.juiz_fallback_entrada,
+        precos.juiz_fallback_saida,
+    ]
 
 
 def _arredondar(valor: float | None) -> float | None:
@@ -246,14 +289,11 @@ def formatar_markdown(r: dict[str, Any]) -> str:
         f"# Eval de resposta - {r['data']}",
         "",
         f"Run `{r['run_id']}`. Agente `copiloto-comer-fora`. "
-        + (
-            "**Só checks determinísticos (sem juiz).**"
-            if r["so_checks_deterministicos"]
-            else f"Juiz: `{r['juiz_modelo']}`."
-        ),
+        + ("**Só checks determinísticos (sem juiz).**" if r["so_checks_deterministicos"] else _juizes(r)),
         "",
         f"{c['no_arquivo']} casos no arquivo, {c['executados']} executados, {c['avaliados']} avaliados. "
-        f"Fora da conta: {c['erro_infra']} com `erro_infra` e {c['judge_error']} sem nota do juiz.",
+        f"Fora da conta: {c['erro_infra']} com `erro_infra`, {c['judge_error']} com `judge_error` e "
+        f"{c.get('pendentes_do_juiz', 0)} pendentes de julgamento.",
     ]
     if c["nao_executados"]:
         linhas.append(f"Não executados: {', '.join(c['nao_executados'])}.")
@@ -327,12 +367,18 @@ def formatar_markdown(r: dict[str, Any]) -> str:
                 for t, m in medias["por_tipo"].items()
             ),
         ]
+    linhas += _bloco_modelos_do_juiz(r)
     if r["juiz"]["judge_error"]:
         linhas += [
             "",
             "`judge_error`: "
             + ", ".join(f"{x['caso']} ({x['motivo']})" for x in r["juiz"]["judge_error"])
             + ".",
+        ]
+    if r["juiz"].get("pendentes"):
+        linhas += [
+            "",
+            "Pendentes de julgamento (o juiz não rodou neles): " + ", ".join(r["juiz"]["pendentes"]) + ".",
         ]
     lat = r["latencia_s"]
     linhas += ["", "## Latência", ""]
@@ -363,6 +409,40 @@ def formatar_markdown(r: dict[str, Any]) -> str:
     return "\n".join(linhas) + "\n"
 
 
+def _juizes(r: dict[str, Any]) -> str:
+    fallback = r["juiz_fallback_modelo"]
+    return f"Juiz: `{r['juiz_modelo']}`" + (f", fallback: `{fallback}`." if fallback else ".")
+
+
+def _bloco_modelos_do_juiz(r: dict[str, Any]) -> list[str]:
+    """Quem julgou cada caso. Aparece sempre que há fallback configurado ou mais de um modelo nas notas."""
+    j = r["juiz"]
+    por_modelo = j["julgados_por_modelo"]
+    if not r["juiz_fallback_modelo"] and len(por_modelo) <= 1 and not j["versao_diferente_da_pedida"]:
+        return []
+    linhas = [
+        "",
+        "Casos julgados por modelo: "
+        + (", ".join(f"`{m}` {n}" for m, n in sorted(por_modelo.items())) or "nenhum")
+        + f"; sem nota (`judge_error`): {len(j['judge_error'])}; pendentes: {len(j.get('pendentes', []))}.",
+    ]
+    if j["fallback_tentado"]:
+        linhas.append(
+            "O fallback foi chamado em: " + ", ".join(j["fallback_tentado"]) + ". "
+            "As notas desses casos não são comparáveis às do modelo primário sem essa ressalva."
+        )
+    if j["versao_diferente_da_pedida"]:
+        linhas.append(
+            "O provedor respondeu com outro modelo que o pedido em: "
+            + ", ".join(
+                f"{x['caso']} (pedido `{x['pedido']}`, respondeu `{x['respondeu']}`)"
+                for x in j["versao_diferente_da_pedida"]
+            )
+            + "."
+        )
+    return linhas
+
+
 def _tokens_texto(nome: str, t: dict[str, int]) -> str:
     return f"- {nome}: {t['entrada']} tokens de entrada, {t['saida']} de saída ({t['total']} no total)."
 
@@ -389,12 +469,19 @@ def _bloco_tokens(r: dict[str, Any]) -> list[str]:
     else:
         linhas.append("- Agente: **sem dados de tokens** (o orquestrador não devolveu `metrics`).")
     if t["juiz"]:
-        linhas.append(_tokens_texto("Juiz", t["juiz"]))
+        linhas.append(_tokens_texto(f"Juiz `{r['juiz_modelo']}`", t["juiz"]))
+    if t["juiz_fallback"]:
+        linhas.append(_tokens_texto(f"Fallback `{r['juiz_fallback_modelo']}`", t["juiz_fallback"]))
     if custo["total"] is not None:
-        linhas.append(
-            f"- Custo estimado: agente {_preco(custo['agente'])}, juiz {_preco(custo['juiz'])}, "
-            f"total {custo['total']} (na moeda dos preços informados)."
-        )
+        partes = f"agente {_preco(custo['agente'])}, juiz {_preco(custo['juiz'])}"
+        if t["juiz_fallback"]:
+            partes += f", fallback {_preco(custo['juiz_fallback'])}"
+        linhas.append(f"- Custo estimado: {partes}, total {custo['total']} (na moeda dos preços informados).")
+        if custo["incompleto"]:
+            linhas.append(
+                "  - **Incompleto:** o fallback gastou tokens e não há preço dele "
+                "(`PRECO_JUIZ_FALLBACK_ENTRADA_1M` e `PRECO_JUIZ_FALLBACK_SAIDA_1M`)."
+            )
         linhas.append("  - Não inclui tentativas que falharam nem chamadas que o orquestrador não contou.")
     elif custo["precos_informados"]:
         linhas.append("- Custo: preço informado só em parte, ou sem tokens do modelo que tem preço.")

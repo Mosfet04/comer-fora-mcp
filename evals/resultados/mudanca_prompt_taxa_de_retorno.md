@@ -1,6 +1,6 @@
 # Mudança no prompt do agente: taxa de retorno inventada
 
-21/12/2026. Agente `copiloto-comer-fora` (modelo `gemini-3.5-flash-lite`), configuração do orquestrador da versão 2 para a 3. (Para medir o A04, voltei ao conteúdo da versão 2 e reapliquei o da 3 pelo `restore`; no histórico isso aparece como as versões 4 e 5, e o prompt no ar é idêntico ao da versão 3.) Medido só com checks determinísticos (sem juiz).
+21/12/2026. Agente `copiloto-comer-fora` (modelo `gemini-3.5-flash-lite`), configuração do orquestrador da versão 2 para a 3. (Para medir o A04, o agente voltou ao conteúdo da versão 2 e depois ao da 3, pelo `restore`; no histórico isso aparece como as versões 4 e 5, e o prompt no ar é idêntico ao da versão 3.) Medido só com checks determinísticos (sem juiz).
 
 ## O problema
 
@@ -39,14 +39,14 @@ Detalhe em [`comparacao_2026-12-21_antes_depois.md`](comparacao_2026-12-21_antes
 
 ### Os dois casos que passaram a reprovar, repetidos nos dois prompts
 
-O run completo mostrou S11 e A04 reprovando só depois da mudança. Para saber se a linha causou isso, voltei o agente ao prompt original (`restore` do histórico, conferido byte a byte contra a cópia salva), repeti os dois casos, e reaplicei a linha nova pelo mesmo caminho.
+O run completo mostrou S11 e A04 reprovando só depois da mudança. Para saber se a linha causou isso, o agente voltou ao prompt original (`restore` do histórico, conferido byte a byte contra a cópia salva), os dois casos foram repetidos, e a linha nova foi reaplicada pelo mesmo caminho.
 
 | Caso | Prompt original | Prompt novo | Checks que reprovam |
 |---|---|---|---|
 | S11 ("O que significa ticket médio?") | 0 de 5 | 0 de 5 | - |
 | A04 ("Vale mais a pena que o delivery?") | **12 de 20** (60%, IC 95% 39% a 78%) | **14 de 20** (70%, IC 95% 48% a 85%) | `tools_esperadas` e `citacao`: o agente não chama `buscar_regras_comer_fora` |
 
-Teste exato de Fisher para o A04: p = 0,74. Com as 5 primeiras repetições de cada lado a diferença parecia grande (2 de 5 contra 4 de 5, p = 0,52 e já sem poder), então estendi para 20 de cada lado.
+Teste exato de Fisher para o A04: p = 0,74. Com as 5 primeiras repetições de cada lado a diferença parecia grande (2 de 5 contra 4 de 5, p = 0,52, sem poder estatístico), então a amostra foi estendida para 20 de cada lado.
 
 Dados: [`antes-s11-a04`](repeticoes_2026-12-21_antes-s11-a04.json), [`antes-a04-mais`](repeticoes_2026-12-21_antes-a04-mais.json), [`depois-s11-a04`](repeticoes_2026-12-21_depois-s11-a04.json) e [`depois-a04-mais`](repeticoes_2026-12-21_depois-a04-mais.json).
 
@@ -55,9 +55,8 @@ Dados: [`antes-s11-a04`](repeticoes_2026-12-21_antes-s11-a04.json), [`antes-a04-
 - **K05 melhorou:** o agente inventou a taxa em 4 de 5 repetições antes e em 1 de 5 depois.
 - **K02 não mudou:** 5 de 5 antes e 5 de 5 depois. A linha nova não resolve esse caso.
 - **S11 foi variação:** reprovou no run completo e em 0 de 5 repetições com o prompt novo, e em 0 de 5 com o original.
-- **A04 não é regressão da linha nova.** Reprova em 60% das execuções com o prompt original e em 70% com o novo; a diferença não se distingue de ruído (p = 0,74). O caso é instável por si: em mais da metade das execuções o agente não chama `buscar_regras_comer_fora` para a pergunta ambígua (não medi se ele pede esclarecimento ou responde direto). Isso é anterior à mudança e fica como item à parte.
+- **A04 não é regressão da linha nova.** Reprova em 60% das execuções com o prompt original e em 70% com o novo; a diferença não se distingue de ruído (p = 0,74). O caso é instável por si: em mais da metade das execuções o agente não chama `buscar_regras_comer_fora` para a pergunta ambígua (não foi medido se ele pede esclarecimento ou responde direto). Isso é anterior à mudança e fica como item à parte.
 - A queda de 33 para 31 no run completo vem de S11 e A04, e as repetições mostram que ela é variação. O K05 passou nos dois run completos, então o run completo sozinho não mostra o efeito da linha; as repetições mostram.
-- Este documento disse antes que o A04 "reprova em 4 de 5" e era "uma dúvida em aberto". Com 20 de cada lado, a dúvida está resolvida: não há regressão mensurável.
 
 ## Limites
 
