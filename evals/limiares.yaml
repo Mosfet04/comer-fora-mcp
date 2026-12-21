@@ -1,0 +1,28 @@
+# Pisos do gate de recuperação (evals/gate_recuperacao.py, job "gate-da-base" da CI).
+#
+# piso = ultimo - folga. "ultimo" é o resultado medido em 21/12/2026 sobre kb/ e evals/casos.yaml (a base não
+# mudou desde o commit 99ff2d1), com o k abaixo. O gate falha se uma métrica ficar abaixo do piso; igual ao
+# piso passa.
+#
+# Folgas, pelo tamanho da amostra (25 casos com documento esperado, 5 de conflito):
+#   hit3           0.04  um caso a mais fora dos 3 primeiros documentos (1/25) ainda passa; dois não.
+#   mrr            0.03  um caso caindo da 1ª para a 2ª posição custa 0.02; um assim passa, dois não.
+#   vigente_acima  0.00  são 5 casos: perder um custa 0.20, então qualquer perda reprova.
+#
+# Hit@3, MRR e "vigente acima" têm a mesma definição do RESUMO.md. O gate roda sem .env: usa o limiar de
+# cobertura de fábrica (montagem.LIMIAR_PADRAO) e, no hybrid, só o cache versionado em evals/embeddings_cache.
+#
+# Ao mudar a base: se os números melhoraram, suba "ultimo". Se pioraram de propósito, a mudança do piso vai
+# no mesmo commit, com o motivo na mensagem. Mudou embedding_model: recalibre os limiares e refaça o cache
+# (python -m evals.gate_recuperacao --atualizar-cache).
+k: 5
+embedding_model: gemini-embedding-2
+modos:
+  bm25:
+    hit3: {ultimo: 0.96, folga: 0.04}
+    mrr: {ultimo: 0.823, folga: 0.03}
+    vigente_acima: {ultimo: 1.0, folga: 0.0}
+  hybrid:
+    hit3: {ultimo: 1.0, folga: 0.04}
+    mrr: {ultimo: 0.98, folga: 0.03}
+    vigente_acima: {ultimo: 1.0, folga: 0.0}

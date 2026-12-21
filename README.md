@@ -138,6 +138,27 @@ O padrão é `hybrid`: empata com o melhor recall e tem o maior MRR. Em 30 casos
 
 **Limiar de cobertura.** Nos modos com embedding, a maior confiança fora do escopo foi 0,695 e a menor dentro dele, 0,720. O limiar é 0,71. Ele foi escolhido nesses mesmos casos, então foi conferido uma vez com 20 perguntas novas, que não estão no repositório: barrou as 10 fora de escopo e aceitou 9 das 10 válidas.
 
+## CI e gate da base
+
+`.github/workflows/ci.yml` roda em todo push e pull request. Não usa nenhum secret, pede só `contents: read` e fixa as actions pelo SHA do commit. São dois jobs:
+
+- **qualidade:** `ruff check`, `ruff format --check`, `mypy` e `pytest`. O `pytest` roda com um proxy apontando para uma porta morta, então qualquer chamada de saída falha na hora em vez de passar por acaso.
+- **gate-da-base:** `python -m evals.gate_recuperacao`, em três passos: valida o front matter e a consistência de `kb/` (campos, semver, cadeia `substitui`, regra de giftback vigente única, documentos que `casos.yaml` espera); mede a recuperação em bm25; mede em hybrid lendo só de `evals/embeddings_cache/`, com o Gemini desligado.
+
+O gate sai com 1 se Hit@3, MRR ou "vigente acima do revogado" ficarem abaixo do piso de `evals/limiares.yaml`, e com 2 se a base for inválida ou o cache não cobrir a base e as perguntas. Hit@3 conta o documento esperado entre os 3 primeiros documentos distintos (a mesma definição do `RESUMO.md`). O piso é o último resultado menos uma folga, e as duas partes ficam escritas no arquivo:
+
+| Métrica | bm25: último / piso | hybrid: último / piso | Folga |
+|---|---|---|---|
+| Hit@3 | 0,96 / 0,92 | 1,00 / 0,96 | 0,04: um caso de 25 |
+| MRR | 0,823 / 0,793 | 0,98 / 0,95 | 0,03: um caso caindo da 1ª para a 2ª posição custa 0,02 |
+| Vigente acima do revogado | 1,00 / 1,00 | 1,00 / 1,00 | 0: são 5 casos, e perder um custa 0,20 |
+
+O gate ignora o `.env` e o `COVERAGE_THRESHOLD` do ambiente: usa o limiar de cobertura de fábrica. Para rodar localmente: `python -m evals.gate_recuperacao --modos bm25 hybrid`. Se os números melhoraram, suba `ultimo` no YAML; baixar um piso exige dizer o motivo no mesmo commit.
+
+**Cache de embeddings versionado.** `evals/embeddings_cache/` tem um vetor por seção da base e por pergunta dos casos (131 vetores, 540 KB). Embeddings não são segredo. O cache usa a mesma classe e a mesma chave do servidor, mas o gate nunca chama a API: vetor ausente é erro. Quando uma seção de `kb/` ou uma pergunta de `casos.yaml` muda, o passo hybrid falha dizendo que o cache não cobre. A correção é local: `python -m evals.gate_recuperacao --atualizar-cache` (usa a chave do `.env`, aproveita o cache local, gera só o que falta e deixa no diretório apenas o que o eval usa), e o resultado entra no mesmo commit da mudança. O passo bm25 não depende do cache.
+
+O gate mede só o recuperador, nos 30 casos de recuperação. Ele não substitui o eval de resposta, que depende do agente e do juiz e fica fora da CI.
+
 ## Como rodar os evals de resposta
 
 O eval de recuperação mede a busca. Este mede o que o dono do restaurante lê: o agente `copiloto-comer-fora`, no orquestrador, chamando as tools deste repo. Ele não altera o servidor nem o schema das tools.

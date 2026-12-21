@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  qualidade:
+    name: qualidade
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Instalar as dependências
+        run: |
+          pip install -r requirements-dev.txt
+          pip install --no-deps -e .
+      - name: ruff check
+        run: ruff check .
+      - name: ruff format
+        run: ruff format --check .
+      - name: mypy
+        run: mypy
+      # Os passos com proxy morto não podem depender de rede: qualquer chamada de saída falha na hora.
+      - name: pytest (sem rede)
+        env:
+          HTTP_PROXY: http://127.0.0.1:9
+          HTTPS_PROXY: http://127.0.0.1:9
+          NO_PROXY: 127.0.0.1,localhost
+        run: pytest -q
+
+  gate-da-base:
+    name: gate-da-base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Instalar as dependências
+        run: |
+          pip install -r requirements.txt
+          pip install --no-deps -e .
+      - name: Front matter e consistência da base
+        env:
+          HTTP_PROXY: http://127.0.0.1:9
+          HTTPS_PROXY: http://127.0.0.1:9
+          NO_PROXY: 127.0.0.1,localhost
+        run: python -m evals.gate_recuperacao --so-base
+      - name: Recuperação em bm25 contra os limiares
+        env:
+          HTTP_PROXY: http://127.0.0.1:9
+          HTTPS_PROXY: http://127.0.0.1:9
+          NO_PROXY: 127.0.0.1,localhost
+        run: python -m evals.gate_recuperacao --modos bm25
+      # Só lê evals/embeddings_cache. Se a base ou os casos mudaram, o cache não cobre e o passo falha
+      # dizendo para rodar localmente: python -m evals.gate_recuperacao --atualizar-cache
+      - name: Recuperação em hybrid, só do cache de embeddings
+        if: success() || failure()
+        env:
+          GEMINI_API_KEY: ""
+          HTTP_PROXY: http://127.0.0.1:9
+          HTTPS_PROXY: http://127.0.0.1:9
+          NO_PROXY: 127.0.0.1,localhost
+        run: python -m evals.gate_recuperacao --modos hybrid
