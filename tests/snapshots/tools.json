@@ -57,7 +57,7 @@
   },
   {
     "name": "simular_giftback",
-    "description": "Calcula o custo mensal do Giftback, a receita incremental estimada e o resultado líquido para um restaurante. O cálculo é determinístico e usa a regra vigente. Use sempre que a pergunta pedir valores do Giftback; não faça a conta por conta própria.\n\nComo usar:\n- Peça ao usuário os dados que faltarem. Não invente ticket médio, reservas nem taxa de retorno.\n- Percentuais são frações: 0.10 significa 10%.\n- Ao responder, informe as premissas e a versão da regra usada, e deixe claro que é uma estimativa.",
+    "description": "Calcula o custo mensal do Giftback, a receita incremental estimada e o resultado líquido para um restaurante. O cálculo é determinístico e usa a regra vigente. Use sempre que a pergunta pedir valores do Giftback; não faça a conta por conta própria.\n\nComo usar:\n- Peça ao usuário os dados que faltarem. Não invente ticket médio, reservas nem percentual.\n- A taxa de retorno é opcional. Se o usuário não a informou, omita o parâmetro: a tool devolve custo_mensal e taxa_retorno_equilibrio, deixa receita_incremental e resultado_liquido nulos e lista taxa_retorno_estimada em faltando. Então informe o custo e peça a taxa ao usuário para estimar receita e resultado. Nunca invente a taxa.\n- Percentuais são frações: 0.10 significa 10%.\n- Ao responder, informe as premissas e a versão da regra usada, e deixe claro que é uma estimativa.",
     "inputSchema": {
       "properties": {
         "ticket_medio": {
@@ -82,18 +82,25 @@
           "type": "number"
         },
         "taxa_retorno_estimada": {
-          "description": "Fração dos clientes que voltam por causa do Giftback: 0.20 é 20%.",
-          "maximum": 1,
-          "minimum": 0,
-          "title": "Taxa Retorno Estimada",
-          "type": "number"
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fração dos clientes que voltam por causa do Giftback: 0.20 é 20%. Opcional: omita quando o usuário não informou.",
+          "title": "Taxa Retorno Estimada"
         }
       },
       "required": [
         "ticket_medio",
         "reservas_mes",
-        "percentual_giftback",
-        "taxa_retorno_estimada"
+        "percentual_giftback"
       ],
       "title": "simular_giftbackArguments",
       "type": "object"

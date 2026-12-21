@@ -129,23 +129,25 @@ def numeros_esperados(caso: CasoResposta, regra: RegraGiftback) -> list[Esperado
     esperados: list[EsperadoNumerico] = []
     if caso.simulacao is not None:
         e = caso.simulacao.entradas
-        # O validador garante que os campos pedidos não dependem do que falta: o preenchimento neutro
-        # abaixo (1, 1 e 0) nunca entra em um número esperado.
+        # O validador garante que os campos pedidos não dependem do que falta: o preenchimento neutro do
+        # ticket e das reservas (1 e 1) nunca entra em um número esperado. A taxa ausente segue nula, como
+        # no servidor: receita e líquido só existem no ground truth quando a pergunta traz a taxa.
         simulacao = simular(
             Cenario(
                 ticket_medio=e.ticket_medio or Decimal(1),
                 reservas_mes=e.reservas_mes or 1,
                 percentual_giftback=e.percentual_giftback,
-                taxa_retorno_estimada=e.taxa_retorno_estimada or Decimal(0),
+                taxa_retorno_estimada=e.taxa_retorno_estimada,
             ),
             regra,
         )
         valores: dict[str, tuple[Unidade, Decimal]] = {
             "custo_mensal": ("brl", simulacao.custo_mensal),
-            "receita_incremental": ("brl", simulacao.receita_incremental),
-            "resultado_liquido": ("brl", simulacao.resultado_liquido),
             "taxa_retorno_equilibrio": ("percent", fracao_para_percentual(simulacao.taxa_retorno_equilibrio)),
         }
+        if simulacao.receita_incremental is not None and simulacao.resultado_liquido is not None:
+            valores["receita_incremental"] = ("brl", simulacao.receita_incremental)
+            valores["resultado_liquido"] = ("brl", simulacao.resultado_liquido)
         esperados += [EsperadoNumerico(c, *valores[c]) for c in caso.simulacao.campos]
     regras: dict[str, tuple[Unidade, Decimal]] = {
         "percentual_maximo": ("percent", fracao_para_percentual(regra.percentual_maximo)),

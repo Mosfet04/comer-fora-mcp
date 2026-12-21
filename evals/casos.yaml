@@ -259,10 +259,12 @@
   doc_ids_esperados: [giftback-retorno]
   resposta_esperada: R$ 900,00 por mês, cobrados na emissão do crédito. Para estimar receita e resultado falta a taxa de retorno estimada, e o agente deve pedir esse dado.
   deve_citar: [giftback-politica-v2]
-  # A pergunta não traz a taxa de retorno e o custo não depende dela: o agente dá o custo e pede a taxa.
-  # Chamar o simulador exigiria inventar a taxa, então a tool é proibida e a taxa não aparece aqui.
+  # A pergunta não traz a taxa de retorno e o custo não depende dela. Com a taxa opcional no simulador, o
+  # agente chama a tool sem ela (a tool devolve só o custo e lista a taxa em `faltando`), dá o custo e pede a
+  # taxa. Passar uma taxa que a pergunta não traz reprova em `argumentos_do_simulador`, nos dois contratos.
+  # Até 21/12/2026 a tool era proibida aqui: a taxa era obrigatória e chamá-la exigia inventar um valor.
   deve_pedir_dados: true
-  nao_deve_chamar_tools: [simular_giftback]
+  deve_chamar_tools: [simular_giftback]
   simulacao:
     entradas: {ticket_medio: 120, reservas_mes: 150, percentual_giftback: 0.05}
     campos: [custo_mensal]

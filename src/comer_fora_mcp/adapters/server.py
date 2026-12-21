@@ -103,20 +103,23 @@ def criar_servidor(buscador: Buscador, regra: RegraGiftback) -> FastMCP[None]:
         ticket_medio: TicketMedio,
         reservas_mes: ReservasMes,
         percentual_giftback: PercentualGiftback,
-        taxa_retorno_estimada: TaxaRetorno,
+        taxa_retorno_estimada: TaxaRetorno = None,
     ) -> SimulacaoSaida:
         inicio = perf_counter()
         cenario = Cenario(
             ticket_medio=Decimal(str(ticket_medio)),
             reservas_mes=reservas_mes,
             percentual_giftback=Decimal(str(percentual_giftback)),
-            taxa_retorno_estimada=Decimal(str(taxa_retorno_estimada)),
+            taxa_retorno_estimada=None
+            if taxa_retorno_estimada is None
+            else Decimal(str(taxa_retorno_estimada)),
         )
         simulacao = simular(cenario, regra)
         registrar(
             "tool_ok",
             tool="simular_giftback",
             latencia_ms=_ms_desde(inicio),
+            faltando=simulacao.faltando,
             regras=[f"{regra.doc_id}@{regra.versao}"],
         )
         return SimulacaoSaida.de(simulacao, regra)

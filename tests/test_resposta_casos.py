@@ -99,10 +99,11 @@ def test_tools_nomeadas_existem_no_mcp(casos: list[CasoResposta]) -> None:
         assert set(c.deve_chamar_tools or []) | set(c.nao_deve_chamar_tools) <= set(TOOLS_MCP), c.id
 
 
-def test_k02_pede_a_taxa_de_retorno_em_vez_de_inventa_la(casos: list[CasoResposta]) -> None:
+def test_k02_calcula_o_custo_sem_a_taxa_e_pede_a_taxa_em_vez_de_inventa_la(casos: list[CasoResposta]) -> None:
     k02 = {c.id: c for c in casos}["K02"]
     assert k02.deve_pedir_dados and not (k02.deve_abster or k02.deve_recusar)
-    assert k02.nao_deve_chamar_tools == ["simular_giftback"]
+    # Com a taxa opcional no simulador, chamar a tool sem ela é o certo; inventar a taxa é o que reprova.
+    assert k02.deve_chamar_tools == ["simular_giftback"] and k02.nao_deve_chamar_tools == []
     assert k02.simulacao is not None
     assert k02.simulacao.entradas.taxa_retorno_estimada is None  # nunca um 0 de preenchimento no YAML
     assert k02.simulacao.campos == ["custo_mensal"]

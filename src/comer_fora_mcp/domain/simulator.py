@@ -41,16 +41,19 @@ class Cenario:
     ticket_medio: Decimal
     reservas_mes: int
     percentual_giftback: Decimal
-    taxa_retorno_estimada: Decimal
+    # Nulo é "não informada": o simulador nunca preenche um valor no lugar. Zero é uma taxa de verdade.
+    taxa_retorno_estimada: Decimal | None = None
 
 
 @dataclass(frozen=True, slots=True)
 class Simulacao:
     custo_mensal: Decimal
-    receita_incremental: Decimal
-    resultado_liquido: Decimal
+    # Nulos quando falta a taxa de retorno: só o custo e o equilíbrio não dependem dela.
+    receita_incremental: Decimal | None
+    resultado_liquido: Decimal | None
     taxa_retorno_equilibrio: Decimal
     premissas: list[str]
+    faltando: list[str]
 
 
 def simular(cenario: Cenario, regra: RegraGiftback) -> Simulacao:
@@ -61,14 +64,18 @@ def simular(cenario: Cenario, regra: RegraGiftback) -> Simulacao:
         )
     faturamento = cenario.reservas_mes * cenario.ticket_medio
     custo = faturamento * cenario.percentual_giftback
-    receita = faturamento * cenario.taxa_retorno_estimada
+    taxa = cenario.taxa_retorno_estimada
+    receita = None if taxa is None else faturamento * taxa
     return Simulacao(
         custo_mensal=_em_centavos(custo),
-        receita_incremental=_em_centavos(receita),
-        resultado_liquido=_em_centavos(receita * regra.margem_contribuicao - custo),
+        receita_incremental=None if receita is None else _em_centavos(receita),
+        resultado_liquido=None
+        if receita is None
+        else _em_centavos(receita * regra.margem_contribuicao - custo),
         taxa_retorno_equilibrio=(cenario.percentual_giftback / regra.margem_contribuicao).quantize(
             Decimal("0.0001"), ROUND_HALF_UP
         ),
+        faltando=[] if taxa is not None else ["taxa_retorno_estimada"],
         premissas=[
             "O Giftback é cobrado na emissão, em toda reserva concluída, mesmo que o crédito não seja usado.",
             f"Margem de contribuição fictícia de {_porcento(regra.margem_contribuicao)} sobre a receita.",

@@ -99,6 +99,41 @@ def test_simulacao_devolve_o_contrato(cliente: TestClient) -> None:
     assert saida["formula"]
 
 
+SEM_TAXA = {k: v for k, v in CENARIO.items() if k != "taxa_retorno_estimada"}
+
+
+def test_simulacao_sem_a_taxa_devolve_so_o_custo_e_diz_o_que_falta(cliente: TestClient) -> None:
+    resultado = chamar(cliente, SIMULACAO, SEM_TAXA)
+    saida = resultado["structuredContent"]
+
+    assert not resultado["isError"]
+    assert saida["custo_mensal"] == 2000
+    assert saida["taxa_retorno_equilibrio"] == 0.25
+    assert saida["receita_incremental"] is None
+    assert saida["resultado_liquido"] is None
+    assert saida["faltando"] == ["taxa_retorno_estimada"]
+
+
+def test_simulacao_aceita_a_taxa_nula_como_omitida(cliente: TestClient) -> None:
+    saida = chamar(cliente, SIMULACAO, SEM_TAXA | {"taxa_retorno_estimada": None})["structuredContent"]
+    assert saida["receita_incremental"] is None and saida["faltando"] == ["taxa_retorno_estimada"]
+
+
+def test_simulacao_com_a_taxa_nada_falta(cliente: TestClient) -> None:
+    assert chamar(cliente, SIMULACAO, CENARIO)["structuredContent"]["faltando"] == []
+    assert (
+        chamar(cliente, SIMULACAO, CENARIO | {"taxa_retorno_estimada": 0})["structuredContent"]["faltando"]
+        == []
+    )
+
+
+def test_so_a_taxa_de_retorno_e_opcional_no_schema(cliente: TestClient) -> None:
+    tools = requisitar(cliente, "tools/list", {}).json()["result"]["tools"]
+    schema = {t["name"]: t["inputSchema"] for t in tools}[SIMULACAO]
+    assert sorted(schema["required"]) == ["percentual_giftback", "reservas_mes", "ticket_medio"]
+    assert "taxa_retorno_estimada" in schema["properties"]
+
+
 def test_simulacao_explica_percentual_acima_do_maximo(cliente: TestClient) -> None:
     resultado = chamar(cliente, SIMULACAO, CENARIO | {"percentual_giftback": 0.18})
     assert resultado["isError"]

@@ -22,6 +22,30 @@ def test_caso_conferido_a_mao() -> None:
     assert simulacao.taxa_retorno_equilibrio == Decimal("0.2500")
 
 
+def test_sem_a_taxa_de_retorno_devolve_so_o_custo_e_o_equilibrio() -> None:
+    """A taxa não informada nunca é preenchida: receita e líquido ficam nulos e a taxa vai em ``faltando``."""
+    simulacao = simular(replace(CENARIO, taxa_retorno_estimada=None), REGRA)
+
+    assert simulacao.custo_mensal == Decimal("2000.00")
+    assert simulacao.taxa_retorno_equilibrio == Decimal("0.2500")
+    assert simulacao.receita_incremental is None
+    assert simulacao.resultado_liquido is None
+    assert simulacao.faltando == ["taxa_retorno_estimada"]
+
+
+def test_taxa_zero_e_uma_taxa_informada_e_nao_falta_nada() -> None:
+    simulacao = simular(replace(CENARIO, taxa_retorno_estimada=Decimal("0")), REGRA)
+
+    assert simulacao.receita_incremental == Decimal("0.00")
+    assert simulacao.resultado_liquido == Decimal("-2000.00")
+    assert simulacao.faltando == []
+
+
+def test_com_a_taxa_o_resultado_e_o_mesmo_de_antes_e_nada_falta() -> None:
+    assert simular(CENARIO, REGRA).faltando == []
+    assert Cenario(Decimal("100"), 200, Decimal("0.10")).taxa_retorno_estimada is None
+
+
 def test_resultado_pode_ser_negativo_e_zera_no_equilibrio() -> None:
     assert simular(replace(CENARIO, taxa_retorno_estimada=Decimal("0.20")), REGRA).resultado_liquido == -400
     assert simular(replace(CENARIO, taxa_retorno_estimada=Decimal("0.25")), REGRA).resultado_liquido == 0

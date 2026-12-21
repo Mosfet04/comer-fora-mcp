@@ -5,6 +5,7 @@ o hash; confira com ``python scripts/schema_hash.py``.
 """
 
 from datetime import date
+from decimal import Decimal
 from typing import Annotated
 
 from pydantic import BaseModel, Field, StringConstraints
@@ -29,7 +30,11 @@ restaurante. O cálculo é determinístico e usa a regra vigente. Use sempre que
 Giftback; não faça a conta por conta própria.
 
 Como usar:
-- Peça ao usuário os dados que faltarem. Não invente ticket médio, reservas nem taxa de retorno.
+- Peça ao usuário os dados que faltarem. Não invente ticket médio, reservas nem percentual.
+- A taxa de retorno é opcional. Se o usuário não a informou, omita o parâmetro: a tool devolve custo_mensal \
+e taxa_retorno_equilibrio, deixa receita_incremental e resultado_liquido nulos e lista taxa_retorno_estimada \
+em faltando. Então informe o custo e peça a taxa ao usuário para estimar receita e resultado. \
+Nunca invente a taxa.
 - Percentuais são frações: 0.10 significa 10%.
 - Ao responder, informe as premissas e a versão da regra usada, e deixe claro que é uma estimativa."""
 
@@ -67,11 +72,14 @@ PercentualGiftback = Annotated[
     ),
 ]
 TaxaRetorno = Annotated[
-    float,
+    float | None,
     Field(
         ge=0,
         le=1,
-        description="Fração dos clientes que voltam por causa do Giftback: 0.20 é 20%.",
+        description=(
+            "Fração dos clientes que voltam por causa do Giftback: 0.20 é 20%. "
+            "Opcional: omita quando o usuário não informou."
+        ),
     ),
 ]
 
@@ -120,9 +128,11 @@ class RegraUsada(BaseModel):
 
 class SimulacaoSaida(BaseModel):
     custo_mensal: float
-    receita_incremental: float
-    resultado_liquido: float
+    receita_incremental: float | None
+    resultado_liquido: float | None
     taxa_retorno_equilibrio: float
+    # Entradas opcionais que não vieram. Vazio: nada faltou.
+    faltando: list[str]
     premissas: list[str]
     regra: RegraUsada
     formula: str
@@ -131,10 +141,15 @@ class SimulacaoSaida(BaseModel):
     def de(cls, simulacao: Simulacao, regra: RegraGiftback) -> "SimulacaoSaida":
         return cls(
             custo_mensal=float(simulacao.custo_mensal),
-            receita_incremental=float(simulacao.receita_incremental),
-            resultado_liquido=float(simulacao.resultado_liquido),
+            receita_incremental=_float_ou_nulo(simulacao.receita_incremental),
+            resultado_liquido=_float_ou_nulo(simulacao.resultado_liquido),
             taxa_retorno_equilibrio=float(simulacao.taxa_retorno_equilibrio),
+            faltando=simulacao.faltando,
             premissas=simulacao.premissas,
             regra=RegraUsada(doc_id=regra.doc_id, versao=regra.versao),
             formula=FORMULA,
         )
+
+
+def _float_ou_nulo(valor: Decimal | None) -> float | None:
+    return None if valor is None else float(valor)

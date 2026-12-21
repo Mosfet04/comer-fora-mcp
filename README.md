@@ -7,7 +7,7 @@ Servidor MCP que responde regras e calcula o Giftback do Comer Fora para donos e
 | Tool | O que faz |
 |---|---|
 | `buscar_regras_comer_fora` | Devolve trechos das regras com `doc_id`, versão e status. Informa quando a base não cobre a pergunta e quando há versões em conflito. |
-| `simular_giftback` | Calcula custo mensal, receita incremental e resultado líquido pela regra vigente, sem LLM. |
+| `simular_giftback` | Calcula custo mensal, receita incremental e resultado líquido pela regra vigente, sem LLM. A taxa de retorno é opcional: sem ela, devolve só o custo e a taxa de equilíbrio, deixa receita e líquido `null` e lista `taxa_retorno_estimada` em `faltando`. |
 
 ## Rodar local
 
@@ -259,10 +259,18 @@ A linha acrescentada ao prompt, logo depois da que manda usar `simular_giftback`
 
 O prompt já tinha "nunca invente ticket médio, reservas ou taxa de retorno", e o agente violava isso no K02 e no K05. A linha nova é uma versão mais explícita da mesma regra. Os relatórios `resposta_*_antes` e `resposta_*_depois`, as repetições, a comparação e o resumo da mudança (`mudanca_prompt_taxa_de_retorno.md`) estão em `evals/resultados/`.
 
+**Mudar o contrato de uma tool.** O orquestrador só aceita a tool se o hash do schema que o servidor lista for o fixado no campo `mcp_tools` do documento de tools (`/admin/config/tools/comer_fora`). Nome, descrição e tipos de entrada entram no hash. A ordem:
+
+1. Altere `contrato.py`, rode `scripts/schema_hash.py --gravar` e confira que só o hash da tool alterada mudou.
+2. Publique a imagem com tag nova no ghcr e rode o `az containerapp update` da seção Azure.
+3. Leia o schema do servidor **no ar** (`tools/list` com o bearer do servidor), calcule o hash e fixe esse valor no documento de tools com `PUT` e `If-Match`. Entre os passos 2 e 3 o orquestrador recusa a tool alterada; a outra tool segue funcionando.
+4. Antes de repetir qualquer caso, faça uma chamada ao agente e confira que a tool aparece em `tools[]`. Com o hash errado, a tool é recusada, o agente nunca a chama, e `argumentos_do_simulador` passa sem ter verificado nada: um "zerou" falso.
+5. Para voltar atrás: `az containerapp update --image` com a tag anterior e `POST /admin/config/tools/comer_fora/history/<versão>/restore` com o `If-Match` atual.
+
 ### Cuidados com a leitura
 
 - O `user_id` é `eval-runner-<run_id>` (prefixo em `EVAL_USER_ID_PREFIXO`): um usuário novo a cada run, e o mesmo em `--resume`. Se o agente guardar memória por usuário, os casos do mesmo run ainda podem vazar contexto uns para os outros. O relatório lista as tools fora do MCP que o agente chamou, e uma tool de memória ali é o sinal.
-- A pergunta `K02` não traz a taxa de retorno, e o custo (R$ 900) não depende dela. O esperado é dar o custo e pedir a taxa, sem chamar `simular_giftback` (chamá-lo exigiria inventar a taxa). Como o agente faz a conta sozinho, o número que o simulador calcularia vale como origem em `sem_numero_inventado`; contas intermediárias (por exemplo, o faturamento de R$ 18.000) aparecem como "sem origem": veja a resposta antes de culpar o agente.
+- A pergunta `K02` não traz a taxa de retorno, e o custo (R$ 900) não depende dela. O esperado é chamar `simular_giftback` sem a taxa, dar o custo e pedir a taxa. Até a versão 0.1.0 do servidor a taxa era obrigatória e o caso proibia a tool (chamá-la exigia inventar o valor); a definição mudou junto com o contrato. Como o agente faz a conta sozinho, o número que o simulador calcularia vale como origem em `sem_numero_inventado`; contas intermediárias (por exemplo, o faturamento de R$ 18.000) aparecem como "sem origem": veja a resposta antes de culpar o agente.
 - O juiz e o agente podem ser da mesma família de modelos, o que tende a favorecer a resposta. Por isso a calibração existe.
 - Quando o agente pede dados (K04), ele repete os exemplos de formato da descrição dos parâmetros das tools ("0.10 é 10%"). Isso passa em `sem_numero_inventado`, porque o check lê essas descrições do schema MCP.
 - No smoke de 21/12/2026 o agente preencheu `taxa_retorno_estimada` (0,2) sozinho ao chamar `simular_giftback` no K05, cuja pergunta não traz a taxa. `argumentos_do_simulador` reprova isso, e o relatório diz qual argumento não está na pergunta.
