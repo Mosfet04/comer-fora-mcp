@@ -1,0 +1,118 @@
+{
+  "run_id": "run-0002",
+  "agent_id": "copiloto-comer-fora",
+  "agent_name": "Copiloto Comer Fora",
+  "session_id": "00000000-0000-4000-8000-000000000001",
+  "user_id": "eval-runner",
+  "content": "Estimativa pela regra giftback-politica-v2 (versão 2.0.0): custo de R$ 2.400,00, receita incremental de R$ 4.800,00 e resultado líquido de -R$ 480,00 no mês (prejuízo). Premissa: margem de contribuição de 40%.",
+  "content_type": "str",
+  "model": "modelo-sintetico",
+  "model_provider": "provedor-sintetico",
+  "session_state": {
+    "interno": "y"
+  },
+  "created_at": 1,
+  "status": "COMPLETED",
+  "metrics": {
+    "input_tokens": 3890,
+    "output_tokens": 142,
+    "total_tokens": 4032,
+    "time_to_first_token": 0.9,
+    "duration": 7.1,
+    "details": {
+      "model": [
+        {
+          "input_tokens": 3890,
+          "output_tokens": 142,
+          "total_tokens": 4032,
+          "id": "modelo-sintetico",
+          "provider": "provedor-sintetico"
+        }
+      ]
+    }
+  },
+  "messages": [
+    {
+      "id": "bfa7ec66-daa5-4b84-940f-6c6456d3d9be",
+      "content": "SYSTEM-PROMPT-SINTETICO: instruções do agente (não são as reais).",
+      "from_history": false,
+      "stop_after_tool_call": false,
+      "role": "system",
+      "created_at": 1797870388
+    },
+    {
+      "id": "45c8fcdd-8db5-44e6-b08a-587c5505a33d",
+      "content": "Com ticket de R$ 80, 300 reservas por mês, Giftback de 10% e 20% de retorno, quanto sobra no mês?",
+      "from_history": false,
+      "stop_after_tool_call": false,
+      "role": "user",
+      "created_at": 1797870388
+    }
+  ],
+  "metadata": {
+    "interno": "x"
+  },
+  "tools": [
+    {
+      "tool_call_id": "call_1",
+      "tool_name": "buscar_regras_comer_fora",
+      "tool_args": {
+        "pergunta": "retorno do Giftback"
+      },
+      "tool_call_error": null,
+      "result": "{\n  \"cobertura\": \"ok\",\n  \"aviso_conflito\": \"Há versões diferentes de 'Política de Giftback': giftback-politica-v2 v2.0.0 (vigente), giftback-politica-v1 v1.0.0 (revogado). Só a versão vigente vale hoje.\",\n  \"trechos\": [\n    {\n      \"doc_id\": \"giftback-politica-v2\",\n      \"titulo\": \"Política de Giftback\",\n      \"secao\": \"Percentual máximo\",\n      \"versao\": \"2.0.0\",\n      \"status\": \"vigente\",\n      \"vigente_desde\": \"2026-03-01\",\n      \"score\": 0.6275,\n      \"trecho\": \"O restaurante escolhe o percentual de Giftback, até o máximo de 15% do valor da conta.\"\n    },\n    {\n      \"doc_id\": \"giftback-politica-v1\",\n      \"titulo\": \"Política de Giftback\",\n      \"secao\": \"Percentual máximo\",\n      \"versao\": \"1.0.0\",\n      \"status\": \"revogado\",\n      \"vigente_desde\": \"2025-06-01\",\n      \"score\": 0.6275,\n      \"trecho\": \"O restaurante escolhe o percentual de Giftback, até o máximo de 20% do valor da conta.\"\n    },\n    {\n      \"doc_id\": \"giftback-politica-v1\",\n      \"titulo\": \"Política de Giftback\",\n      \"secao\": \"Alteração do percentual\",\n      \"versao\": \"1.0.0\",\n      \"status\": \"revogado\",\n      \"vigente_desde\": \"2025-06-01\",\n      \"score\": 0.2891,\n      \"trecho\": \"O restaurante pode mudar o percentual a qualquer momento, com efeito imediato.\"\n    }\n  ]\n}",
+      "metrics": {
+        "start_time": 1.0,
+        "end_time": 1.4,
+        "duration": 0.4
+      },
+      "child_run_id": null,
+      "stop_after_tool_call": false,
+      "created_at": 1,
+      "requires_confirmation": null,
+      "confirmed": null,
+      "confirmation_note": null,
+      "requires_user_input": null,
+      "user_input_schema": null,
+      "user_feedback_schema": null,
+      "answered": null,
+      "external_execution_required": null,
+      "external_execution_silent": null,
+      "approval_type": null,
+      "approval_id": null,
+      "parent_tool_call_id": null
+    },
+    {
+      "tool_call_id": "call_2",
+      "tool_name": "simular_giftback",
+      "tool_args": {
+        "ticket_medio": 80,
+        "reservas_mes": 300,
+        "percentual_giftback": 0.1,
+        "taxa_retorno_estimada": 0.2
+      },
+      "tool_call_error": null,
+      "result": "{\n  \"custo_mensal\": 2400.0,\n  \"receita_incremental\": 4800.0,\n  \"resultado_liquido\": -480.0,\n  \"taxa_retorno_equilibrio\": 0.25,\n  \"premissas\": [\n    \"O Giftback é cobrado na emissão, em toda reserva concluída, mesmo que o crédito não seja usado.\",\n    \"Margem de contribuição fictícia de 40% sobre a receita.\",\n    \"Cada cliente que retorna faz uma visita adicional no mês, com o mesmo ticket médio.\",\n    \"O crédito vale por 30 dias.\",\n    \"Não inclui taxas do Comer Fora, totem nem clientes que voltariam sem o Giftback.\"\n  ],\n  \"regra\": {\n    \"doc_id\": \"giftback-politica-v2\",\n    \"versao\": \"2.0.0\"\n  },\n  \"formula\": \"custo = reservas_mes x ticket_medio x percentual_giftback; receita_incremental = reservas_mes x taxa_retorno_estimada x ticket_medio; resultado_liquido = receita_incremental x margem_contribuicao - custo; taxa_retorno_equilibrio = percentual_giftback / margem_contribuicao\"\n}",
+      "metrics": {
+        "start_time": 1.0,
+        "end_time": 1.01,
+        "duration": 0.01
+      },
+      "child_run_id": null,
+      "stop_after_tool_call": false,
+      "created_at": 1,
+      "requires_confirmation": null,
+      "confirmed": null,
+      "confirmation_note": null,
+      "requires_user_input": null,
+      "user_input_schema": null,
+      "user_feedback_schema": null,
+      "answered": null,
+      "external_execution_required": null,
+      "external_execution_silent": null,
+      "approval_type": null,
+      "approval_id": null,
+      "parent_tool_call_id": null
+    }
+  ]
+}

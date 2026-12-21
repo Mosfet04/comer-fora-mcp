@@ -1,0 +1,23 @@
+# Conteúdo fictício para fins de case.
+id: glossario
+titulo: Glossário do Comer Fora
+categoria: faq
+versao: 1.0.0
+status: vigente
+vigente_desde: 2026-03-01
+vigente_ate: null
+dono: Time Comer Fora - Parcerias
+substitui: null
+termos:
+  Comer Fora: Produto que leva clientes ao salão do restaurante por meio de reservas, benefícios, Giftback e totem.
+  Giftback: Crédito que o cliente ganha ao concluir uma reserva e usa na próxima visita ao mesmo restaurante. É pago pelo restaurante.
+  No-show: Reserva confirmada em que o cliente não aparece nem cancela.
+  Ticket médio: Valor médio da conta por reserva concluída. É o faturamento das reservas dividido pelo número de reservas concluídas.
+  Taxa de retorno: Parcela dos clientes que voltam ao restaurante por causa do Giftback, entre 0% e 100%.
+  Receita incremental: Receita que só existe por causa da ação, como as visitas de quem voltou para usar o Giftback.
+  Margem de contribuição: Parte da receita que sobra depois dos custos variáveis, como ingredientes e impostos sobre a venda.
+  Totem: Tela de autoatendimento na entrada do salão, usada para check-in, fila de espera e identificação do cliente.
+  Repasse: Transferência ao restaurante do valor das contas pagas no app, já com os descontos.
+  Reserva concluída: Reserva em que o cliente compareceu e a conta foi fechada.
+  Check-in: Registro da chegada do cliente, feito pela equipe ou no totem.
+  Portal do Parceiro: Site em que o restaurante configura agenda, benefícios e Giftback e acompanha os repasses.

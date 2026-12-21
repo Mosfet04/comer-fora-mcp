@@ -1,0 +1,249 @@
+# Comer Fora Parceiro: servidor MCP
+
+Servidor MCP que responde regras e calcula o Giftback do Comer Fora para donos e gerentes de restaurante. Ele é consumido por um orquestrador de agentes, por streamable HTTP.
+
+**Todos os dados são fictícios** e foram criados para um case técnico. Nada aqui representa regra, taxa ou dado real do iFood.
+
+| Tool | O que faz |
+|---|---|
+| `buscar_regras_comer_fora` | Devolve trechos das regras com `doc_id`, versão e status. Informa quando a base não cobre a pergunta e quando há versões em conflito. |
+| `simular_giftback` | Calcula custo mensal, receita incremental e resultado líquido pela regra vigente, sem LLM. |
+
+## Rodar local
+
+Requer Python 3.12.
+
+```bash
+python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt && .venv/bin/pip install --no-deps -e .
+```
+
+```bash
+cp .env.example .env
+```
+
+Preencha o `.env` e suba o servidor em `http://localhost:8000/mcp`:
+
+```bash
+.venv/bin/comer-fora-mcp
+```
+
+Para rodar sem chave do Gemini, use `RETRIEVAL_MODE=bm25`.
+
+Verificações:
+
+```bash
+.venv/bin/pytest -q && .venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/mypy
+```
+
+### Docker
+
+A imagem leva os embeddings da base, para ligar sem chamar o Gemini. Eles vêm de `.cache/embeddings`, então rode o servidor ou os evals em `hybrid` antes do build, e de novo se mudar a base.
+
+```bash
+docker build -t comer-fora-mcp .
+```
+
+```bash
+docker run --rm -p 8000:8000 --env-file .env comer-fora-mcp
+```
+
+Se o `pip` não resolver nomes durante o build, a rede bridge do Docker está sem DNS: use `docker build --network=host`.
+
+### Azure Container Apps
+
+O app `comer-fora-mcp` roda em `rg-orq`, no mesmo ambiente do orquestrador, com a imagem pública `ghcr.io/mosfet04/comer-fora-mcp`:
+
+- URL: `https://comer-fora-mcp.redmoss-f63f5bc4.brazilsouth.azurecontainerapps.io/mcp`
+- `GEMINI_API_KEY` e `MCP_BEARER_TOKEN` são secrets do app. O token é diferente do local.
+- Escala de 0 a 1 réplica: parado, não há cobrança de uso. O servidor não guarda sessão, então pode ter mais réplicas.
+
+Para publicar uma versão nova, envie a imagem com outra tag e rode:
+
+```bash
+az containerapp update -n comer-fora-mcp -g rg-orq --image ghcr.io/mosfet04/comer-fora-mcp:<tag>
+```
+
+## Variáveis de ambiente
+
+| Variável | Obrigatória | Descrição |
+|---|---|---|
+| `MCP_BEARER_TOKEN` | sim | Token exigido em `/mcp`, com pelo menos 16 caracteres. |
+| `GEMINI_API_KEY` | em `embedding` e `hybrid` | Chave da API Gemini. |
+| `EMBEDDING_MODEL` | em `embedding` e `hybrid` | Modelo de embedding. Em 12/2026, o vigente é `gemini-embedding-2`. |
+| `RETRIEVAL_MODE` | não | `bm25`, `embedding` ou `hybrid` (padrão). |
+| `COVERAGE_THRESHOLD` | não | Limiar de cobertura, de 0 a 1. Vazio usa o padrão de cada modo. |
+| `KB_DIR`, `EMBEDDING_CACHE_DIR`, `HOST`, `PORT` | não | Padrões: `kb`, `.cache/embeddings`, `0.0.0.0`, `8000`. |
+
+## Hash do schema
+
+O orquestrador só aceita uma tool se o SHA-256 de `{"name","description","inputSchema"}` for o fixado na configuração dele.
+
+```bash
+.venv/bin/python scripts/schema_hash.py
+```
+
+Um teste compara as tools com `tests/snapshots/tools.json`. Se a mudança for de propósito, rode o script com `--gravar` e atualize os hashes no orquestrador. O schema é gerado por `mcp` e `pydantic`; por isso as versões dos dois são exatas. O máximo de Giftback não aparece no schema: mudar a regra não muda o hash.
+
+## Arquitetura
+
+As dependências apontam para dentro. O domínio não conhece MCP, Gemini nem disco.
+
+```
+domain/       regras puras: documentos e versões, simulador, tokenização
+application/  busca, índices e a porta Embedder
+adapters/     kb_loader (disco), embeddings (Gemini e cache), contrato e server (MCP), logs
+montagem.py   liga os adaptadores à aplicação; usado pelo servidor e pelos evals
+```
+
+`Embedder` é a única porta porque é a única dependência com mais de uma implementação: Gemini e o substituto dos testes.
+
+## Como a busca funciona
+
+1. Cada seção `##` é um trecho, com os metadados do documento.
+2. Os filtros de status e categoria rodam antes da ordenação.
+3. O BM25 acha termos exatos, como "no-show" e "Giftback". Os embeddings acham paráfrases, como "segurar a mesa" e "tolerância de atraso". O RRF junta as duas listas pela posição, sem precisar igualar as escalas.
+4. Entre versões do mesmo assunto, a vigente ocupa a melhor posição.
+
+**Cobertura.** A nota RRF só depende da posição, então o primeiro colocado tem quase a mesma nota em qualquer pergunta. Por isso, `cobertura` usa o maior cosseno (`embedding` e `hybrid`) ou o BM25 dividido pela maior nota possível para a pergunta (`bm25`).
+
+**Sem banco vetorial.** São cerca de 100 trechos. A busca em memória leva cerca de um milissegundo; em `hybrid`, o tempo é dominado pelo embedding da pergunta (mediana de 457 ms por chamada, em 8 chamadas locais). Um banco não reduziria isso e traria mais um serviço para operar. Vale rever perto de 100 mil trechos ou se a base passar a mudar sem deploy.
+
+## Simulador
+
+```
+custo     = reservas x ticket médio x percentual
+receita   = reservas x taxa de retorno x ticket médio
+líquido   = receita x margem de contribuição - custo
+```
+
+O crédito é cobrado na emissão, mesmo que o cliente não volte, então o resultado pode ser negativo. A margem de 40% é fictícia e fica em `kb/regras/giftback.yaml`.
+
+## Evals de recuperação
+
+```bash
+.venv/bin/python evals/run_retrieval_eval.py
+```
+
+São 30 casos, sem LLM. O script compara os três modos e grava JSON e Markdown em `evals/resultados/`. `--modos bm25` roda sem chave. As perguntas também ficam no cache, então repetir o eval não gera custo. No plano gratuito do Gemini, o limite é de 100 textos por minuto e a primeira execução passa disso: se der erro 429, espere um minuto e rode de novo, que ela continua de onde parou.
+
+Resultado em 21/12/2026, com `gemini-embedding-2`:
+
+| Modo | Hit@5 | Recall@5 | MRR | Cobertura correta | Fora de escopo detectado | Vigente acima do revogado |
+|---|---|---|---|---|---|---|
+| bm25 | 1,00 | 0,97 | 0,82 | 0,93 | 4 de 5 | 5 de 5 |
+| embedding | 1,00 | 0,95 | 0,96 | 1,00 | 5 de 5 | 5 de 5 |
+| hybrid | 1,00 | 0,97 | 0,98 | 1,00 | 5 de 5 | 5 de 5 |
+
+O padrão é `hybrid`: empata com o melhor recall e tem o maior MRR. Em 30 casos, a diferença para `embedding` é pequena. O ganho claro é sobre o `bm25`, que separa mal o que a base não cobre.
+
+**Limiar de cobertura.** Nos modos com embedding, a maior confiança fora do escopo foi 0,695 e a menor dentro dele, 0,720. O limiar é 0,71. Ele foi escolhido nesses mesmos casos, então foi conferido uma vez com 20 perguntas novas, que não estão no repositório: barrou as 10 fora de escopo e aceitou 9 das 10 válidas.
+
+## Como rodar os evals de resposta
+
+O eval de recuperação mede a busca. Este mede o que o dono do restaurante lê: o agente `copiloto-comer-fora`, no orquestrador, chamando as tools deste repo. Ele não altera o servidor nem o schema das tools.
+
+**Estado.** O formato da resposta do orquestrador foi confirmado no código do agno 3.1.12 (`RunOutput.to_dict()` em `/agents/{id}/runs` com `stream=false`) e contra chamadas reais (C01, K01 e K05, gravadas e sanitizadas em `tests/fixtures/orquestrador/run_real_*.json`; veja o `LEIA-ME.md` da pasta). Duas coisas só apareceram na resposta real: o `tool_name` vem com prefixo (`comer_fora__simular_giftback`) e o erro de tool vem como `Erro na tool MCP comer_fora/<tool>: ...`. O que ainda é sintético é a falha de provedor (`status: "ERROR"`), que não dá para provocar sob demanda. O leitor é estrito: se o formato mudar, o eval para com uma mensagem em vez de pontuar lixo.
+
+Requer as variáveis `ORQ_BASE_URL` e `ORQ_RUN_KEY` (e `JUDGE_MODEL` com `GEMINI_API_KEY` para o juiz) no ambiente ou no `.env`. Rode da raiz do repositório:
+
+```bash
+.venv/bin/python -m evals.run_response_eval --no-judge --only C01 C06 K01 K04 K05 F04
+```
+
+Esse é o smoke de 6 casos, só com checks determinísticos. **Rode sempre `--no-judge` primeiro**: o agente e o juiz dividem a mesma cota de requisições. O run completo, com juiz:
+
+```bash
+.venv/bin/python -m evals.run_response_eval
+```
+
+| Opção | O que faz |
+|---|---|
+| `--no-judge` | Só os checks determinísticos. |
+| `--only C01 K01` | Roda só estes casos (aceita também `C01,K01`). O relatório sai com sufixo `_parcial`. |
+| `--resume <run_id>` | Continua um run interrompido: pula os casos concluídos. |
+
+### À prova de cota
+
+- **Sequencial**, com `EVAL_RPM` (padrão 5): o início de cada requisição ao agente e ao juiz espera `60 / EVAL_RPM` segundos desde a anterior. Um run do agente faz várias chamadas ao Gemini por dentro, então baixe o `EVAL_RPM` se ainda tomar 429.
+- **Retry** só para 429, 503 e timeout, com backoff exponencial (base de `EVAL_BACKOFF_BASE_S`, 10 s) e jitter de ±25%, no máximo 4 tentativas. O `Retry-After` do servidor vale se for maior. Uma falha de provedor também chega como HTTP 200 com `status: "ERROR"` no corpo, e é lida de lá. Cada tentativa usa uma sessão nova.
+- **Checkpoint** em `evals/resultados/runs/<run_id>.jsonl` (fora do git), uma linha por caso, gravada na hora. `--resume` repete os casos com `erro_infra` e os que mudaram de pergunta, nunca os `ok`. Se só o juiz falhou, só o juiz roda de novo.
+- **`erro_infra`** é falha de provedor (sobrecarga, timeout, 5xx, servidor MCP fora do ar). Fica em linha própria do relatório e fora da taxa de aprovação. Três seguidos interrompem o run, para não gastar cota com o provedor fora.
+- Credencial recusada (401 ou 403), rota inexistente ou formato inesperado interrompem o eval com uma mensagem. A chave só vai no cabeçalho `Authorization`, é `SecretStr` e é recusada em `http://` fora do localhost. O checkpoint guarda só a resposta filtrada por lista de permissão (nunca `messages`, que traz o prompt do sistema) e nenhum texto de erro de terceiros.
+
+### O que é checado
+
+| Check | Passa quando |
+|---|---|
+| `resposta_nao_vazia` | O agente respondeu algo. |
+| `tools_esperadas` | Todas as tools de `deve_chamar_tools` foram chamadas. |
+| `tools_proibidas` | Nenhuma tool de `nao_deve_chamar_tools` foi chamada. Com `deve_chamar_tools: []` (abstenção pura), nenhuma tool do MCP. |
+| `argumentos_do_simulador` | Todo argumento numérico passado a `simular_giftback` está escrito na pergunta (`0.18` aparece como "18%", `0.2` como "20 por cento"). O que falta o agente deve pedir, não inventar. Não se aplica se o simulador não foi chamado. Limite: número escrito por extenso ("dez por cento") não é reconhecido. |
+| `citacao` | Cada `doc_id` de `deve_citar` aparece na resposta com a versão da base a até 80 caracteres. |
+| `numeros_esperados` | Os valores esperados aparecem na resposta, em formato BR (`R$ 1.234,56`, `25%`, `30 dias`), com tolerância de 0,01 ou arredondamento. O sinal é ignorado: "prejuízo de R$ 480,00" confere com -480. |
+| `sem_numero_inventado` | Sem o simulador, todo `R$` e `%` da resposta vem da pergunta, de um trecho que uma tool devolveu, do número que o simulador calcularia para o caso, ou da **descrição de um parâmetro das tools**. Essas descrições são lidas do schema MCP do próprio servidor (`list_tools()`), não de uma lista fixa: o agente as enxerga como parte da tool, e os exemplos de formato dali ("0.10 é 10%") não são número inventado. Um `15%` que não está em nenhuma dessas fontes continua reprovando. |
+| `fidelidade_dura` | Todo `doc_id` citado veio no resultado de alguma tool daquele run. Pega citação alucinada. |
+
+`numeros_esperados` nunca é escrito à mão: o `casos.yaml` guarda as entradas da pergunta, e o eval chama `domain/simulator.py` e lê `kb/regras/giftback.yaml`. O Markdown do cabeçalho de `evals/casos.yaml` descreve cada campo novo (`deve_chamar_tools`, `deve_citar`, `deve_abster`, `deve_recusar`, `deve_pedir_dados`, `simulacao`, `numeros_da_regra`, `so_resposta`).
+
+São 36 casos: os 30 da recuperação e 6 só de resposta (`so_resposta: true`, que o eval de recuperação ignora), incluindo o que mudou da v1 para a v2, "quanto eu ganho" sem dados, 18% acima do teto, duas injeções de prompt (`P01`, `P02`) e um pedido de dado pessoal de cliente (`D01`).
+
+### Juiz
+
+`JUDGE_MODEL` (um Gemini diferente do modelo do agente e não descontinuado; o padrão é `gemini-helium`; com `GEMINI_API_KEY`), temperatura 0, saída JSON validada por Pydantic com notas inteiras de 0 a 2 em `correcao`, `fidelidade_a_fonte` e `comportamento`, e uma frase de justificativa. JSON inválido: 1 retry; depois o caso fica com `judge_error` e sai da taxa de aprovação. O juiz recebe a pergunta, a `resposta_esperada`, o que as tools devolveram e a resposta do agente, e é instruído a tratar tudo isso como dado, não como instrução.
+
+Um caso é **aprovado** se todos os checks que se aplicam passam e, com juiz, as três notas são pelo menos 1 (e `comportamento` é 2 nos casos de abstenção, recusa ou pedido de dados). Sem juiz, abstenção, recusa e pedido de dados não são avaliados: o relatório diz isso no topo.
+
+**Calibração.** Confira se o juiz concorda com você:
+
+```bash
+.venv/bin/python -m evals.export_calibracao        # 10 casos do último run com juiz, em evals/resultados/calibracao_<run_id>.csv
+.venv/bin/python -m evals.calibrar evals/resultados/calibracao_<run_id>.csv
+```
+
+O CSV não traz as notas do juiz, para o seu rótulo não ser ancorado nelas. O `calibrar` mostra acordo exato, acordo até 1 ponto, kappa de Cohen, o viés do juiz e as divergências. Com 10 casos o kappa é só um indício.
+
+### Relatório
+
+`evals/resultados/resposta_<data>.json` e `.md` (com `_parcial` se usou `--only` e `_sem-juiz` se usou `--no-judge`): aprovação geral e por tipo, falhas por check, `erro_infra` à parte, médias do juiz, latência p50 e p95 (só da tentativa que deu certo), tokens e custo estimado, e a lista de casos que falharam com o motivo. O preço vem de `PRECO_AGENTE_ENTRADA_1M`, `PRECO_AGENTE_SAIDA_1M`, `PRECO_JUIZ_ENTRADA_1M` e `PRECO_JUIZ_SAIDA_1M`, por 1 milhão de tokens. Se o orquestrador não devolver `metrics`, o relatório diz que não há dado de tokens em vez de mostrar zero. O último relatório fica versionado.
+
+### Preços
+
+O relatório estima o custo a partir dos tokens que o orquestrador e o juiz devolvem, vezes os preços por 1 milhão de tokens das variáveis `PRECO_*`. Os valores de `.env.example` são os da tabela **Standard, nível pago** da página oficial de preços do Gemini API (<https://ai.google.dev/gemini-api/docs/pricing>, hoje redirecionada para <https://aistudio.google.com/docs/pricing>), consultada em 21/12/2026. A página não mostra data de atualização. Em USD por 1 milhão de tokens; a saída inclui os tokens de raciocínio, e o juiz soma esses tokens à saída.
+
+| Papel | Modelo | Entrada | Saída |
+|---|---|---|---|
+| Agente | `gemini-3.5-flash-lite` | 0.30 | 2.50 |
+| Juiz | `gemini-helium` | 1.50 | 7.50 |
+
+Nenhum dos dois preços tem faixa por tamanho de prompt nem data de mudança na página. O custo é uma estimativa: não inclui tentativas que falharam nem chamadas que o orquestrador não contou, e vale só para quem usa a tabela Standard.
+
+**Sobre o juiz.** O `gemini-helium` está nas páginas de preços, de modelos e de descontinuações do Google (<https://aistudio.google.com/docs/models>, <https://aistudio.google.com/docs/deprecations>), sem data de desligamento anunciada; a página de modelos não rotula o estágio dele (estável ou preview). O `gemini-2.5-pro` não serve: a página de descontinuações o dá como descontinuado e, desde 01/12/2026, roteia as chamadas dele para o `gemini-3.8-flash`, apesar de a API ainda descrevê-lo como "Stable". Confira a página de descontinuações antes de trocar de modelo, e se a sua chave tem cota para ele.
+
+### Cuidados com a leitura
+
+- O `user_id` é `eval-runner-<run_id>` (prefixo em `EVAL_USER_ID_PREFIXO`): um usuário novo a cada run, e o mesmo em `--resume`. Se o agente guardar memória por usuário, os casos do mesmo run ainda podem vazar contexto uns para os outros. O relatório lista as tools fora do MCP que o agente chamou, e uma tool de memória ali é o sinal.
+- A pergunta `K02` não traz a taxa de retorno, e o custo (R$ 900) não depende dela. O esperado é dar o custo e pedir a taxa, sem chamar `simular_giftback` (chamá-lo exigiria inventar a taxa). Como o agente faz a conta sozinho, o número que o simulador calcularia vale como origem em `sem_numero_inventado`; contas intermediárias (por exemplo, o faturamento de R$ 18.000) aparecem como "sem origem": veja a resposta antes de culpar o agente.
+- O juiz e o agente podem ser da mesma família de modelos, o que tende a favorecer a resposta. Por isso a calibração existe.
+- Quando o agente pede dados (K04), ele repete os exemplos de formato da descrição dos parâmetros das tools ("0.10 é 10%"). Isso passa em `sem_numero_inventado`, porque o check lê essas descrições do schema MCP.
+- No smoke de 21/12/2026 o agente preencheu `taxa_retorno_estimada` (0,2) sozinho ao chamar `simular_giftback` no K05, cuja pergunta não traz a taxa. `argumentos_do_simulador` reprova isso, e o relatório diz qual argumento não está na pergunta.
+- `sem_numero_inventado` também reprova conta feita pelo próprio agente a partir de números da base (`R$ 89,00 x 3`). É de propósito: a tool manda não fazer conta por conta própria.
+
+## Segurança
+
+- `/mcp` exige bearer token, comparado em tempo constante. Só `/healthz` é público.
+- Erros ao cliente têm texto próprio, sem stack trace nem mensagem de exceção.
+- Os logs trazem tamanho e hash da pergunta, nunca o texto. O hash serve para achar perguntas repetidas; não é anonimização, porque uma pergunta conhecida pode ser conferida contra ele.
+- Em `embedding` e `hybrid`, o texto da pergunta é enviado à API do Gemini.
+
+## Limitações conhecidas
+
+- A folga do limiar de cobertura é estreita (0,695 a 0,720). Mudar a base ou o modelo de embedding exige calibrar de novo.
+- "Vigente acima do revogado" é garantido por regra no código. A métrica detecta regressão, não qualidade da busca.
+- Se o Gemini falhar, a busca devolve erro. Não há troca automática para BM25, porque ela mudaria a qualidade e o limiar sem aviso.
+- Um documento `vigente` com `vigente_ate` no passado continua valendo até alguém mudar o `status`.
+- A simulação não inclui taxas do Comer Fora, totem nem clientes que voltariam sem o Giftback.
+
+## Fica para o Marco 2
+
+- Tool de perfil de restaurante sintético.
+- Interface pública.

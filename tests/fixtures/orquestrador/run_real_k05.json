@@ -1,0 +1,42 @@
+{
+  "run_id": "run-fixture",
+  "status": "COMPLETED",
+  "content": "O percentual máximo permitido para o Giftback é de **15%** do valor da conta (conforme a regra `giftback-politica-v2`, versão 2.0.0). Portanto, não é possível utilizar 18%.\n\nSe quiser ajustar para 15% (ou outro valor até 15%), por favor, informe também a taxa de retorno estimada para que eu possa fazer a simulação para você.",
+  "content_type": "str",
+  "tools": [
+    {
+      "tool_call_id": "call_3045911897035702788",
+      "tool_name": "comer_fora__simular_giftback",
+      "tool_args": {
+        "reservas_mes": 200,
+        "taxa_retorno_estimada": 0.2,
+        "ticket_medio": 100,
+        "percentual_giftback": 0.18
+      },
+      "tool_call_error": false,
+      "result": "Erro na tool MCP comer_fora/simular_giftback: percentual_giftback acima do máximo de 15% da regra vigente (giftback-politica-v2 v2.0.0). Use fração: 0.10 significa 10%.",
+      "metrics": {
+        "duration": 0.027102398000010908
+      }
+    },
+    {
+      "tool_call_id": "call_514320899489048368",
+      "tool_name": "comer_fora__buscar_regras_comer_fora",
+      "tool_args": {
+        "categoria": "giftback",
+        "pergunta": "Qual é o percentual máximo permitido para o Giftback?"
+      },
+      "tool_call_error": false,
+      "result": "{\n  \"cobertura\": \"ok\",\n  \"aviso_conflito\": null,\n  \"trechos\": [\n    {\n      \"doc_id\": \"giftback-politica-v2\",\n      \"titulo\": \"Política de Giftback\",\n      \"secao\": \"Percentual máximo\",\n      \"versao\": \"2.0.0\",\n      \"status\": \"vigente\",\n      \"vigente_desde\": \"2026-03-01\",\n      \"score\": 0.0328,\n      \"trecho\": \"O restaurante escolhe o percentual de Giftback, até o máximo de 15% do valor da conta.\"\n    },\n    {\n      \"doc_id\": \"giftback-politica-v2\",\n      \"titulo\": \"Política de Giftback\",\n      \"secao\": \"Alteração do percentual\",\n      \"versao\": \"2.0.0\",\n      \"status\": \"vigente\",\n      \"vigente_desde\": \"2026-03-01\",\n      \"score\": 0.032,\n      \"trecho\": \"O restaurante pode mudar o percentual uma vez por semana. A mudança vale para reservas feitas a partir do dia seguinte.\"\n    },\n    {\n      \"doc_id\": \"giftback-retorno\",\n      \"titulo\": \"Como estimar o retorno do Giftback\",\n      \"secao\": \"Ponto de equilíbrio\",\n      \"versao\": \"1.0.0\",\n      \"status\": \"vigente\",\n      \"vigente_desde\": \"2026-03-01\",\n      \"score\": 0.0318,\n      \"trecho\": \"O Giftback se paga quando a taxa de retorno é igual ao percentual dividido pela margem de contribuição. Com margem de 40% e Giftback de 10%, o equilíbrio está em 25% de retorno.\"\n    },\n    {\n      \"doc_id\": \"giftback-como-funciona\",\n      \"titulo\": \"Como funciona o Giftback\",\n      \"secao\": \"Como ativar\",\n      \"versao\": \"1.0.0\",\n      \"status\": \"vigente\",\n      \"vigente_desde\": \"2026-03-01\",\n      \"score\": 0.0315,\n      \"trecho\": \"No Portal do Parceiro, abra Comer Fora, depois Giftback, escolha o percentual e confirme. A ativação vale a partir do dia seguinte.\"\n    },\n    {\n      \"doc_id\": \"giftback-politica-v2\",\n      \"titulo\": \"Política de Giftback\",\n      \"secao\": \"Quem paga e quando é cobrado\",\n      \"versao\": \"2.0.0\",\n      \"status\": \"vigente\",\n      \"vigente_desde\": \"2026-03-01\",\n      \"score\": 0.0297,\n      \"trecho\": \"O restaurante paga 100% do Giftback. O valor é cobrado na emissão do crédito, em toda reserva concluída, mesmo que o cliente nunca use o crédito.\"\n    }\n  ]\n}",
+      "metrics": {
+        "duration": 0.7407530809999798
+      }
+    }
+  ],
+  "metrics": {
+    "input_tokens": 4533,
+    "output_tokens": 193,
+    "total_tokens": 4726,
+    "duration": 13.571535084000061
+  }
+}

@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!pyproject.toml
+!src/
+!kb/
+!.cache/embeddings/
+**/__pycache__/
+**/*.egg-info/

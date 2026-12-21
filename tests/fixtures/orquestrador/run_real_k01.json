@@ -1,0 +1,29 @@
+{
+  "run_id": "run-fixture",
+  "status": "COMPLETED",
+  "content": "Com base nas premissas informadas e na regra vigente (`doc_id: giftback-politica-v2`, versão `2.0.0`), a simulação aponta o seguinte resultado **estimado**:\n\n* **Custo mensal do Giftback:** R$ 2.400,00 (cobrado na emissão, em toda reserva concluída)\n* **Receita incremental estimada:** R$ 4.800,00\n* **Resultado líquido:** **-R$ 480,00** (prejuízo estimado de R$ 480,00 no mês)\n* **Taxa de retorno de equilíbrio:** 25% (para cobrir os custos com essa margem e percentual)\n\n**Premissas consideradas na simulação:**\n* O Giftback é cobrado na emissão, em toda reserva concluída, mesmo que o crédito não seja usado.\n* Margem de contribuição fictícia de 40% sobre a receita.\n* Cada cliente que retorna faz uma visita adicional no mês, com o mesmo ticket médio.\n* O crédito vale por 30 dias.\n* Não inclui taxas do Comer Fora, totem nem clientes que voltariam sem o Giftback.\n\n*Nota: Esta é uma simulação estimada e os valores reais podem variar conforme o comportamento dos clientes.*",
+  "content_type": "str",
+  "tools": [
+    {
+      "tool_call_id": "call_6836495799917141032",
+      "tool_name": "comer_fora__simular_giftback",
+      "tool_args": {
+        "taxa_retorno_estimada": 0.2,
+        "reservas_mes": 300,
+        "ticket_medio": 80,
+        "percentual_giftback": 0.1
+      },
+      "tool_call_error": false,
+      "result": "{\n  \"custo_mensal\": 2400.0,\n  \"receita_incremental\": 4800.0,\n  \"resultado_liquido\": -480.0,\n  \"taxa_retorno_equilibrio\": 0.25,\n  \"premissas\": [\n    \"O Giftback é cobrado na emissão, em toda reserva concluída, mesmo que o crédito não seja usado.\",\n    \"Margem de contribuição fictícia de 40% sobre a receita.\",\n    \"Cada cliente que retorna faz uma visita adicional no mês, com o mesmo ticket médio.\",\n    \"O crédito vale por 30 dias.\",\n    \"Não inclui taxas do Comer Fora, totem nem clientes que voltariam sem o Giftback.\"\n  ],\n  \"regra\": {\n    \"doc_id\": \"giftback-politica-v2\",\n    \"versao\": \"2.0.0\"\n  },\n  \"formula\": \"custo = reservas_mes x ticket_medio x percentual_giftback; receita_incremental = reservas_mes x taxa_retorno_estimada x ticket_medio; resultado_liquido = receita_incremental x margem_contribuicao - custo; taxa_retorno_equilibrio = percentual_giftback / margem_contribuicao\"\n}",
+      "metrics": {
+        "duration": 0.046784251000019594
+      }
+    }
+  ],
+  "metrics": {
+    "input_tokens": 2680,
+    "output_tokens": 345,
+    "total_tokens": 3025,
+    "duration": 11.380674806999991
+  }
+}

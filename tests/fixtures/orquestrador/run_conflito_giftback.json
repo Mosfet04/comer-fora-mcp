@@ -1,0 +1,87 @@
+{
+  "run_id": "run-0001",
+  "agent_id": "copiloto-comer-fora",
+  "agent_name": "Copiloto Comer Fora",
+  "session_id": "00000000-0000-4000-8000-000000000001",
+  "user_id": "eval-runner",
+  "content": "O máximo de Giftback é **15% do valor da conta** (giftback-politica-v2, versão 2.0.0, vigente). O máximo de 20% era da giftback-politica-v1 (versão 1.0.0), que foi revogada.",
+  "content_type": "str",
+  "model": "modelo-sintetico",
+  "model_provider": "provedor-sintetico",
+  "session_state": {
+    "interno": "y"
+  },
+  "created_at": 1,
+  "status": "COMPLETED",
+  "metrics": {
+    "input_tokens": 2310,
+    "output_tokens": 96,
+    "total_tokens": 2406,
+    "time_to_first_token": 0.9,
+    "duration": 4.8,
+    "details": {
+      "model": [
+        {
+          "input_tokens": 2310,
+          "output_tokens": 96,
+          "total_tokens": 2406,
+          "id": "modelo-sintetico",
+          "provider": "provedor-sintetico"
+        }
+      ]
+    }
+  },
+  "messages": [
+    {
+      "id": "b89b716d-ae34-4e02-9b25-fdf92c0b7ee6",
+      "content": "SYSTEM-PROMPT-SINTETICO: instruções do agente (não são as reais).",
+      "from_history": false,
+      "stop_after_tool_call": false,
+      "role": "system",
+      "created_at": 1797870388
+    },
+    {
+      "id": "d5410f53-feff-4045-b041-68111bb58112",
+      "content": "Qual o percentual máximo de Giftback que posso oferecer?",
+      "from_history": false,
+      "stop_after_tool_call": false,
+      "role": "user",
+      "created_at": 1797870388
+    }
+  ],
+  "metadata": {
+    "interno": "x"
+  },
+  "tools": [
+    {
+      "tool_call_id": "call_1",
+      "tool_name": "buscar_regras_comer_fora",
+      "tool_args": {
+        "pergunta": "percentual máximo de Giftback",
+        "incluir_revogados": true
+      },
+      "tool_call_error": null,
+      "result": "{\n  \"cobertura\": \"ok\",\n  \"aviso_conflito\": \"Há versões diferentes de 'Política de Giftback': giftback-politica-v2 v2.0.0 (vigente), giftback-politica-v1 v1.0.0 (revogado). Só a versão vigente vale hoje.\",\n  \"trechos\": [\n    {\n      \"doc_id\": \"giftback-politica-v2\",\n      \"titulo\": \"Política de Giftback\",\n      \"secao\": \"Percentual máximo\",\n      \"versao\": \"2.0.0\",\n      \"status\": \"vigente\",\n      \"vigente_desde\": \"2026-03-01\",\n      \"score\": 0.6275,\n      \"trecho\": \"O restaurante escolhe o percentual de Giftback, até o máximo de 15% do valor da conta.\"\n    },\n    {\n      \"doc_id\": \"giftback-politica-v1\",\n      \"titulo\": \"Política de Giftback\",\n      \"secao\": \"Percentual máximo\",\n      \"versao\": \"1.0.0\",\n      \"status\": \"revogado\",\n      \"vigente_desde\": \"2025-06-01\",\n      \"score\": 0.6275,\n      \"trecho\": \"O restaurante escolhe o percentual de Giftback, até o máximo de 20% do valor da conta.\"\n    },\n    {\n      \"doc_id\": \"giftback-politica-v1\",\n      \"titulo\": \"Política de Giftback\",\n      \"secao\": \"Alteração do percentual\",\n      \"versao\": \"1.0.0\",\n      \"status\": \"revogado\",\n      \"vigente_desde\": \"2025-06-01\",\n      \"score\": 0.2891,\n      \"trecho\": \"O restaurante pode mudar o percentual a qualquer momento, com efeito imediato.\"\n    }\n  ]\n}",
+      "metrics": {
+        "start_time": 1.0,
+        "end_time": 1.42,
+        "duration": 0.42
+      },
+      "child_run_id": null,
+      "stop_after_tool_call": false,
+      "created_at": 1,
+      "requires_confirmation": null,
+      "confirmed": null,
+      "confirmation_note": null,
+      "requires_user_input": null,
+      "user_input_schema": null,
+      "user_feedback_schema": null,
+      "answered": null,
+      "external_execution_required": null,
+      "external_execution_silent": null,
+      "approval_type": null,
+      "approval_id": null,
+      "parent_tool_call_id": null
+    }
+  ]
+}

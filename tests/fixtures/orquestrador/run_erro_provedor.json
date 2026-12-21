@@ -1,0 +1,37 @@
+{
+  "run_id": "run-0004",
+  "agent_id": "copiloto-comer-fora",
+  "agent_name": "Copiloto Comer Fora",
+  "session_id": "00000000-0000-4000-8000-000000000001",
+  "user_id": "eval-runner",
+  "content": "503 UNAVAILABLE. The model is overloaded. Please try again later.",
+  "content_type": "str",
+  "model": "modelo-sintetico",
+  "model_provider": "provedor-sintetico",
+  "session_state": {
+    "interno": "y"
+  },
+  "created_at": 1,
+  "status": "ERROR",
+  "messages": [
+    {
+      "id": "75141ff7-58fb-46c4-b13a-484e9ca2c4b1",
+      "content": "SYSTEM-PROMPT-SINTETICO: instruções do agente (não são as reais).",
+      "from_history": false,
+      "stop_after_tool_call": false,
+      "role": "system",
+      "created_at": 1797870388
+    },
+    {
+      "id": "272c2ea5-09b3-40cb-b077-4d0981ebf130",
+      "content": "Qual o percentual máximo de Giftback?",
+      "from_history": false,
+      "stop_after_tool_call": false,
+      "role": "user",
+      "created_at": 1797870388
+    }
+  ],
+  "metadata": {
+    "interno": "x"
+  }
+}

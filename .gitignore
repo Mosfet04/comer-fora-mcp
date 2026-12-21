@@ -1,0 +1,18 @@
+.env
+.env.*
+!.env.example
+.venv/
+.cache/
+__pycache__/
+*.egg-info/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+
+#Ignore vscode AI rules
+.github/instructions/codacy.instructions.md
+
+# Checkpoints do eval de resposta: uma linha por caso, com a resposta do agente
+evals/resultados/runs/

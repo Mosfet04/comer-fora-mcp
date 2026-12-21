@@ -1,0 +1,15 @@
+# Conteúdo fictício para fins de case.
+# Parâmetros do simulador. Cada versão espelha o documento de mesmo doc_id em kb/docs.
+# Percentuais em fração: 0.15 = 15%.
+- doc_id: giftback-politica-v1
+  versao: 1.0.0
+  status: revogado
+  percentual_maximo: 0.20
+  validade_dias: 90
+  margem_contribuicao: 0.40
+- doc_id: giftback-politica-v2
+  versao: 2.0.0
+  status: vigente
+  percentual_maximo: 0.15
+  validade_dias: 30
+  margem_contribuicao: 0.40

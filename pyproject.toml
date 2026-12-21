@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comer-fora-mcp"
+version = "0.1.0"
+description = "Servidor MCP de conhecimento e cálculo do Comer Fora Parceiro (dados fictícios)"
+requires-python = ">=3.12"
+# mcp e pydantic geram o inputSchema das tools: mudar a versão pode mudar o hash fixado no orquestrador.
+dependencies = [
+    "mcp==1.30.0",
+    "pydantic==2.14.4",
+    "pydantic-settings",
+    "google-genai==3.12.0",
+    "rank-bm25==0.2.2",
+    "numpy==2.5.5",
+    "pyyaml",
+    "uvicorn",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "httpx", "ruff", "mypy", "types-pyyaml"]
+
+[project.scripts]
+comer-fora-mcp = "comer_fora_mcp.main:main"
+
+[tool.setuptools.package-data]
+comer_fora_mcp = ["py.typed"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+strict = true
+packages = ["comer_fora_mcp"]
+
+[[tool.mypy.overrides]]
+module = ["rank_bm25"]
+ignore_missing_imports = true

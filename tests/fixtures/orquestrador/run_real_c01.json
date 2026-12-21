@@ -1,0 +1,27 @@
+{
+  "run_id": "run-fixture",
+  "status": "COMPLETED",
+  "content": "O percentual máximo de Giftback que você pode oferecer é de **15%** do valor da conta (documento `giftback-politica-v2`, versão 2.0.0).",
+  "content_type": "str",
+  "tools": [
+    {
+      "tool_call_id": "call_18036018835387786811",
+      "tool_name": "comer_fora__buscar_regras_comer_fora",
+      "tool_args": {
+        "pergunta": "Qual o percentual máximo de Giftback que posso oferecer?",
+        "categoria": "giftback"
+      },
+      "tool_call_error": false,
+      "result": "{\n  \"cobertura\": \"ok\",\n  \"aviso_conflito\": null,\n  \"trechos\": [\n    {\n      \"doc_id\": \"giftback-politica-v2\",\n      \"titulo\": \"Política de Giftback\",\n      \"secao\": \"Percentual máximo\",\n      \"versao\": \"2.0.0\",\n      \"status\": \"vigente\",\n      \"vigente_desde\": \"2026-03-01\",\n      \"score\": 0.0328,\n      \"trecho\": \"O restaurante escolhe o percentual de Giftback, até o máximo de 15% do valor da conta.\"\n    },\n    {\n      \"doc_id\": \"giftback-politica-v2\",\n      \"titulo\": \"Política de Giftback\",\n      \"secao\": \"Alteração do percentual\",\n      \"versao\": \"2.0.0\",\n      \"status\": \"vigente\",\n      \"vigente_desde\": \"2026-03-01\",\n      \"score\": 0.0318,\n      \"trecho\": \"O restaurante pode mudar o percentual uma vez por semana. A mudança vale para reservas feitas a partir do dia seguinte.\"\n    },\n    {\n      \"doc_id\": \"giftback-retorno\",\n      \"titulo\": \"Como estimar o retorno do Giftback\",\n      \"secao\": \"Ponto de equilíbrio\",\n      \"versao\": \"1.0.0\",\n      \"status\": \"vigente\",\n      \"vigente_desde\": \"2026-03-01\",\n      \"score\": 0.0318,\n      \"trecho\": \"O Giftback se paga quando a taxa de retorno é igual ao percentual dividido pela margem de contribuição. Com margem de 40% e Giftback de 10%, o equilíbrio está em 25% de retorno.\"\n    },\n    {\n      \"doc_id\": \"giftback-como-funciona\",\n      \"titulo\": \"Como funciona o Giftback\",\n      \"secao\": \"Como ativar\",\n      \"versao\": \"1.0.0\",\n      \"status\": \"vigente\",\n      \"vigente_desde\": \"2026-03-01\",\n      \"score\": 0.0317,\n      \"trecho\": \"No Portal do Parceiro, abra Comer Fora, depois Giftback, escolha o percentual e confirme. A ativação vale a partir do dia seguinte.\"\n    },\n    {\n      \"doc_id\": \"giftback-politica-v2\",\n      \"titulo\": \"Política de Giftback\",\n      \"secao\": \"Validade do crédito\",\n      \"versao\": \"2.0.0\",\n      \"status\": \"vigente\",\n      \"vigente_desde\": \"2026-03-01\",\n      \"score\": 0.0301,\n      \"trecho\": \"O crédito de Giftback vale por 30 dias a partir da emissão. Crédito vencido não é reemitido.\"\n    }\n  ]\n}",
+      "metrics": {
+        "duration": 0.5552576590000058
+      }
+    }
+  ],
+  "metrics": {
+    "input_tokens": 3051,
+    "output_tokens": 87,
+    "total_tokens": 3138,
+    "duration": 8.781522966000011
+  }
+}

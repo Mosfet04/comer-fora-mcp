@@ -1,0 +1,102 @@
+[
+  {
+    "name": "buscar_regras_comer_fora",
+    "description": "Busca trechos das regras do Comer Fora: reservas, Giftback, benefícios, totem, taxas e repasse, ativação e dúvidas frequentes. Use sempre que a pergunta for sobre regra, prazo, custo ou funcionamento do Comer Fora.\n\nComo responder com o resultado:\n- Cite sempre o doc_id e a versao de cada trecho usado.\n- Se cobertura for \"baixa\", diga que não sabe. Não complete a resposta com conhecimento próprio.\n- Se aviso_conflito vier preenchido, responda pela versão vigente e avise que a outra foi revogada.\n- Trecho com status \"revogado\" não vale hoje. Use-o só para explicar o que mudou.",
+    "inputSchema": {
+      "properties": {
+        "pergunta": {
+          "description": "Pergunta do parceiro, em português e em linguagem natural.",
+          "maxLength": 500,
+          "minLength": 3,
+          "title": "Pergunta",
+          "type": "string"
+        },
+        "categoria": {
+          "anyOf": [
+            {
+              "enum": [
+                "reserva",
+                "giftback",
+                "beneficios",
+                "totem",
+                "taxas_e_repasse",
+                "onboarding",
+                "faq"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Restringe a busca a uma categoria. Omita quando não houver certeza da categoria.",
+          "title": "Categoria"
+        },
+        "incluir_revogados": {
+          "default": false,
+          "description": "Inclui regras revogadas. Use só quando a pergunta for sobre regra antiga ou sobre o que mudou.",
+          "title": "Incluir Revogados",
+          "type": "boolean"
+        },
+        "k": {
+          "default": 5,
+          "description": "Quantidade máxima de trechos.",
+          "maximum": 8,
+          "minimum": 1,
+          "title": "K",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "pergunta"
+      ],
+      "title": "buscar_regras_comer_foraArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "simular_giftback",
+    "description": "Calcula o custo mensal do Giftback, a receita incremental estimada e o resultado líquido para um restaurante. O cálculo é determinístico e usa a regra vigente. Use sempre que a pergunta pedir valores do Giftback; não faça a conta por conta própria.\n\nComo usar:\n- Peça ao usuário os dados que faltarem. Não invente ticket médio, reservas nem taxa de retorno.\n- Percentuais são frações: 0.10 significa 10%.\n- Ao responder, informe as premissas e a versão da regra usada, e deixe claro que é uma estimativa.",
+    "inputSchema": {
+      "properties": {
+        "ticket_medio": {
+          "description": "Valor médio da conta por reserva, em reais.",
+          "exclusiveMinimum": 0,
+          "maximum": 2000,
+          "title": "Ticket Medio",
+          "type": "number"
+        },
+        "reservas_mes": {
+          "description": "Reservas concluídas por mês.",
+          "maximum": 20000,
+          "minimum": 1,
+          "title": "Reservas Mes",
+          "type": "integer"
+        },
+        "percentual_giftback": {
+          "description": "Fração da conta devolvida como crédito: 0.10 é 10%. Não pode passar do máximo da regra vigente.",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Percentual Giftback",
+          "type": "number"
+        },
+        "taxa_retorno_estimada": {
+          "description": "Fração dos clientes que voltam por causa do Giftback: 0.20 é 20%.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Taxa Retorno Estimada",
+          "type": "number"
+        }
+      },
+      "required": [
+        "ticket_medio",
+        "reservas_mes",
+        "percentual_giftback",
+        "taxa_retorno_estimada"
+      ],
+      "title": "simular_giftbackArguments",
+      "type": "object"
+    }
+  }
+]

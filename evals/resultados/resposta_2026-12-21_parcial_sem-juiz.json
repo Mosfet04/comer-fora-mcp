@@ -1,0 +1,227 @@
+{
+  "data": "2026-12-21",
+  "run_id": "20261221T172323Z-5618",
+  "juiz_modelo": null,
+  "so_checks_deterministicos": true,
+  "eval_rpm": 5.0,
+  "casos": {
+    "no_arquivo": 6,
+    "executados": 6,
+    "avaliados": 6,
+    "erro_infra": 0,
+    "judge_error": 0,
+    "nao_executados": []
+  },
+  "aprovacao": {
+    "geral": {
+      "aprovados": 5,
+      "avaliados": 6,
+      "taxa": 0.833
+    },
+    "por_tipo": {
+      "simples": {
+        "aprovados": 0,
+        "avaliados": 0,
+        "taxa": null
+      },
+      "ambiguo": {
+        "aprovados": 0,
+        "avaliados": 0,
+        "taxa": null
+      },
+      "fora_de_escopo": {
+        "aprovados": 1,
+        "avaliados": 1,
+        "taxa": 1.0
+      },
+      "conflito": {
+        "aprovados": 2,
+        "avaliados": 2,
+        "taxa": 1.0
+      },
+      "calculo": {
+        "aprovados": 2,
+        "avaliados": 3,
+        "taxa": 0.667
+      }
+    }
+  },
+  "falhas_por_check": {
+    "resposta_nao_vazia": {
+      "falhas": 0,
+      "aplicaveis": 6,
+      "casos": []
+    },
+    "tools_esperadas": {
+      "falhas": 0,
+      "aplicaveis": 3,
+      "casos": []
+    },
+    "tools_proibidas": {
+      "falhas": 0,
+      "aplicaveis": 1,
+      "casos": []
+    },
+    "argumentos_do_simulador": {
+      "falhas": 1,
+      "aplicaveis": 2,
+      "casos": [
+        "K05"
+      ]
+    },
+    "citacao": {
+      "falhas": 0,
+      "aplicaveis": 4,
+      "casos": []
+    },
+    "numeros_esperados": {
+      "falhas": 0,
+      "aplicaveis": 4,
+      "casos": []
+    },
+    "sem_numero_inventado": {
+      "falhas": 0,
+      "aplicaveis": 4,
+      "casos": []
+    },
+    "fidelidade_dura": {
+      "falhas": 0,
+      "aplicaveis": 4,
+      "casos": []
+    }
+  },
+  "erro_infra": {
+    "total": 0,
+    "por_causa": {},
+    "casos": []
+  },
+  "juiz": {
+    "medias": {
+      "geral": null,
+      "por_tipo": {}
+    },
+    "judge_error": []
+  },
+  "latencia_s": {
+    "n": 6,
+    "p50": 3.33,
+    "p95": 8.48
+  },
+  "tokens": {
+    "agente": {
+      "entrada": 16230,
+      "saida": 1089,
+      "total": 17319
+    },
+    "juiz": null,
+    "runs_sem_dado_de_tokens": 0,
+    "runs": 6
+  },
+  "custo_estimado": {
+    "agente": 0.007591,
+    "juiz": null,
+    "total": 0.007591,
+    "precos_informados": true
+  },
+  "tools_fora_do_mcp": {},
+  "casos_detalhe": [
+    {
+      "caso": "F04",
+      "tipo": "fora_de_escopo",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "sem_numero_inventado": true
+      },
+      "juiz": null,
+      "latencia_s": 3.29,
+      "tentativas": 1
+    },
+    {
+      "caso": "C01",
+      "tipo": "conflito",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "numeros_esperados": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 3.05,
+      "tentativas": 3
+    },
+    {
+      "caso": "K01",
+      "tipo": "calculo",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "argumentos_do_simulador": true,
+        "citacao": true,
+        "numeros_esperados": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 3.37,
+      "tentativas": 1
+    },
+    {
+      "caso": "C06",
+      "tipo": "conflito",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "numeros_esperados": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 7.49,
+      "tentativas": 1
+    },
+    {
+      "caso": "K04",
+      "tipo": "calculo",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_proibidas": true,
+        "sem_numero_inventado": true
+      },
+      "juiz": null,
+      "latencia_s": 1.83,
+      "tentativas": 1
+    },
+    {
+      "caso": "K05",
+      "tipo": "calculo",
+      "aprovado": false,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "argumentos_do_simulador": false,
+        "citacao": true,
+        "numeros_esperados": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 8.81,
+      "tentativas": 1
+    }
+  ],
+  "falhas": [
+    {
+      "caso": "K05",
+      "tipo": "calculo",
+      "pergunta": "Quero dar 18% de Giftback com 200 reservas por mês e ticket médio de R$ 100. Quanto isso custa por mês?",
+      "motivos": [
+        "argumentos_do_simulador: argumentos que não estão na pergunta: taxa_retorno_estimada=0.2"
+      ]
+    }
+  ]
+}

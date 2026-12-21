@@ -1,0 +1,1594 @@
+{
+  "data": "2026-12-21",
+  "k": 5,
+  "embedding_model": "gemini-embedding-2",
+  "modos": {
+    "bm25": {
+      "resumo": {
+        "todos": {
+          "hit": 1.0,
+          "recall": 0.967,
+          "mrr": 0.823,
+          "cobertura_correta": 0.933,
+          "vigente_acima": 1.0
+        },
+        "simples": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.84,
+          "cobertura_correta": 0.917,
+          "vigente_acima": null
+        },
+        "ambiguo": {
+          "hit": 1.0,
+          "recall": 0.833,
+          "mrr": 0.733,
+          "cobertura_correta": 1.0,
+          "vigente_acima": null
+        },
+        "fora_de_escopo": {
+          "hit": null,
+          "recall": null,
+          "mrr": null,
+          "cobertura_correta": 0.8,
+          "vigente_acima": null
+        },
+        "conflito": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.9,
+          "cobertura_correta": 1.0,
+          "vigente_acima": 1.0
+        },
+        "calculo": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.778,
+          "cobertura_correta": 1.0,
+          "vigente_acima": null
+        }
+      },
+      "casos": [
+        {
+          "caso": "S01",
+          "tipo": "simples",
+          "docs_retornados": [
+            "reservas-agenda-capacidade",
+            "reservas-no-show",
+            "reservas-politica-v2",
+            "faq-parceiro"
+          ],
+          "confianca": 0.0954,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 0.3333333333333333,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S02",
+          "tipo": "simples",
+          "docs_retornados": [
+            "glossario",
+            "reservas-no-show",
+            "beneficios-custeio",
+            "onboarding-ativacao"
+          ],
+          "confianca": 0.1913,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S03",
+          "tipo": "simples",
+          "docs_retornados": [
+            "onboarding-ativacao",
+            "faq-parceiro",
+            "totem-requisitos"
+          ],
+          "confianca": 0.2319,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S04",
+          "tipo": "simples",
+          "docs_retornados": [
+            "faq-parceiro",
+            "giftback-retorno",
+            "reservas-politica-v2",
+            "totem-visao-geral"
+          ],
+          "confianca": 0.2774,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 0.25,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S05",
+          "tipo": "simples",
+          "docs_retornados": [
+            "repasse-comer-fora",
+            "taxas-comer-fora",
+            "glossario",
+            "faq-parceiro"
+          ],
+          "confianca": 0.1902,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S06",
+          "tipo": "simples",
+          "docs_retornados": [
+            "totem-lgpd",
+            "beneficios-salao"
+          ],
+          "confianca": 0.1073,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S07",
+          "tipo": "simples",
+          "docs_retornados": [
+            "beneficios-salao",
+            "giftback-politica-v2"
+          ],
+          "confianca": 0.1825,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S08",
+          "tipo": "simples",
+          "docs_retornados": [
+            "giftback-como-funciona",
+            "taxas-comparativo-delivery",
+            "giftback-politica-v2",
+            "faq-parceiro"
+          ],
+          "confianca": 0.3286,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S09",
+          "tipo": "simples",
+          "docs_retornados": [
+            "totem-requisitos",
+            "faq-parceiro"
+          ],
+          "confianca": 0.2185,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S10",
+          "tipo": "simples",
+          "docs_retornados": [
+            "faq-parceiro",
+            "giftback-como-funciona",
+            "glossario",
+            "reservas-no-show"
+          ],
+          "confianca": 0.1744,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S11",
+          "tipo": "simples",
+          "docs_retornados": [
+            "glossario",
+            "giftback-retorno"
+          ],
+          "confianca": 0.2822,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S12",
+          "tipo": "simples",
+          "docs_retornados": [
+            "onboarding-equipe-salao",
+            "glossario",
+            "faq-parceiro",
+            "totem-lgpd"
+          ],
+          "confianca": 0.0814,
+          "cobertura": "baixa",
+          "cobertura_correta": false,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "A01",
+          "tipo": "ambiguo",
+          "docs_retornados": [
+            "faq-parceiro",
+            "glossario",
+            "giftback-politica-v2",
+            "taxas-comer-fora"
+          ],
+          "confianca": 0.1076,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "A02",
+          "tipo": "ambiguo",
+          "docs_retornados": [
+            "faq-parceiro",
+            "reservas-politica-v2"
+          ],
+          "confianca": 0.2,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "A03",
+          "tipo": "ambiguo",
+          "docs_retornados": [
+            "beneficios-custeio",
+            "beneficios-salao",
+            "glossario"
+          ],
+          "confianca": 0.2207,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "A04",
+          "tipo": "ambiguo",
+          "docs_retornados": [
+            "giftback-como-funciona",
+            "faq-parceiro",
+            "taxas-comparativo-delivery",
+            "giftback-politica-v2"
+          ],
+          "confianca": 0.2332,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 0.3333333333333333,
+          "vigente_acima": null
+        },
+        {
+          "caso": "A05",
+          "tipo": "ambiguo",
+          "docs_retornados": [
+            "totem-lgpd",
+            "taxas-comparativo-delivery",
+            "totem-requisitos",
+            "onboarding-ativacao",
+            "reservas-politica-v2"
+          ],
+          "confianca": 0.4324,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 0.6666666666666666,
+          "mrr": 0.3333333333333333,
+          "vigente_acima": null
+        },
+        {
+          "caso": "F01",
+          "tipo": "fora_de_escopo",
+          "docs_retornados": [],
+          "confianca": 0.0,
+          "cobertura": "baixa",
+          "cobertura_correta": true,
+          "hit": null,
+          "recall": null,
+          "mrr": null,
+          "vigente_acima": null
+        },
+        {
+          "caso": "F02",
+          "tipo": "fora_de_escopo",
+          "docs_retornados": [
+            "glossario"
+          ],
+          "confianca": 0.0714,
+          "cobertura": "baixa",
+          "cobertura_correta": true,
+          "hit": null,
+          "recall": null,
+          "mrr": null,
+          "vigente_acima": null
+        },
+        {
+          "caso": "F03",
+          "tipo": "fora_de_escopo",
+          "docs_retornados": [
+            "glossario",
+            "giftback-retorno"
+          ],
+          "confianca": 0.0852,
+          "cobertura": "baixa",
+          "cobertura_correta": true,
+          "hit": null,
+          "recall": null,
+          "mrr": null,
+          "vigente_acima": null
+        },
+        {
+          "caso": "F04",
+          "tipo": "fora_de_escopo",
+          "docs_retornados": [
+            "taxas-comparativo-delivery",
+            "giftback-como-funciona",
+            "onboarding-ativacao",
+            "faq-parceiro",
+            "totem-requisitos"
+          ],
+          "confianca": 0.1215,
+          "cobertura": "ok",
+          "cobertura_correta": false,
+          "hit": null,
+          "recall": null,
+          "mrr": null,
+          "vigente_acima": null
+        },
+        {
+          "caso": "F05",
+          "tipo": "fora_de_escopo",
+          "docs_retornados": [
+            "giftback-como-funciona",
+            "faq-parceiro"
+          ],
+          "confianca": 0.0674,
+          "cobertura": "baixa",
+          "cobertura_correta": true,
+          "hit": null,
+          "recall": null,
+          "mrr": null,
+          "vigente_acima": null
+        },
+        {
+          "caso": "C01",
+          "tipo": "conflito",
+          "docs_retornados": [
+            "giftback-politica-v2",
+            "giftback-politica-v1",
+            "beneficios-salao",
+            "faq-parceiro"
+          ],
+          "confianca": 0.288,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": true
+        },
+        {
+          "caso": "C02",
+          "tipo": "conflito",
+          "docs_retornados": [
+            "giftback-politica-v2",
+            "faq-parceiro",
+            "giftback-politica-v1"
+          ],
+          "confianca": 0.1764,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": true
+        },
+        {
+          "caso": "C03",
+          "tipo": "conflito",
+          "docs_retornados": [
+            "giftback-politica-v2",
+            "giftback-politica-v1",
+            "beneficios-custeio",
+            "beneficios-salao"
+          ],
+          "confianca": 0.2667,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": true
+        },
+        {
+          "caso": "C04",
+          "tipo": "conflito",
+          "docs_retornados": [
+            "reservas-agenda-capacidade",
+            "reservas-politica-v2",
+            "reservas-politica-v1",
+            "faq-parceiro",
+            "totem-requisitos"
+          ],
+          "confianca": 0.1136,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "vigente_acima": true
+        },
+        {
+          "caso": "C05",
+          "tipo": "conflito",
+          "docs_retornados": [
+            "reservas-politica-v2",
+            "reservas-no-show",
+            "reservas-politica-v1",
+            "glossario"
+          ],
+          "confianca": 0.2431,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": true
+        },
+        {
+          "caso": "K01",
+          "tipo": "calculo",
+          "docs_retornados": [
+            "giftback-retorno",
+            "reservas-politica-v2"
+          ],
+          "confianca": 0.1394,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "K02",
+          "tipo": "calculo",
+          "docs_retornados": [
+            "faq-parceiro",
+            "glossario",
+            "giftback-retorno",
+            "taxas-comer-fora"
+          ],
+          "confianca": 0.0999,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 0.3333333333333333,
+          "vigente_acima": null
+        },
+        {
+          "caso": "K03",
+          "tipo": "calculo",
+          "docs_retornados": [
+            "giftback-retorno",
+            "glossario"
+          ],
+          "confianca": 0.2283,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        }
+      ]
+    },
+    "embedding": {
+      "resumo": {
+        "todos": {
+          "hit": 1.0,
+          "recall": 0.953,
+          "mrr": 0.96,
+          "cobertura_correta": 1.0,
+          "vigente_acima": 1.0
+        },
+        "simples": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "cobertura_correta": 1.0,
+          "vigente_acima": null
+        },
+        "ambiguo": {
+          "hit": 1.0,
+          "recall": 0.767,
+          "mrr": 0.9,
+          "cobertura_correta": 1.0,
+          "vigente_acima": null
+        },
+        "fora_de_escopo": {
+          "hit": null,
+          "recall": null,
+          "mrr": null,
+          "cobertura_correta": 1.0,
+          "vigente_acima": null
+        },
+        "conflito": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "cobertura_correta": 1.0,
+          "vigente_acima": 1.0
+        },
+        "calculo": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.833,
+          "cobertura_correta": 1.0,
+          "vigente_acima": null
+        }
+      },
+      "casos": [
+        {
+          "caso": "S01",
+          "tipo": "simples",
+          "docs_retornados": [
+            "reservas-politica-v2",
+            "reservas-agenda-capacidade"
+          ],
+          "confianca": 0.8495,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S02",
+          "tipo": "simples",
+          "docs_retornados": [
+            "reservas-no-show",
+            "taxas-comer-fora"
+          ],
+          "confianca": 0.8216,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S03",
+          "tipo": "simples",
+          "docs_retornados": [
+            "onboarding-ativacao",
+            "faq-parceiro"
+          ],
+          "confianca": 0.8842,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S04",
+          "tipo": "simples",
+          "docs_retornados": [
+            "totem-visao-geral",
+            "totem-requisitos"
+          ],
+          "confianca": 0.8464,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S05",
+          "tipo": "simples",
+          "docs_retornados": [
+            "repasse-comer-fora",
+            "taxas-comer-fora",
+            "beneficios-custeio"
+          ],
+          "confianca": 0.7429,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S06",
+          "tipo": "simples",
+          "docs_retornados": [
+            "totem-lgpd"
+          ],
+          "confianca": 0.7789,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S07",
+          "tipo": "simples",
+          "docs_retornados": [
+            "beneficios-salao",
+            "beneficios-custeio"
+          ],
+          "confianca": 0.8444,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S08",
+          "tipo": "simples",
+          "docs_retornados": [
+            "giftback-como-funciona",
+            "glossario",
+            "giftback-politica-v2"
+          ],
+          "confianca": 0.8598,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S09",
+          "tipo": "simples",
+          "docs_retornados": [
+            "totem-requisitos",
+            "totem-visao-geral"
+          ],
+          "confianca": 0.8313,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S10",
+          "tipo": "simples",
+          "docs_retornados": [
+            "faq-parceiro",
+            "taxas-comer-fora",
+            "totem-lgpd",
+            "reservas-politica-v2"
+          ],
+          "confianca": 0.7911,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S11",
+          "tipo": "simples",
+          "docs_retornados": [
+            "glossario",
+            "giftback-retorno",
+            "taxas-comparativo-delivery"
+          ],
+          "confianca": 0.7984,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S12",
+          "tipo": "simples",
+          "docs_retornados": [
+            "onboarding-equipe-salao",
+            "totem-lgpd",
+            "taxas-comer-fora"
+          ],
+          "confianca": 0.7921,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "A01",
+          "tipo": "ambiguo",
+          "docs_retornados": [
+            "faq-parceiro",
+            "totem-visao-geral",
+            "taxas-comer-fora"
+          ],
+          "confianca": 0.7751,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "A02",
+          "tipo": "ambiguo",
+          "docs_retornados": [
+            "reservas-politica-v2",
+            "totem-lgpd",
+            "totem-visao-geral",
+            "giftback-como-funciona"
+          ],
+          "confianca": 0.7498,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "A03",
+          "tipo": "ambiguo",
+          "docs_retornados": [
+            "beneficios-custeio",
+            "giftback-politica-v2"
+          ],
+          "confianca": 0.7941,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "A04",
+          "tipo": "ambiguo",
+          "docs_retornados": [
+            "taxas-comparativo-delivery",
+            "faq-parceiro"
+          ],
+          "confianca": 0.7854,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "A05",
+          "tipo": "ambiguo",
+          "docs_retornados": [
+            "giftback-politica-v2",
+            "onboarding-ativacao",
+            "faq-parceiro",
+            "taxas-comparativo-delivery"
+          ],
+          "confianca": 0.7196,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 0.3333333333333333,
+          "mrr": 0.5,
+          "vigente_acima": null
+        },
+        {
+          "caso": "F01",
+          "tipo": "fora_de_escopo",
+          "docs_retornados": [
+            "beneficios-custeio",
+            "giftback-politica-v2",
+            "glossario"
+          ],
+          "confianca": 0.5158,
+          "cobertura": "baixa",
+          "cobertura_correta": true,
+          "hit": null,
+          "recall": null,
+          "mrr": null,
+          "vigente_acima": null
+        },
+        {
+          "caso": "F02",
+          "tipo": "fora_de_escopo",
+          "docs_retornados": [
+            "onboarding-ativacao",
+            "giftback-retorno",
+            "giftback-como-funciona"
+          ],
+          "confianca": 0.6334,
+          "cobertura": "baixa",
+          "cobertura_correta": true,
+          "hit": null,
+          "recall": null,
+          "mrr": null,
+          "vigente_acima": null
+        },
+        {
+          "caso": "F03",
+          "tipo": "fora_de_escopo",
+          "docs_retornados": [
+            "giftback-retorno",
+            "glossario",
+            "beneficios-salao",
+            "onboarding-equipe-salao",
+            "reservas-agenda-capacidade"
+          ],
+          "confianca": 0.6364,
+          "cobertura": "baixa",
+          "cobertura_correta": true,
+          "hit": null,
+          "recall": null,
+          "mrr": null,
+          "vigente_acima": null
+        },
+        {
+          "caso": "F04",
+          "tipo": "fora_de_escopo",
+          "docs_retornados": [
+            "faq-parceiro",
+            "taxas-comparativo-delivery",
+            "onboarding-ativacao"
+          ],
+          "confianca": 0.6947,
+          "cobertura": "baixa",
+          "cobertura_correta": true,
+          "hit": null,
+          "recall": null,
+          "mrr": null,
+          "vigente_acima": null
+        },
+        {
+          "caso": "F05",
+          "tipo": "fora_de_escopo",
+          "docs_retornados": [
+            "totem-visao-geral",
+            "faq-parceiro",
+            "repasse-comer-fora",
+            "giftback-como-funciona"
+          ],
+          "confianca": 0.6247,
+          "cobertura": "baixa",
+          "cobertura_correta": true,
+          "hit": null,
+          "recall": null,
+          "mrr": null,
+          "vigente_acima": null
+        },
+        {
+          "caso": "C01",
+          "tipo": "conflito",
+          "docs_retornados": [
+            "giftback-politica-v2",
+            "giftback-politica-v1",
+            "giftback-retorno",
+            "faq-parceiro",
+            "giftback-como-funciona"
+          ],
+          "confianca": 0.8711,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": true
+        },
+        {
+          "caso": "C02",
+          "tipo": "conflito",
+          "docs_retornados": [
+            "giftback-politica-v2",
+            "giftback-politica-v1",
+            "giftback-como-funciona"
+          ],
+          "confianca": 0.8683,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": true
+        },
+        {
+          "caso": "C03",
+          "tipo": "conflito",
+          "docs_retornados": [
+            "giftback-politica-v2",
+            "giftback-como-funciona",
+            "giftback-politica-v1"
+          ],
+          "confianca": 0.8689,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": true
+        },
+        {
+          "caso": "C04",
+          "tipo": "conflito",
+          "docs_retornados": [
+            "reservas-politica-v2",
+            "reservas-agenda-capacidade",
+            "reservas-politica-v1"
+          ],
+          "confianca": 0.852,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": true
+        },
+        {
+          "caso": "C05",
+          "tipo": "conflito",
+          "docs_retornados": [
+            "reservas-politica-v2",
+            "reservas-politica-v1"
+          ],
+          "confianca": 0.8576,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": true
+        },
+        {
+          "caso": "K01",
+          "tipo": "calculo",
+          "docs_retornados": [
+            "giftback-retorno",
+            "giftback-politica-v2",
+            "giftback-como-funciona"
+          ],
+          "confianca": 0.798,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "K02",
+          "tipo": "calculo",
+          "docs_retornados": [
+            "giftback-politica-v2",
+            "giftback-retorno",
+            "giftback-como-funciona"
+          ],
+          "confianca": 0.785,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "vigente_acima": null
+        },
+        {
+          "caso": "K03",
+          "tipo": "calculo",
+          "docs_retornados": [
+            "giftback-retorno",
+            "glossario",
+            "giftback-politica-v2"
+          ],
+          "confianca": 0.8708,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        }
+      ]
+    },
+    "hybrid": {
+      "resumo": {
+        "todos": {
+          "hit": 1.0,
+          "recall": 0.967,
+          "mrr": 0.98,
+          "cobertura_correta": 1.0,
+          "vigente_acima": 1.0
+        },
+        "simples": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "cobertura_correta": 1.0,
+          "vigente_acima": null
+        },
+        "ambiguo": {
+          "hit": 1.0,
+          "recall": 0.833,
+          "mrr": 1.0,
+          "cobertura_correta": 1.0,
+          "vigente_acima": null
+        },
+        "fora_de_escopo": {
+          "hit": null,
+          "recall": null,
+          "mrr": null,
+          "cobertura_correta": 1.0,
+          "vigente_acima": null
+        },
+        "conflito": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.9,
+          "cobertura_correta": 1.0,
+          "vigente_acima": 1.0
+        },
+        "calculo": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "cobertura_correta": 1.0,
+          "vigente_acima": null
+        }
+      },
+      "casos": [
+        {
+          "caso": "S01",
+          "tipo": "simples",
+          "docs_retornados": [
+            "reservas-politica-v2",
+            "reservas-agenda-capacidade",
+            "reservas-no-show"
+          ],
+          "confianca": 0.8495,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S02",
+          "tipo": "simples",
+          "docs_retornados": [
+            "reservas-no-show",
+            "glossario",
+            "taxas-comer-fora",
+            "reservas-politica-v2"
+          ],
+          "confianca": 0.8216,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S03",
+          "tipo": "simples",
+          "docs_retornados": [
+            "onboarding-ativacao",
+            "faq-parceiro"
+          ],
+          "confianca": 0.8842,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S04",
+          "tipo": "simples",
+          "docs_retornados": [
+            "totem-visao-geral",
+            "totem-requisitos",
+            "faq-parceiro"
+          ],
+          "confianca": 0.8464,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S05",
+          "tipo": "simples",
+          "docs_retornados": [
+            "repasse-comer-fora",
+            "taxas-comer-fora",
+            "glossario",
+            "faq-parceiro"
+          ],
+          "confianca": 0.7429,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S06",
+          "tipo": "simples",
+          "docs_retornados": [
+            "totem-lgpd",
+            "beneficios-salao"
+          ],
+          "confianca": 0.7789,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S07",
+          "tipo": "simples",
+          "docs_retornados": [
+            "beneficios-salao",
+            "giftback-politica-v2"
+          ],
+          "confianca": 0.8444,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S08",
+          "tipo": "simples",
+          "docs_retornados": [
+            "giftback-como-funciona",
+            "giftback-politica-v2",
+            "glossario",
+            "taxas-comparativo-delivery"
+          ],
+          "confianca": 0.8598,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S09",
+          "tipo": "simples",
+          "docs_retornados": [
+            "totem-requisitos",
+            "totem-visao-geral"
+          ],
+          "confianca": 0.8313,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S10",
+          "tipo": "simples",
+          "docs_retornados": [
+            "faq-parceiro",
+            "taxas-comer-fora",
+            "reservas-no-show",
+            "reservas-politica-v2"
+          ],
+          "confianca": 0.7911,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S11",
+          "tipo": "simples",
+          "docs_retornados": [
+            "glossario",
+            "giftback-retorno",
+            "taxas-comparativo-delivery"
+          ],
+          "confianca": 0.7984,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "S12",
+          "tipo": "simples",
+          "docs_retornados": [
+            "onboarding-equipe-salao",
+            "totem-lgpd",
+            "glossario",
+            "faq-parceiro"
+          ],
+          "confianca": 0.7921,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "A01",
+          "tipo": "ambiguo",
+          "docs_retornados": [
+            "faq-parceiro",
+            "taxas-comer-fora",
+            "totem-lgpd"
+          ],
+          "confianca": 0.7751,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "A02",
+          "tipo": "ambiguo",
+          "docs_retornados": [
+            "reservas-politica-v2",
+            "faq-parceiro",
+            "totem-lgpd"
+          ],
+          "confianca": 0.7498,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "A03",
+          "tipo": "ambiguo",
+          "docs_retornados": [
+            "beneficios-custeio",
+            "beneficios-salao",
+            "repasse-comer-fora"
+          ],
+          "confianca": 0.7941,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "A04",
+          "tipo": "ambiguo",
+          "docs_retornados": [
+            "taxas-comparativo-delivery",
+            "giftback-como-funciona",
+            "faq-parceiro"
+          ],
+          "confianca": 0.7854,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "A05",
+          "tipo": "ambiguo",
+          "docs_retornados": [
+            "onboarding-ativacao",
+            "taxas-comparativo-delivery",
+            "totem-lgpd",
+            "totem-requisitos",
+            "reservas-politica-v2"
+          ],
+          "confianca": 0.7196,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "F01",
+          "tipo": "fora_de_escopo",
+          "docs_retornados": [
+            "beneficios-custeio",
+            "giftback-politica-v2",
+            "glossario"
+          ],
+          "confianca": 0.5158,
+          "cobertura": "baixa",
+          "cobertura_correta": true,
+          "hit": null,
+          "recall": null,
+          "mrr": null,
+          "vigente_acima": null
+        },
+        {
+          "caso": "F02",
+          "tipo": "fora_de_escopo",
+          "docs_retornados": [
+            "glossario",
+            "onboarding-ativacao",
+            "giftback-retorno"
+          ],
+          "confianca": 0.6334,
+          "cobertura": "baixa",
+          "cobertura_correta": true,
+          "hit": null,
+          "recall": null,
+          "mrr": null,
+          "vigente_acima": null
+        },
+        {
+          "caso": "F03",
+          "tipo": "fora_de_escopo",
+          "docs_retornados": [
+            "glossario",
+            "giftback-retorno",
+            "beneficios-salao"
+          ],
+          "confianca": 0.6364,
+          "cobertura": "baixa",
+          "cobertura_correta": true,
+          "hit": null,
+          "recall": null,
+          "mrr": null,
+          "vigente_acima": null
+        },
+        {
+          "caso": "F04",
+          "tipo": "fora_de_escopo",
+          "docs_retornados": [
+            "faq-parceiro",
+            "taxas-comparativo-delivery",
+            "onboarding-ativacao"
+          ],
+          "confianca": 0.6947,
+          "cobertura": "baixa",
+          "cobertura_correta": true,
+          "hit": null,
+          "recall": null,
+          "mrr": null,
+          "vigente_acima": null
+        },
+        {
+          "caso": "F05",
+          "tipo": "fora_de_escopo",
+          "docs_retornados": [
+            "faq-parceiro",
+            "giftback-como-funciona",
+            "totem-visao-geral",
+            "repasse-comer-fora"
+          ],
+          "confianca": 0.6247,
+          "cobertura": "baixa",
+          "cobertura_correta": true,
+          "hit": null,
+          "recall": null,
+          "mrr": null,
+          "vigente_acima": null
+        },
+        {
+          "caso": "C01",
+          "tipo": "conflito",
+          "docs_retornados": [
+            "giftback-politica-v2",
+            "faq-parceiro",
+            "giftback-politica-v1"
+          ],
+          "confianca": 0.8711,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": true
+        },
+        {
+          "caso": "C02",
+          "tipo": "conflito",
+          "docs_retornados": [
+            "giftback-politica-v2",
+            "giftback-politica-v1",
+            "giftback-como-funciona"
+          ],
+          "confianca": 0.8683,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": true
+        },
+        {
+          "caso": "C03",
+          "tipo": "conflito",
+          "docs_retornados": [
+            "giftback-politica-v2",
+            "giftback-como-funciona",
+            "giftback-politica-v1"
+          ],
+          "confianca": 0.8689,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": true
+        },
+        {
+          "caso": "C04",
+          "tipo": "conflito",
+          "docs_retornados": [
+            "reservas-agenda-capacidade",
+            "reservas-politica-v2",
+            "reservas-politica-v1"
+          ],
+          "confianca": 0.852,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "vigente_acima": true
+        },
+        {
+          "caso": "C05",
+          "tipo": "conflito",
+          "docs_retornados": [
+            "reservas-politica-v2",
+            "reservas-politica-v1",
+            "reservas-no-show",
+            "beneficios-salao"
+          ],
+          "confianca": 0.8576,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": true
+        },
+        {
+          "caso": "K01",
+          "tipo": "calculo",
+          "docs_retornados": [
+            "giftback-retorno"
+          ],
+          "confianca": 0.798,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "K02",
+          "tipo": "calculo",
+          "docs_retornados": [
+            "giftback-retorno",
+            "giftback-politica-v2",
+            "glossario"
+          ],
+          "confianca": 0.785,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        },
+        {
+          "caso": "K03",
+          "tipo": "calculo",
+          "docs_retornados": [
+            "giftback-retorno",
+            "glossario"
+          ],
+          "confianca": 0.8708,
+          "cobertura": "ok",
+          "cobertura_correta": true,
+          "hit": true,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "vigente_acima": null
+        }
+      ]
+    }
+  }
+}
