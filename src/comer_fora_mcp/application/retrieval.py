@@ -78,7 +78,7 @@ class Buscador:
         Versões do mesmo texto são quase iguais, então a nota não basta para pôr a regra atual na frente.
         """
         assuntos = [self._assuntos[t.secao.documento.id] for t in trechos]
-        ordenados = sorted(trechos, key=lambda t: t.secao.documento.status == "revogado")
+        ordenados = list(trechos)
         filas = {
             a: iter([t for t in ordenados if self._assuntos[t.secao.documento.id] == a]) for a in assuntos
         }
