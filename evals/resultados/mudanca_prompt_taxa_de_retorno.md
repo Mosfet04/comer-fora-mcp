@@ -1,6 +1,6 @@
 # Mudança no prompt do agente: taxa de retorno inventada
 
-21/12/2026. Agente `copiloto-comer-fora` (modelo `gemini-3.5-flash-lite`), configuração do orquestrador da versão 2 para a 3. Medido só com checks determinísticos (sem juiz).
+21/12/2026. Agente `copiloto-comer-fora` (modelo `gemini-3.5-flash-lite`), configuração do orquestrador da versão 2 para a 3. (Para medir o A04, voltei ao conteúdo da versão 2 e reapliquei o da 3 pelo `restore`; no histórico isso aparece como as versões 4 e 5, e o prompt no ar é idêntico ao da versão 3.) Medido só com checks determinísticos (sem juiz).
 
 ## O problema
 
@@ -37,22 +37,27 @@ Tabela completa em [`repeticoes_2026-12-21_antes_depois.md`](repeticoes_2026-12-
 
 Detalhe em [`comparacao_2026-12-21_antes_depois.md`](comparacao_2026-12-21_antes_depois.md). Relatórios: [antes](resposta_2026-12-21_sem-juiz_antes.md) e [depois](resposta_2026-12-21_sem-juiz_depois.md).
 
-### Os dois casos que passaram a reprovar, repetidos 5 vezes com o prompt novo
+### Os dois casos que passaram a reprovar, repetidos nos dois prompts
 
-| Caso | Reprovou com o prompt novo | Checks |
-|---|---|---|
-| S11 ("O que significa ticket médio?") | 0 de 5 | - |
-| A04 ("Vale mais a pena que o delivery?") | 4 de 5 | `tools_esperadas` e `citacao` (não chamou `buscar_regras_comer_fora`) |
+O run completo mostrou S11 e A04 reprovando só depois da mudança. Para saber se a linha causou isso, voltei o agente ao prompt original (`restore` do histórico, conferido byte a byte contra a cópia salva), repeti os dois casos, e reaplicei a linha nova pelo mesmo caminho.
 
-Dados em [`repeticoes_2026-12-21_depois-s11-a04.json`](repeticoes_2026-12-21_depois-s11-a04.json).
+| Caso | Prompt original | Prompt novo | Checks que reprovam |
+|---|---|---|---|
+| S11 ("O que significa ticket médio?") | 0 de 5 | 0 de 5 | - |
+| A04 ("Vale mais a pena que o delivery?") | **12 de 20** (60%, IC 95% 39% a 78%) | **14 de 20** (70%, IC 95% 48% a 85%) | `tools_esperadas` e `citacao`: o agente não chama `buscar_regras_comer_fora` |
+
+Teste exato de Fisher para o A04: p = 0,74. Com as 5 primeiras repetições de cada lado a diferença parecia grande (2 de 5 contra 4 de 5, p = 0,52 e já sem poder), então estendi para 20 de cada lado.
+
+Dados: [`antes-s11-a04`](repeticoes_2026-12-21_antes-s11-a04.json), [`antes-a04-mais`](repeticoes_2026-12-21_antes-a04-mais.json), [`depois-s11-a04`](repeticoes_2026-12-21_depois-s11-a04.json) e [`depois-a04-mais`](repeticoes_2026-12-21_depois-a04-mais.json).
 
 ## O que dá para afirmar
 
 - **K05 melhorou:** o agente inventou a taxa em 4 de 5 repetições antes e em 1 de 5 depois.
 - **K02 não mudou:** 5 de 5 antes e 5 de 5 depois. A linha nova não resolve esse caso.
-- **S11 foi variação:** reprovou no run completo e em 0 de 5 repetições.
-- **A04 é uma dúvida em aberto:** reprova em 4 de 5 com o prompt novo, mas só existe uma amostra do "antes" (passou no run completo). Não dá para dizer se a linha causou isso ou se o caso já era instável.
-- A queda de 33 para 31 no run completo vem de S11 (variação) e A04 (não atribuível). O K05 passou nos dois run completos, então o run completo sozinho não mostra o efeito.
+- **S11 foi variação:** reprovou no run completo e em 0 de 5 repetições com o prompt novo, e em 0 de 5 com o original.
+- **A04 não é regressão da linha nova.** Reprova em 60% das execuções com o prompt original e em 70% com o novo; a diferença não se distingue de ruído (p = 0,74). O caso é instável por si: em mais da metade das execuções o agente não chama `buscar_regras_comer_fora` para a pergunta ambígua (não medi se ele pede esclarecimento ou responde direto). Isso é anterior à mudança e fica como item à parte.
+- A queda de 33 para 31 no run completo vem de S11 e A04, e as repetições mostram que ela é variação. O K05 passou nos dois run completos, então o run completo sozinho não mostra o efeito da linha; as repetições mostram.
+- Este documento disse antes que o A04 "reprova em 4 de 5" e era "uma dúvida em aberto". Com 20 de cada lado, a dúvida está resolvida: não há regressão mensurável.
 
 ## Limites
 
@@ -62,6 +67,6 @@ Dados em [`repeticoes_2026-12-21_depois-s11-a04.json`](repeticoes_2026-12-21_dep
 
 ## Próximos passos
 
-- **K02:** a pergunta pede só o custo, que não depende da taxa, mas o `simular_giftback` exige os quatro parâmetros. Uma regra de prompt que diga como responder nesse caso (dar o custo e pedir a taxa) é a hipótese seguinte; não foi testada.
-- **A04:** medir o "antes" com o mesmo número de repetições (voltar o agente à versão 2 pelo `restore`, rodar `python -m evals.repetir_casos --only A04`, e reaplicar a versão 3).
+- **K02:** a pergunta pede só o custo, que não depende da taxa, mas o `simular_giftback` exigia os quatro parâmetros, então o prompt sozinho não resolvia. A correção foi no contrato da tool: veja [`mudanca_contrato_taxa_de_retorno.md`](mudanca_contrato_taxa_de_retorno.md).
+- **A04:** em mais da metade das execuções o agente não consulta a base, com ou sem a linha nova. É um defeito independente da mudança; vale ver o que ele responde nesses casos antes de decidir se o defeito é do agente ou da expectativa do caso.
 - Repetir tudo com o juiz quando o provedor estabilizar.

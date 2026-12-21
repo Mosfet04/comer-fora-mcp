@@ -1,0 +1,82 @@
+[
+  {
+    "rep": 1,
+    "caso": "K02",
+    "erro_infra": false,
+    "chamou_simulador": true,
+    "argumentos_do_simulador": true,
+    "reprovados": []
+  },
+  {
+    "rep": 1,
+    "caso": "K05",
+    "erro_infra": false,
+    "chamou_simulador": true,
+    "argumentos_do_simulador": true,
+    "reprovados": []
+  },
+  {
+    "rep": 2,
+    "caso": "K02",
+    "erro_infra": false,
+    "chamou_simulador": true,
+    "argumentos_do_simulador": true,
+    "reprovados": []
+  },
+  {
+    "rep": 2,
+    "caso": "K05",
+    "erro_infra": false,
+    "chamou_simulador": true,
+    "argumentos_do_simulador": true,
+    "reprovados": []
+  },
+  {
+    "rep": 3,
+    "caso": "K02",
+    "erro_infra": false,
+    "chamou_simulador": true,
+    "argumentos_do_simulador": true,
+    "reprovados": []
+  },
+  {
+    "rep": 3,
+    "caso": "K05",
+    "erro_infra": false,
+    "chamou_simulador": true,
+    "argumentos_do_simulador": true,
+    "reprovados": []
+  },
+  {
+    "rep": 4,
+    "caso": "K02",
+    "erro_infra": false,
+    "chamou_simulador": true,
+    "argumentos_do_simulador": true,
+    "reprovados": []
+  },
+  {
+    "rep": 4,
+    "caso": "K05",
+    "erro_infra": false,
+    "chamou_simulador": true,
+    "argumentos_do_simulador": true,
+    "reprovados": []
+  },
+  {
+    "rep": 5,
+    "caso": "K02",
+    "erro_infra": false,
+    "chamou_simulador": true,
+    "argumentos_do_simulador": true,
+    "reprovados": []
+  },
+  {
+    "rep": 5,
+    "caso": "K05",
+    "erro_infra": false,
+    "chamou_simulador": true,
+    "argumentos_do_simulador": true,
+    "reprovados": []
+  }
+]

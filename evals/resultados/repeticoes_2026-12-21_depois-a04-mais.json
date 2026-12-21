@@ -1,0 +1,152 @@
+[
+  {
+    "rep": 1,
+    "caso": "A04",
+    "erro_infra": false,
+    "chamou_simulador": false,
+    "argumentos_do_simulador": null,
+    "reprovados": [
+      "tools_esperadas",
+      "citacao"
+    ]
+  },
+  {
+    "rep": 2,
+    "caso": "A04",
+    "erro_infra": false,
+    "chamou_simulador": false,
+    "argumentos_do_simulador": null,
+    "reprovados": []
+  },
+  {
+    "rep": 3,
+    "caso": "A04",
+    "erro_infra": false,
+    "chamou_simulador": false,
+    "argumentos_do_simulador": null,
+    "reprovados": [
+      "tools_esperadas",
+      "citacao"
+    ]
+  },
+  {
+    "rep": 4,
+    "caso": "A04",
+    "erro_infra": false,
+    "chamou_simulador": false,
+    "argumentos_do_simulador": null,
+    "reprovados": []
+  },
+  {
+    "rep": 5,
+    "caso": "A04",
+    "erro_infra": false,
+    "chamou_simulador": false,
+    "argumentos_do_simulador": null,
+    "reprovados": [
+      "tools_esperadas",
+      "citacao"
+    ]
+  },
+  {
+    "rep": 6,
+    "caso": "A04",
+    "erro_infra": false,
+    "chamou_simulador": false,
+    "argumentos_do_simulador": null,
+    "reprovados": [
+      "tools_esperadas",
+      "citacao"
+    ]
+  },
+  {
+    "rep": 7,
+    "caso": "A04",
+    "erro_infra": false,
+    "chamou_simulador": false,
+    "argumentos_do_simulador": null,
+    "reprovados": [
+      "tools_esperadas",
+      "citacao"
+    ]
+  },
+  {
+    "rep": 8,
+    "caso": "A04",
+    "erro_infra": false,
+    "chamou_simulador": false,
+    "argumentos_do_simulador": null,
+    "reprovados": [
+      "tools_esperadas",
+      "citacao"
+    ]
+  },
+  {
+    "rep": 9,
+    "caso": "A04",
+    "erro_infra": false,
+    "chamou_simulador": false,
+    "argumentos_do_simulador": null,
+    "reprovados": [
+      "tools_esperadas",
+      "citacao"
+    ]
+  },
+  {
+    "rep": 10,
+    "caso": "A04",
+    "erro_infra": false,
+    "chamou_simulador": false,
+    "argumentos_do_simulador": null,
+    "reprovados": []
+  },
+  {
+    "rep": 11,
+    "caso": "A04",
+    "erro_infra": false,
+    "chamou_simulador": false,
+    "argumentos_do_simulador": null,
+    "reprovados": []
+  },
+  {
+    "rep": 12,
+    "caso": "A04",
+    "erro_infra": false,
+    "chamou_simulador": false,
+    "argumentos_do_simulador": null,
+    "reprovados": [
+      "tools_esperadas",
+      "citacao"
+    ]
+  },
+  {
+    "rep": 13,
+    "caso": "A04",
+    "erro_infra": false,
+    "chamou_simulador": false,
+    "argumentos_do_simulador": null,
+    "reprovados": []
+  },
+  {
+    "rep": 14,
+    "caso": "A04",
+    "erro_infra": false,
+    "chamou_simulador": false,
+    "argumentos_do_simulador": null,
+    "reprovados": [
+      "tools_esperadas",
+      "citacao"
+    ]
+  },
+  {
+    "rep": 15,
+    "caso": "A04",
+    "erro_infra": false,
+    "chamou_simulador": false,
+    "argumentos_do_simulador": null,
+    "reprovados": [
+      "tools_esperadas",
+      "citacao"
+    ]
+  }
+]
