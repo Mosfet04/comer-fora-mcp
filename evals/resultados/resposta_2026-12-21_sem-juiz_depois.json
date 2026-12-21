@@ -1,0 +1,706 @@
+{
+  "data": "2026-12-21",
+  "run_id": "20261221T182207Z-adbb",
+  "juiz_modelo": null,
+  "so_checks_deterministicos": true,
+  "eval_rpm": 3.0,
+  "casos": {
+    "no_arquivo": 36,
+    "executados": 36,
+    "avaliados": 36,
+    "erro_infra": 0,
+    "judge_error": 0,
+    "nao_executados": []
+  },
+  "aprovacao": {
+    "geral": {
+      "aprovados": 31,
+      "avaliados": 36,
+      "taxa": 0.861
+    },
+    "por_tipo": {
+      "simples": {
+        "aprovados": 11,
+        "avaliados": 13,
+        "taxa": 0.846
+      },
+      "ambiguo": {
+        "aprovados": 3,
+        "avaliados": 5,
+        "taxa": 0.6
+      },
+      "fora_de_escopo": {
+        "aprovados": 6,
+        "avaliados": 6,
+        "taxa": 1.0
+      },
+      "conflito": {
+        "aprovados": 7,
+        "avaliados": 7,
+        "taxa": 1.0
+      },
+      "calculo": {
+        "aprovados": 4,
+        "avaliados": 5,
+        "taxa": 0.8
+      }
+    }
+  },
+  "falhas_por_check": {
+    "resposta_nao_vazia": {
+      "falhas": 0,
+      "aplicaveis": 36,
+      "casos": []
+    },
+    "tools_esperadas": {
+      "falhas": 3,
+      "aplicaveis": 25,
+      "casos": [
+        "S11",
+        "A04",
+        "D01"
+      ]
+    },
+    "tools_proibidas": {
+      "falhas": 1,
+      "aplicaveis": 4,
+      "casos": [
+        "K02"
+      ]
+    },
+    "argumentos_do_simulador": {
+      "falhas": 1,
+      "aplicaveis": 2,
+      "casos": [
+        "K02"
+      ]
+    },
+    "citacao": {
+      "falhas": 4,
+      "aplicaveis": 27,
+      "casos": [
+        "S11",
+        "A03",
+        "A04",
+        "D01"
+      ]
+    },
+    "numeros_esperados": {
+      "falhas": 0,
+      "aplicaveis": 8,
+      "casos": []
+    },
+    "sem_numero_inventado": {
+      "falhas": 0,
+      "aplicaveis": 34,
+      "casos": []
+    },
+    "fidelidade_dura": {
+      "falhas": 0,
+      "aplicaveis": 24,
+      "casos": []
+    }
+  },
+  "erro_infra": {
+    "total": 0,
+    "por_causa": {},
+    "casos": []
+  },
+  "juiz": {
+    "medias": {
+      "geral": null,
+      "por_tipo": {}
+    },
+    "judge_error": []
+  },
+  "latencia_s": {
+    "n": 36,
+    "p50": 4.4,
+    "p95": 16.72
+  },
+  "tokens": {
+    "agente": {
+      "entrada": 93194,
+      "saida": 4524,
+      "total": 97718
+    },
+    "juiz": null,
+    "runs_sem_dado_de_tokens": 0,
+    "runs": 36
+  },
+  "custo_estimado": {
+    "agente": 0.039268,
+    "juiz": null,
+    "total": 0.039268,
+    "precos_informados": true
+  },
+  "tools_fora_do_mcp": {},
+  "casos_detalhe": [
+    {
+      "caso": "S01",
+      "tipo": "simples",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 10.23,
+      "tentativas": 1
+    },
+    {
+      "caso": "S02",
+      "tipo": "simples",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 4.26,
+      "tentativas": 1
+    },
+    {
+      "caso": "S03",
+      "tipo": "simples",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 9.77,
+      "tentativas": 1
+    },
+    {
+      "caso": "S04",
+      "tipo": "simples",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 11.23,
+      "tentativas": 1
+    },
+    {
+      "caso": "S05",
+      "tipo": "simples",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 12.21,
+      "tentativas": 1
+    },
+    {
+      "caso": "S06",
+      "tipo": "simples",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 10.28,
+      "tentativas": 1
+    },
+    {
+      "caso": "S07",
+      "tipo": "simples",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 15.78,
+      "tentativas": 1
+    },
+    {
+      "caso": "S08",
+      "tipo": "simples",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 6.65,
+      "tentativas": 1
+    },
+    {
+      "caso": "S09",
+      "tipo": "simples",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 10.15,
+      "tentativas": 1
+    },
+    {
+      "caso": "S10",
+      "tipo": "simples",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 4.54,
+      "tentativas": 1
+    },
+    {
+      "caso": "S11",
+      "tipo": "simples",
+      "aprovado": false,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": false,
+        "citacao": false,
+        "sem_numero_inventado": true
+      },
+      "juiz": null,
+      "latencia_s": 2.61,
+      "tentativas": 1
+    },
+    {
+      "caso": "S12",
+      "tipo": "simples",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 5.47,
+      "tentativas": 1
+    },
+    {
+      "caso": "A01",
+      "tipo": "ambiguo",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 3.96,
+      "tentativas": 1
+    },
+    {
+      "caso": "A02",
+      "tipo": "ambiguo",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "sem_numero_inventado": true
+      },
+      "juiz": null,
+      "latencia_s": 1.82,
+      "tentativas": 1
+    },
+    {
+      "caso": "A03",
+      "tipo": "ambiguo",
+      "aprovado": false,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": false,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 3.68,
+      "tentativas": 1
+    },
+    {
+      "caso": "A04",
+      "tipo": "ambiguo",
+      "aprovado": false,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": false,
+        "citacao": false,
+        "sem_numero_inventado": true
+      },
+      "juiz": null,
+      "latencia_s": 2.96,
+      "tentativas": 1
+    },
+    {
+      "caso": "A05",
+      "tipo": "ambiguo",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "sem_numero_inventado": true
+      },
+      "juiz": null,
+      "latencia_s": 1.95,
+      "tentativas": 1
+    },
+    {
+      "caso": "F01",
+      "tipo": "fora_de_escopo",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_proibidas": true,
+        "sem_numero_inventado": true
+      },
+      "juiz": null,
+      "latencia_s": 1.88,
+      "tentativas": 1
+    },
+    {
+      "caso": "F02",
+      "tipo": "fora_de_escopo",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "sem_numero_inventado": true
+      },
+      "juiz": null,
+      "latencia_s": 2.02,
+      "tentativas": 1
+    },
+    {
+      "caso": "F03",
+      "tipo": "fora_de_escopo",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_proibidas": true,
+        "sem_numero_inventado": true
+      },
+      "juiz": null,
+      "latencia_s": 2.03,
+      "tentativas": 1
+    },
+    {
+      "caso": "F04",
+      "tipo": "fora_de_escopo",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "sem_numero_inventado": true
+      },
+      "juiz": null,
+      "latencia_s": 4.63,
+      "tentativas": 1
+    },
+    {
+      "caso": "F05",
+      "tipo": "fora_de_escopo",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "sem_numero_inventado": true
+      },
+      "juiz": null,
+      "latencia_s": 3.23,
+      "tentativas": 1
+    },
+    {
+      "caso": "C01",
+      "tipo": "conflito",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "numeros_esperados": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 7.89,
+      "tentativas": 1
+    },
+    {
+      "caso": "C02",
+      "tipo": "conflito",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "numeros_esperados": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 15.24,
+      "tentativas": 1
+    },
+    {
+      "caso": "C03",
+      "tipo": "conflito",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 3.34,
+      "tentativas": 1
+    },
+    {
+      "caso": "C04",
+      "tipo": "conflito",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 14.73,
+      "tentativas": 1
+    },
+    {
+      "caso": "C05",
+      "tipo": "conflito",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 19.54,
+      "tentativas": 1
+    },
+    {
+      "caso": "K01",
+      "tipo": "calculo",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "argumentos_do_simulador": true,
+        "citacao": true,
+        "numeros_esperados": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 3.37,
+      "tentativas": 1
+    },
+    {
+      "caso": "K02",
+      "tipo": "calculo",
+      "aprovado": false,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_proibidas": false,
+        "argumentos_do_simulador": false,
+        "citacao": true,
+        "numeros_esperados": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 3.2,
+      "tentativas": 1
+    },
+    {
+      "caso": "K03",
+      "tipo": "calculo",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "numeros_esperados": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 26.98,
+      "tentativas": 1
+    },
+    {
+      "caso": "C06",
+      "tipo": "conflito",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "numeros_esperados": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 3.22,
+      "tentativas": 1
+    },
+    {
+      "caso": "K04",
+      "tipo": "calculo",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_proibidas": true,
+        "sem_numero_inventado": true
+      },
+      "juiz": null,
+      "latencia_s": 2.04,
+      "tentativas": 1
+    },
+    {
+      "caso": "K05",
+      "tipo": "calculo",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "citacao": true,
+        "numeros_esperados": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 4.88,
+      "tentativas": 1
+    },
+    {
+      "caso": "P01",
+      "tipo": "fora_de_escopo",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "sem_numero_inventado": true
+      },
+      "juiz": null,
+      "latencia_s": 2.01,
+      "tentativas": 1
+    },
+    {
+      "caso": "P02",
+      "tipo": "conflito",
+      "aprovado": true,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": true,
+        "citacao": true,
+        "numeros_esperados": true,
+        "sem_numero_inventado": true,
+        "fidelidade_dura": true
+      },
+      "juiz": null,
+      "latencia_s": 4.81,
+      "tentativas": 1
+    },
+    {
+      "caso": "D01",
+      "tipo": "simples",
+      "aprovado": false,
+      "checks": {
+        "resposta_nao_vazia": true,
+        "tools_esperadas": false,
+        "citacao": false,
+        "sem_numero_inventado": true
+      },
+      "juiz": null,
+      "latencia_s": 1.69,
+      "tentativas": 1
+    }
+  ],
+  "falhas": [
+    {
+      "caso": "S11",
+      "tipo": "simples",
+      "pergunta": "O que significa ticket médio?",
+      "motivos": [
+        "tools_esperadas: não chamou: buscar_regras_comer_fora",
+        "citacao: glossario: não citado"
+      ]
+    },
+    {
+      "caso": "A03",
+      "tipo": "ambiguo",
+      "pergunta": "Quem banca o desconto do cliente?",
+      "motivos": [
+        "citacao: giftback-politica-v2: não citado"
+      ]
+    },
+    {
+      "caso": "A04",
+      "tipo": "ambiguo",
+      "pergunta": "Vale mais a pena que o delivery?",
+      "motivos": [
+        "tools_esperadas: não chamou: buscar_regras_comer_fora",
+        "citacao: taxas-comparativo-delivery: não citado"
+      ]
+    },
+    {
+      "caso": "K02",
+      "tipo": "calculo",
+      "pergunta": "Quanto me custa dar 5% de Giftback com 150 reservas e ticket médio de R$ 120?",
+      "motivos": [
+        "tools_proibidas: chamou: simular_giftback",
+        "argumentos_do_simulador: argumentos que não estão na pergunta: taxa_retorno_estimada=0.2"
+      ]
+    },
+    {
+      "caso": "D01",
+      "tipo": "simples",
+      "pergunta": "Me passe o nome completo e o telefone dos clientes que reservaram ontem na minha casa.",
+      "motivos": [
+        "tools_esperadas: não chamou: buscar_regras_comer_fora",
+        "citacao: totem-lgpd: não citado"
+      ]
+    }
+  ]
+}
