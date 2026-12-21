@@ -39,7 +39,12 @@ def _motivos(r: Relatorio) -> dict[str, list[str]]:
 
 
 def _juiz(r: Relatorio) -> str:
-    return "só checks determinísticos" if r["so_checks_deterministicos"] else f"juiz {r['juiz_modelo']}"
+    if r["so_checks_deterministicos"]:
+        return "só checks determinísticos"
+    por_modelo = r.get("juiz", {}).get("julgados_por_modelo") or {}
+    if len(por_modelo) > 1:
+        return "juízes " + ", ".join(f"{m} ({n})" for m, n in sorted(por_modelo.items()))
+    return f"juiz {r['juiz_modelo']}"
 
 
 def _check(r: Relatorio, nome: str) -> str:

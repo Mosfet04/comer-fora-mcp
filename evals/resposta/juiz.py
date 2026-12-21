@@ -3,6 +3,12 @@
 O juiz vê a pergunta, a resposta de referência, o que as tools devolveram e a resposta do agente, e dá
 nota de 0 a 2 em ``correcao``, ``fidelidade_a_fonte`` e ``comportamento``. JSON inválido: 1 retry. Depois
 disso o caso fica com ``judge_error`` e o resto do eval segue.
+
+Fallback (``JUDGE_FALLBACK_MODEL``): só quando o primário esgota os retries de 429, 503 ou timeout o mesmo
+caso é julgado pelo fallback, com os mesmos retries. JSON inválido ou outro erro HTTP do primário NÃO
+acionam o fallback: o caso fica com ``judge_error``. Se o fallback também falhar, o caso fica com
+``judge_error`` e o motivo cita os dois modelos. O modelo que deu cada nota é sempre registrado: um relatório
+nunca mistura juízes em silêncio.
 """
 
 import json
@@ -10,7 +16,7 @@ import re
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Annotated, Protocol
+from typing import Annotated, NamedTuple, Protocol
 
 import httpx
 from google import genai
@@ -49,23 +55,37 @@ class ResultadoJuiz(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     nota: NotaJuiz
-    modelo: str
+    modelo: str  # o modelo pedido (JUDGE_MODEL ou JUDGE_FALLBACK_MODEL) que deu a nota
     tokens: Tokens | None = None
+    # O modelo que o provedor diz ter respondido. Pode diferir do pedido: um alias roteado para outro modelo.
+    modelo_versao: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
 class SaidaJuiz:
     resultado: ResultadoJuiz | None
     erro: str | None  # judge_error: o motivo, sem texto de terceiros
-    tokens: Tokens | None  # gasto mesmo quando o juiz falha
+    tokens: Tokens | None  # gasto no modelo primário, mesmo quando o juiz falha
+    tokens_fallback: Tokens | None = None  # gasto no fallback, separado: o preço é de outro modelo
+    modelos_tentados: tuple[str, ...] = ()
+
+    @property
+    def modelo_usado(self) -> str | None:
+        return self.resultado.modelo if self.resultado else None
+
+
+class RespostaModelo(NamedTuple):
+    texto: str
+    tokens: Tokens | None
+    versao: str | None = None
 
 
 class ModeloJuiz(Protocol):
-    """O que o juiz precisa do provedor: um texto JSON e os tokens gastos."""
+    """O que o juiz precisa do provedor: um texto JSON, os tokens gastos e a versão que respondeu."""
 
     nome: str
 
-    def gerar(self, prompt: str) -> tuple[str, Tokens | None]: ...
+    def gerar(self, prompt: str) -> RespostaModelo: ...
 
 
 class JuizInvalidoError(Exception):
@@ -87,7 +107,7 @@ class GeminiJuiz:
             ),
         )
 
-    def gerar(self, prompt: str) -> tuple[str, Tokens | None]:
+    def gerar(self, prompt: str) -> RespostaModelo:
         try:
             resposta = self._cliente.models.generate_content(
                 model=self.nome,
@@ -108,8 +128,8 @@ class GeminiJuiz:
                 ) from None
             if codigo in (400, 401, 403, 404):
                 raise JuizInvalidoError(
-                    f"o provedor do juiz recusou o pedido (HTTP {codigo}): "
-                    "confira JUDGE_MODEL e GEMINI_API_KEY"
+                    f"o provedor do juiz recusou o modelo '{self.nome}' (HTTP {codigo}): "
+                    "confira JUDGE_MODEL, JUDGE_FALLBACK_MODEL e GEMINI_API_KEY"
                 ) from None
             raise JuizFalhouError(f"HTTP {codigo}") from None
         except (httpx.TimeoutException, TimeoutError):
@@ -125,7 +145,7 @@ class GeminiJuiz:
                 saida=saida,
                 total=uso.total_token_count or uso.prompt_token_count + saida,
             )
-        return resposta.text or "", tokens
+        return RespostaModelo(resposta.text or "", tokens, resposta.model_version)
 
 
 COMPORTAMENTOS = {
@@ -201,6 +221,14 @@ def validar(texto: str) -> NotaJuiz:
     return NotaJuiz.model_validate_json(_CERCA.sub("", texto))
 
 
+@dataclass(frozen=True, slots=True)
+class _Tentativa:
+    resultado: ResultadoJuiz | None
+    erro: str | None
+    tokens: Tokens | None
+    indisponivel: bool  # esgotou 429, 503 ou timeout: só isto aciona o fallback
+
+
 class Juiz:
     def __init__(
         self,
@@ -208,35 +236,59 @@ class Juiz:
         limitador: Limitador,
         backoff: Backoff,
         dormir: Callable[[float], None] = time.sleep,
+        fallback: ModeloJuiz | None = None,
     ) -> None:
+        if fallback is not None and fallback.nome == modelo.nome:
+            raise ValueError("o fallback do juiz deve ser outro modelo")
         self._modelo, self._limitador, self._backoff, self._dormir = modelo, limitador, backoff, dormir
+        self._fallback = fallback
 
     def avaliar(self, caso: CasoResposta, resposta: RespostaAgente) -> SaidaJuiz:
+        primeiro = self._julgar_com(self._modelo, caso, resposta)
+        tentados = (self._modelo.nome,)
+        if primeiro.resultado is not None or not primeiro.indisponivel or self._fallback is None:
+            return SaidaJuiz(primeiro.resultado, primeiro.erro, primeiro.tokens, None, tentados)
+        segundo = self._julgar_com(self._fallback, caso, resposta)
+        tentados += (self._fallback.nome,)
+        if segundo.resultado is not None:
+            return SaidaJuiz(segundo.resultado, None, primeiro.tokens, segundo.tokens, tentados)
+        erro = f"{primeiro.erro}; o fallback também falhou: {segundo.erro}"
+        return SaidaJuiz(None, erro, primeiro.tokens, segundo.tokens, tentados)
+
+    def _julgar_com(self, modelo: ModeloJuiz, caso: CasoResposta, resposta: RespostaAgente) -> _Tentativa:
         gasto: Tokens | None = None
         for tentativa_json in (1, 2):
             prompt = montar_prompt(caso, resposta, reforco=tentativa_json == 2)
 
-            def chamar(prompt: str = prompt) -> tuple[str, Tokens | None]:
+            def chamar(prompt: str = prompt) -> RespostaModelo:
                 self._limitador.aguardar()
-                return self._modelo.gerar(prompt)
+                return modelo.gerar(prompt)
 
             try:
                 saida = com_retry(chamar, self._backoff, self._dormir)
             except JuizFalhouError as erro:
-                return SaidaJuiz(None, f"provedor do juiz falhou ({erro})", gasto)
+                return _Tentativa(None, f"provedor do juiz '{modelo.nome}' falhou ({erro})", gasto, False)
             if saida.valor is None:
                 causa = saida.ultima_falha.causa if saida.ultima_falha else "desconhecida"
-                return SaidaJuiz(
-                    None, f"provedor do juiz indisponível ({causa}) após {saida.tentativas} tentativas", gasto
+                erro_texto = (
+                    f"provedor do juiz '{modelo.nome}' indisponível ({causa}) "
+                    f"após {saida.tentativas} tentativas"
                 )
-            texto, tokens = saida.valor
-            gasto = _somar(gasto, tokens)
+                return _Tentativa(None, erro_texto, gasto, True)
+            resposta_modelo = RespostaModelo(*saida.valor)
+            gasto = _somar(gasto, resposta_modelo.tokens)
             try:
-                nota = validar(texto)
+                nota = validar(resposta_modelo.texto)
             except (ValidationError, ValueError):
                 continue
-            return SaidaJuiz(ResultadoJuiz(nota=nota, modelo=self._modelo.nome, tokens=tokens), None, gasto)
-        return SaidaJuiz(None, "json_invalido", gasto)
+            resultado = ResultadoJuiz(
+                nota=nota,
+                modelo=modelo.nome,
+                tokens=resposta_modelo.tokens,
+                modelo_versao=resposta_modelo.versao,
+            )
+            return _Tentativa(resultado, None, gasto, False)
+        return _Tentativa(None, "json_invalido", gasto, False)
 
 
 def _somar(a: Tokens | None, b: Tokens | None) -> Tokens | None:

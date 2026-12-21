@@ -2,7 +2,7 @@
 
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, ClassVar
 
 import httpx
 import pytest
@@ -10,7 +10,9 @@ from httpx import Client as ClienteHttpxReal
 
 from evals import run_response_eval as cli
 from evals.resposta.checkpoint import Checkpoint
-from evals.resposta.cota import Limitador
+from evals.resposta.cota import FalhaRetentavelError, Limitador
+from evals.resposta.juiz import RespostaModelo
+from evals.resposta.parser import Tokens
 
 FIXTURES = Path(__file__).parent / "fixtures" / "orquestrador"
 CHAVE = "chave-orq-do-teste-nunca-impressa"
@@ -52,7 +54,7 @@ def ambiente(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Orquestrador:
     monkeypatch.setenv("ORQ_BASE_URL", "https://orq.exemplo.test")
     monkeypatch.setenv("ORQ_RUN_KEY", CHAVE)
     monkeypatch.setenv("EVAL_BACKOFF_BASE_S", "0")
-    for nome in ("JUDGE_MODEL", "GEMINI_API_KEY"):
+    for nome in ("JUDGE_MODEL", "JUDGE_FALLBACK_MODEL", "GEMINI_API_KEY"):
         monkeypatch.delenv(nome, raising=False)
     monkeypatch.setattr(
         "evals.resposta.agente.httpx.Client",
@@ -226,3 +228,101 @@ def test_rotulo_entra_no_nome_do_relatorio_e_dois_runs_do_mesmo_dia_coexistem(
 def test_rotulo_invalido_e_recusado(ambiente: Orquestrador, rotulo: str) -> None:
     with pytest.raises(SystemExit):
         rodar(["--no-judge", "--only", "C01", "--rotulo", rotulo])
+
+
+# --- Juiz com fallback, de ponta a ponta ------------------------------------------------------------------
+
+NOTA_JSON = json.dumps({"correcao": 2, "fidelidade_a_fonte": 2, "comportamento": 2, "justificativa": "Ok."})
+
+
+class GeminiFalso:
+    """Troca o ``GeminiJuiz``: os modelos em ``caindo`` respondem 503 sempre, os outros devolvem uma nota."""
+
+    caindo: ClassVar[set[str]] = set()
+    chamadas: ClassVar[list[str]] = []
+
+    def __init__(self, chave: object, modelo: str, timeout_s: float = 120.0) -> None:
+        self.nome = modelo
+
+    def gerar(self, prompt: str) -> RespostaModelo:
+        GeminiFalso.chamadas.append(self.nome)
+        if self.nome in GeminiFalso.caindo:
+            raise FalhaRetentavelError("sobrecarga", status_http=503)
+        return RespostaModelo(NOTA_JSON, Tokens(entrada=100, saida=20, total=120), self.nome)
+
+
+@pytest.fixture
+def com_juizes(ambiente: Orquestrador, monkeypatch: pytest.MonkeyPatch) -> Orquestrador:
+    GeminiFalso.caindo, GeminiFalso.chamadas = set(), []
+    monkeypatch.setenv("GEMINI_API_KEY", "chave-gemini-do-teste")
+    monkeypatch.setenv("JUDGE_MODEL", "primario")
+    monkeypatch.setenv("JUDGE_FALLBACK_MODEL", "reserva")
+    monkeypatch.setattr(cli, "GeminiJuiz", GeminiFalso)
+    return ambiente
+
+
+def relatorio_json(tmp_path: Path) -> dict[str, Any]:
+    (arquivo,) = (tmp_path / "resultados").glob("resposta_*_parcial.json")
+    return json.loads(arquivo.read_text(encoding="utf-8"))
+
+
+def test_fallback_julga_quando_o_primario_cai_e_o_relatorio_diz_quem_julgou(
+    com_juizes: Orquestrador, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    GeminiFalso.caindo = {"primario"}
+
+    assert rodar(["--only", "C01", "K01"]) == 0
+
+    r = relatorio_json(tmp_path)
+    assert r["juiz_modelo"] == "primario" and r["juiz_fallback_modelo"] == "reserva"
+    assert r["juiz"]["julgados_por_modelo"] == {"reserva": 2}
+    assert r["juiz"]["fallback_tentado"] == ["C01", "K01"] and r["casos"]["judge_error"] == 0
+    assert "Juiz: `primario`, fallback: `reserva`." in capsys.readouterr().out
+    (cp,) = (tmp_path / "runs").glob("*.jsonl")
+    linhas = [json.loads(x) for x in cp.read_text(encoding="utf-8").splitlines()]
+    assert linhas[0]["juiz_fallback_modelo"] == "reserva"
+    assert {x["judge_model_used"] for x in linhas if x["tipo"] == "caso"} == {"reserva"}
+
+
+def test_primario_saudavel_julga_tudo_e_o_fallback_nao_e_chamado(
+    com_juizes: Orquestrador, tmp_path: Path
+) -> None:
+    assert rodar(["--only", "C01", "K01"]) == 0
+
+    assert relatorio_json(tmp_path)["juiz"]["julgados_por_modelo"] == {"primario": 2}
+    assert "reserva" not in GeminiFalso.chamadas
+
+
+def test_os_dois_caindo_deixam_judge_error_e_o_resume_rejulga_sem_chamar_o_agente(
+    com_juizes: Orquestrador, tmp_path: Path
+) -> None:
+    GeminiFalso.caindo = {"primario", "reserva"}
+    assert rodar(["--only", "C01", "K01"]) == 0
+    r = relatorio_json(tmp_path)
+    assert r["casos"]["judge_error"] == 2 and r["juiz"]["julgados_por_modelo"] == {}
+    assert all("o fallback também falhou" in x["motivo"] for x in r["juiz"]["judge_error"])
+    (cp,) = (tmp_path / "runs").glob("*.jsonl")
+    chamadas_ao_agente = len(com_juizes.perguntas)
+
+    GeminiFalso.caindo = {"primario"}  # o primário segue fora; o fallback voltou
+    assert rodar(["--only", "C01", "K01", "--resume", cp.stem]) == 0
+
+    assert len(com_juizes.perguntas) == chamadas_ao_agente  # nenhuma chamada nova ao agente
+    r2 = relatorio_json(tmp_path)
+    assert r2["casos"]["judge_error"] == 0 and r2["juiz"]["julgados_por_modelo"] == {"reserva": 2}
+
+
+def test_fallback_igual_ao_primario_e_recusado(
+    com_juizes: Orquestrador, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("JUDGE_FALLBACK_MODEL", "primario")
+
+    with pytest.raises(SystemExit):
+        rodar(["--only", "C01"])
+
+    assert "JUDGE_FALLBACK_MODEL" in capsys.readouterr().err
+
+
+def test_sem_juiz_o_fallback_configurado_e_ignorado(com_juizes: Orquestrador, tmp_path: Path) -> None:
+    assert rodar(["--no-judge", "--only", "C01"]) == 0
+    assert GeminiFalso.chamadas == []
