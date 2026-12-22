@@ -109,7 +109,7 @@ O prompt fica na configuração do agente, e o orquestrador guarda cada versão.
 
 O restore volta o documento **inteiro**, inclusive modelo e tools, e grava uma versão nova. Confira a coluna `modelo=` antes. Para desfazer, restaure a versão que estava no ar.
 
-Em 22/12/2026, a versão no ar é a 5. A 4 tem o prompt anterior à regra que proíbe inventar a taxa de retorno; a 3 e a 5 têm o mesmo prompt.
+Em 22/12/2026, a versão no ar é a 7, com o mesmo prompt da 3 e da 5. A 6 testou "buscar antes de perguntar" e foi revertida; a 4 tem o prompt anterior à regra que proíbe inventar a taxa de retorno. A configuração no ar está em [`agente-copiloto-comer-fora.json`](agente-copiloto-comer-fora.json).
 
 Depois do rollback, meça os casos afetados (gasta cota do Gemini):
 
