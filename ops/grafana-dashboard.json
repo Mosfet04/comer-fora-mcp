@@ -15,17 +15,7 @@
     "to": "now"
   },
   "templating": {
-    "list": [
-      {
-        "name": "datasource",
-        "label": "Fonte de dados",
-        "type": "datasource",
-        "query": "prometheus",
-        "regex": "/-prom$/",
-        "current": {},
-        "hide": 0
-      }
-    ]
+    "list": []
   },
   "annotations": {
     "list": []
@@ -38,7 +28,7 @@
       "description": "Tempo total do run visto pelo orquestrador, sem a partida a frio do container. Percentis estimados por faixas de histograma: com poucos runs na janela, são aproximados.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${datasource}"
+        "uid": "grafanacloud-prom"
       },
       "gridPos": {
         "h": 9,
@@ -52,7 +42,7 @@
           "refId": "A",
           "datasource": {
             "type": "prometheus",
-            "uid": "${datasource}"
+            "uid": "grafanacloud-prom"
           },
           "expr": "histogram_quantile(0.50, sum by (le) (last_over_time(agent_response_duration_seconds_bucket{service_name=\"orquestrador-ia\",agent_id=\"copiloto-comer-fora\"}[$__interval] offset -$__interval) - (last_over_time(agent_response_duration_seconds_bucket{service_name=\"orquestrador-ia\",agent_id=\"copiloto-comer-fora\"}[5m]) or last_over_time(agent_response_duration_seconds_bucket{service_name=\"orquestrador-ia\",agent_id=\"copiloto-comer-fora\"}[$__interval] offset -$__interval) * 0)))",
           "legendFormat": "p50",
@@ -64,7 +54,7 @@
           "refId": "B",
           "datasource": {
             "type": "prometheus",
-            "uid": "${datasource}"
+            "uid": "grafanacloud-prom"
           },
           "expr": "histogram_quantile(0.95, sum by (le) (last_over_time(agent_response_duration_seconds_bucket{service_name=\"orquestrador-ia\",agent_id=\"copiloto-comer-fora\"}[$__interval] offset -$__interval) - (last_over_time(agent_response_duration_seconds_bucket{service_name=\"orquestrador-ia\",agent_id=\"copiloto-comer-fora\"}[5m]) or last_over_time(agent_response_duration_seconds_bucket{service_name=\"orquestrador-ia\",agent_id=\"copiloto-comer-fora\"}[$__interval] offset -$__interval) * 0)))",
           "legendFormat": "p95",
@@ -153,7 +143,7 @@
       "description": "Runs com falha sobre o total. Pedidos recusados com 4xx antes do run (chave ou formulário inválidos) não entram.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${datasource}"
+        "uid": "grafanacloud-prom"
       },
       "gridPos": {
         "h": 9,
@@ -167,7 +157,7 @@
           "refId": "A",
           "datasource": {
             "type": "prometheus",
-            "uid": "${datasource}"
+            "uid": "grafanacloud-prom"
           },
           "expr": "(sum (last_over_time(agent_requests_total{service_name=\"orquestrador-ia\",agent_id=\"copiloto-comer-fora\",status=\"error\"}[$__interval] offset -$__interval) - (last_over_time(agent_requests_total{service_name=\"orquestrador-ia\",agent_id=\"copiloto-comer-fora\",status=\"error\"}[5m]) or last_over_time(agent_requests_total{service_name=\"orquestrador-ia\",agent_id=\"copiloto-comer-fora\",status=\"error\"}[$__interval] offset -$__interval) * 0)) or vector(0)) / sum (last_over_time(agent_requests_total{service_name=\"orquestrador-ia\",agent_id=\"copiloto-comer-fora\"}[$__interval] offset -$__interval) - (last_over_time(agent_requests_total{service_name=\"orquestrador-ia\",agent_id=\"copiloto-comer-fora\"}[5m]) or last_over_time(agent_requests_total{service_name=\"orquestrador-ia\",agent_id=\"copiloto-comer-fora\"}[$__interval] offset -$__interval) * 0))",
           "legendFormat": "Taxa de erro",
@@ -241,7 +231,7 @@
       "description": "error: a chamada falhou. refused: barrada por regra local do orquestrador. cancelled: run interrompido.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${datasource}"
+        "uid": "grafanacloud-prom"
       },
       "gridPos": {
         "h": 9,
@@ -255,7 +245,7 @@
           "refId": "A",
           "datasource": {
             "type": "prometheus",
-            "uid": "${datasource}"
+            "uid": "grafanacloud-prom"
           },
           "expr": "sum by (result) (last_over_time(tool_calls_total{service_name=\"orquestrador-ia\",source=\"mcp\"}[$__interval] offset -$__interval) - (last_over_time(tool_calls_total{service_name=\"orquestrador-ia\",source=\"mcp\"}[5m]) or last_over_time(tool_calls_total{service_name=\"orquestrador-ia\",source=\"mcp\"}[$__interval] offset -$__interval) * 0))",
           "legendFormat": "{{result}}",
@@ -374,7 +364,7 @@
       "description": "Tokens do modelo do agente, por dia de Brasília. Não inclui os embeddings do servidor MCP nem os tokens de raciocínio do Gemini.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${datasource}"
+        "uid": "grafanacloud-prom"
       },
       "gridPos": {
         "h": 9,
@@ -388,7 +378,7 @@
           "refId": "A",
           "datasource": {
             "type": "prometheus",
-            "uid": "${datasource}"
+            "uid": "grafanacloud-prom"
           },
           "expr": "sum by (direction) (last_over_time(llm_tokens_total{service_name=\"orquestrador-ia\"}[$__interval] offset -$__interval) - (last_over_time(llm_tokens_total{service_name=\"orquestrador-ia\"}[5m]) or last_over_time(llm_tokens_total{service_name=\"orquestrador-ia\"}[$__interval] offset -$__interval) * 0))",
           "legendFormat": "{{direction}}",
