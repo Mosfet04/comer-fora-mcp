@@ -295,7 +295,9 @@ def test_cobertura_do_juiz_conta_julgados_e_deixa_as_medias_so_sobre_eles() -> N
     )
     assert "**Cobertura do juiz: 2 de 3 julgados**" in md
     assert "só sobre os casos julgados" in md
-    assert "| Tipo | Checks determinísticos | Julgados | Aprovação final |" in md
+    assert "| Tipo | Checks determinísticos | Julgados | Aprovação final | Sem julgamento |" in md
+    # os casos sem nota ficam ao lado da aprovação, por tipo e no total
+    assert [linhas[t]["sem_julgamento"] for t in ("simples", "calculo", "todos")] == ["S2", "nenhum", "S2"]
     # o caso sem nota aparece com o motivo em uma linha, truncado
     (linha,) = [x for x in md.splitlines() if x.startswith("- **S2**: provedor indisponível")]
     assert linha.endswith("…") and len(linha) < 160
@@ -310,6 +312,7 @@ def test_sem_juiz_nao_ha_cobertura_e_o_bloco_diz_que_o_juiz_nao_rodou() -> None:
     assert "Cobertura do juiz" not in md
     assert "O juiz não rodou neste relatório." in md
     assert {x["julgados"] for x in resumo.linhas_resposta(r)} == {"-"}
+    assert {x["sem_julgamento"] for x in resumo.linhas_resposta(r)} == {"-"}
 
 
 def test_com_todos_julgados_o_documento_diz_que_nao_ha_caso_sem_nota() -> None:

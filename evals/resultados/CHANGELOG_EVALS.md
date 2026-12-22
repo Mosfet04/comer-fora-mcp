@@ -30,7 +30,7 @@ Cada entrada liga uma medição a uma mudança. Os números vêm dos relatórios
 | K05 | 1 de 5 | 0 de 5 | 1 de 5 → 5 de 5 |
 
 **Mudança.** `simular_giftback` aceita a chamada sem a taxa: devolve o custo e a taxa de equilíbrio, deixa a receita e o líquido nulos e lista `taxa_retorno_estimada` em `faltando`. O hash fixado no orquestrador do `simular_giftback` mudou de `a6e4ac6b00d2…` para `414aa4cf6341…`; o do `buscar_regras_comer_fora` ficou em `2c9c2c07b0cf…`. O caso K02 passou a esperar a chamada do simulador e o pedido da taxa.
-**Limites.** 0 de 5 tem intervalo de confiança de 95% de 0% a 43% (Wilson). O argumento é estrutural: o contrato tira a obrigação, mas não impede o agente de passar uma taxa. Não foi medido se a resposta final pede a taxa. Detalhe: [`mudanca_contrato_taxa_de_retorno.md`](mudanca_contrato_taxa_de_retorno.md).
+**Limites.** O contrato deixou de exigir a taxa, mas não impede o agente de inventar uma. O resultado foi 0 de 5, com intervalo de confiança de 95% de 0% a 43% (Wilson), e só o eval pega uma invenção (`argumentos_do_simulador`). Se a resposta final pede a taxa só foi avaliado pelo juiz num run: K02 e K05 receberam 2, 2 e 2. Detalhe: [`mudanca_contrato_taxa_de_retorno.md`](mudanca_contrato_taxa_de_retorno.md).
 
 ## 4. Números e argumentos por código; juiz só para tom e completude
 
@@ -40,7 +40,8 @@ Cada entrada liga uma medição a uma mudança. Os números vêm dos relatórios
 ## 5. Juiz com modelo reserva
 
 **Medição.** No dia, o provedor devolveu 503 e 429 em boa parte das chamadas do juiz, e os quatro relatórios completos de resposta do dia ficaram sem nota de juiz.
-**Mudança.** `JUDGE_FALLBACK_MODEL`: só depois de esgotar os retries de 429, 503 ou timeout no primário, o mesmo caso é julgado pelo reserva. O modelo que julgou cada caso fica registrado (`judge_model_used`), e se o reserva também falhar o caso fica `judge_error`, nunca misturado em silêncio. O relatório e o [`RESUMO.md`](RESUMO.md) dizem quantos casos cada modelo julgou e quantos ficaram sem nota. Aprovação final e médias do juiz são calculadas só sobre os casos julgados.
+**Mudança.** `JUDGE_FALLBACK_MODEL`: só depois de esgotar os retries de 429, 503 ou timeout no primário, o mesmo caso é julgado pelo reserva. O modelo que julgou cada caso fica registrado (`judge_model_used`), e se o reserva também falhar o caso fica `judge_error`, nunca misturado em silêncio. O relatório e o [`RESUMO.md`](RESUMO.md) dizem quantos casos cada modelo julgou e quantos ficaram sem nota. Aprovação final e médias do juiz são calculadas só sobre os casos julgados, e os casos sem julgamento aparecem ao lado da nota.
+**Resultado.** O run `20261221T192324Z-0b0d` teve duas passadas do juiz sobre as mesmas respostas: 20 de 36 julgados em 21/12 ([`resposta_2026-12-21_contrato-depois.md`](resposta_2026-12-21_contrato-depois.md)) e 35 de 36 em 22/12 ([`resposta_2026-12-22_contrato-depois.md`](resposta_2026-12-22_contrato-depois.md), que substitui o anterior). O P02 ficou sem julgamento, e não há terceira passada.
 
 ## 6. Gate de recuperação na CI
 

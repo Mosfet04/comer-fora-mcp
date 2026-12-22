@@ -118,7 +118,8 @@ def linhas_resposta(resposta: Mapping[str, Any]) -> list[dict[str, str]]:
         if not grupo:
             continue
         deterministico = sum(all(d["checks"].values()) for d in grupo)
-        julgados = sum(d["juiz"] is not None for d in grupo)
+        sem_nota = [d["caso"] for d in grupo if d["juiz"] is None]
+        julgados = len(grupo) - len(sem_nota)
         resumo = (
             resposta["aprovacao"]["geral"] if tipo == "todos" else resposta["aprovacao"]["por_tipo"][tipo]
         )
@@ -129,6 +130,9 @@ def linhas_resposta(resposta: Mapping[str, Any]) -> list[dict[str, str]]:
                 "deterministico": _fracao(deterministico, len(grupo)),
                 "julgados": "-" if resposta["so_checks_deterministicos"] else f"{julgados} de {len(grupo)}",
                 "final": _fracao(resumo["aprovados"], resumo["avaliados"]),
+                "sem_julgamento": "-"
+                if resposta["so_checks_deterministicos"]
+                else ", ".join(sem_nota) or "nenhum",
                 "correcao": "-" if m is None else f"{m['correcao']:.2f}",
                 "fidelidade": "-" if m is None else f"{m['fidelidade_a_fonte']:.2f}",
                 "comportamento": "-" if m is None else f"{m['comportamento']:.2f}",
@@ -268,6 +272,7 @@ def formatar(
                 "Checks determinísticos",
                 "Julgados",
                 "Aprovação final",
+                "Sem julgamento",
                 "Correção",
                 "Fidelidade à fonte",
                 "Comportamento",
@@ -278,6 +283,7 @@ def formatar(
                     r["deterministico"],
                     r["julgados"],
                     r["final"],
+                    r["sem_julgamento"],
                     r["correcao"],
                     r["fidelidade"],
                     r["comportamento"],

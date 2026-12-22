@@ -8,7 +8,7 @@ Este repositório guarda o servidor MCP de um copiloto que responde dúvidas de 
 
 ## 1. Problema e usuário
 
-**Usuário:** dono ou gerente de um restaurante parceiro que hoje opera só no delivery e quer entender o Comer Fora, o produto de consumo no salão: reservas, benefícios, Giftback, totem, taxas e repasse, ativação.
+**Usuário:** dono ou gerente de um restaurante com salão que hoje usa o iFood só para delivery e quer entender o Comer Fora, o produto de consumo no salão: reservas, benefícios, Giftback, totem, taxas e repasse, ativação. Cozinha só de delivery não é elegível: a base exige salão com pelo menos 10 lugares.
 
 **Problema:** as regras mudam. Na base do case, o teto do Giftback passou de 20% e 90 dias de validade (v1) para 15% e 30 dias (v2). Um assistente que responde com a versão errada, sem dizer de onde tirou, ou que chuta o que a base não cobre, é pior que nenhum. O copiloto precisa:
 
@@ -149,9 +149,11 @@ Cada célula abaixo vem de 5 repetições:
 
 - **Prompt:** uma linha a mais resolveu o K05 em parte e não mexeu no K02. A queda de 33 para 31 no run completo veio de S11 e A04, que são variação: o A04 falha em 12 de 20 execuções com o prompt original e em 14 de 20 com o novo (Fisher p = 0,74). [Detalhe](evals/resultados/mudanca_prompt_taxa_de_retorno.md).
 - **Contrato da tool:** `taxa_retorno_estimada` passou a ser opcional (servidor 0.1.0 → 0.2.0), então a tool deixou de exigir o que o usuário não deu. O hash do `simular_giftback` foi refixado de propósito, e o do `buscar_regras_comer_fora` ficou como estava. [Detalhe e limites](evals/resultados/mudanca_contrato_taxa_de_retorno.md).
-- **Limites:** 0 de 5 tem intervalo de confiança de 95% de 0% a 43% (Wilson). O argumento é estrutural: a tool não pede mais a taxa. O contrato **não impede** o agente de passar uma taxa, e o check roda no eval, não em produção.
+- **Limites:** o contrato deixou de **exigir** a taxa, mas **não impede** o agente de inventar uma e passá-la. O resultado medido foi 0 de 5, com intervalo de confiança de 95% de 0% a 43% (Wilson). Só o eval pega uma invenção, pelo check `argumentos_do_simulador`; em produção nada a barra.
 
-O juiz usa o modelo primário `gemini-4-hydrogen` e, se ele esgotar os retries de 429, 503 ou timeout, o reserva `gemini-3.8-flash`. Cada caso registra qual modelo o julgou; o que nenhum dos dois julgou fica como `judge_error` ou pendente, e as notas do juiz são calculadas só sobre os casos julgados. A cobertura exata está no [`RESUMO.md`](evals/resultados/RESUMO.md).
+O juiz usa o modelo primário `gemini-4-hydrogen` e, se ele esgotar os retries de 429, 503 ou timeout, o reserva `gemini-3.8-flash`. Cada caso registra qual modelo o julgou; o que nenhum dos dois julgou fica como `judge_error` ou pendente, e as notas do juiz são calculadas só sobre os casos julgados.
+
+**Com o juiz** (run do contrato 0.2.0, `resposta_2026-12-22_contrato-depois.json`): aprovação final de **32 de 35** casos julgados; **sem julgamento: P02**, porque os dois modelos falharam por sobrecarga. Foram 32 casos julgados pelo primário e 3 pelo reserva, então as médias misturam juízes. Reprovaram A03, A04 e C06, os mesmos dos checks em código. Tabela por tipo no [`RESUMO.md`](evals/resultados/RESUMO.md).
 
 ## 7. Métricas de produto
 
@@ -212,8 +214,8 @@ O eval de resposta chama o orquestrador de verdade: defina `ORQ_BASE_URL` e `ORQ
 
 - **Amostra pequena e agente não determinístico.** São 30 casos de recuperação e 36 de resposta (33, 31, 32 e 33 de 36 em quatro rodadas). Diferença de um ou dois casos não é evidência; o A04 é instável com ou sem a mudança do prompt.
 - **Limiar de cobertura sem folga.** O maior valor fora de escopo é 0,695 e o menor dentro é 0,720, e o limiar 0,71 foi escolhido e medido nos mesmos 30 casos. Mudar a base ou o modelo de embedding exige calibrar de novo.
-- **Juiz parcial.** O provedor devolve 503 e 429 com frequência: tom e completude só foram avaliados nos casos que o juiz conseguiu julgar (cobertura no [`RESUMO.md`](evals/resultados/RESUMO.md)), e as notas dele não foram calibradas contra rótulos humanos.
-- **Taxa inventada.** O contrato novo reduziu o problema nos dois casos medidos, mas nada impede em produção que o agente passe uma taxa que o usuário não deu. A simulação não inclui taxas do Comer Fora, totem nem clientes que voltariam sem o Giftback.
+- **Juiz parcial.** O provedor devolve 503 e 429 com frequência: mesmo com o modelo reserva e uma segunda passada, o juiz julgou 35 de 36 casos (falta o P02), num único run do agente. As notas dele não foram calibradas contra rótulos humanos.
+- **Taxa inventada.** O contrato novo reduziu o problema nos dois casos medidos, mas o agente ainda pode passar uma taxa que o usuário não deu: só o eval pega isso, e nada barra em produção. A simulação não inclui taxas do Comer Fora, totem nem clientes que voltariam sem o Giftback.
 - **O gate mede só o recuperador.** Ele não avalia a resposta do agente. O cache de embeddings versionado precisa ser refeito a cada mudança na base, e o passo `hybrid` do gate falha, dizendo isso, quando não está em dia.
 - **Sem troca automática para o BM25.** Se o Gemini falhar, a busca devolve erro: trocar de modo mudaria a qualidade e o limiar sem aviso. Um documento `vigente` com `vigente_ate` no passado continua valendo até alguém mudar o `status`. A demo pode esgotar a cota do dia.
 
@@ -221,6 +223,6 @@ O eval de resposta chama o orquestrador de verdade: defina `ORQ_BASE_URL` e `ORQ
 
 1. Definir a retenção do que o orquestrador grava, filtrar ou avisar sobre dado pessoal no texto livre e pôr um aviso de privacidade na UI.
 2. Calcular o p95 de produção a partir de `latency_ms` e guardar o 👍/👎 por dia.
-3. Calibrar o juiz contra rótulos humanos, rodar de novo os evals de resposta com ele e ampliar os casos, com um conjunto separado para escolher o limiar.
+3. Calibrar o juiz contra rótulos humanos, repetir o run com ele para medir a variação e ampliar os casos, com um conjunto separado para escolher o limiar.
 4. Medir em produção se o agente passa taxa que o usuário não deu, registrando só os nomes dos argumentos da tool, nunca os valores.
 5. Uma tool de perfil de restaurante sintético.
