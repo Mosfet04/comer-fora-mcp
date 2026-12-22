@@ -19,12 +19,14 @@ Em `Buscador.buscar`, com `incluir_revogados` e duas versões do mesmo assunto e
 | Checks em código | 4 de 4 | 5 de 5 |
 | Nota do juiz em `correcao` | 1 em todas as 4 | 2 na única julgada |
 
+No run completo com o servidor 0.3.1 ([`resposta_2026-12-22_busca-completa.md`](resposta_2026-12-22_busca-completa.md)), o C06 passou nos checks e o juiz primário deu 2, 2 e 2. No run julgado anterior, com o servidor 0.2.0, o caso foi reprovado.
+
 O critério "cita o acúmulo e o limite semanal" é uma busca pelas palavras no texto, não uma nota.
 
 ## Limites
 
 - São 4 e 5 repetições. A quinta do servidor 0.3.0 se perdeu num timeout do juiz, e o servidor já tinha sido trocado.
-- A cota diária do juiz acabou, e 4 das 5 respostas do servidor 0.3.1 ainda não têm nota.
+- A cota diária do juiz acabou durante as repetições: só 1 das 5 respostas do servidor 0.3.1 tem nota. Com a do run completo, são duas respostas julgadas, ambas com nota máxima.
 - As seções só são completadas se as duas versões aparecerem entre os `k` primeiros trechos e o agente pedir `incluir_revogados`.
 
 Dados: [`servidor-030`](repeticoes_2026-12-22_servidor-030.json) e [`prompt-antes`](repeticoes_2026-12-22_prompt-antes.json) (servidor 0.3.1, prompt v5).

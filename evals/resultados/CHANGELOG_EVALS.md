@@ -51,7 +51,9 @@ Cada entrada liga uma medição a uma mudança. Os números vêm dos relatórios
 ## 7. Busca devolve as duas versões completas (servidor 0.3.0 → 0.3.1)
 
 **Medição.** No C06, a busca entregava 5 das 11 seções das duas versões, e a resposta omitia o acúmulo e o limite semanal em 4 de 4 repetições de 22/12.
-**Mudança.** Com `incluir_revogados` e duas versões do mesmo assunto no resultado, as seções que faltam vão ao final. Os hashes das tools e os números do gate não mudaram. Com as 11 seções, a resposta citou os dois pontos em 5 de 5. Detalhe: [`comparacao_v1_v2_C06.md`](comparacao_v1_v2_C06.md).
+**Mudança.** Com `incluir_revogados` e duas versões do mesmo assunto no resultado, as seções que faltam vão ao final. Os hashes das tools e os números do gate não mudaram. Com as 11 seções, a resposta citou os dois pontos em 5 de 5.
+**Run completo com o juiz** (`20261222T185821Z-db41`, [`resposta_2026-12-22_busca-completa.md`](resposta_2026-12-22_busca-completa.md)): aprovação atual de 31 de 36 e estrita de 27 de 36; o C06 recebeu 2, 2 e 2. O run julgado anterior deu 32 de 35 e 28 de 35, com o P02 sem nota. Com um run de cada lado, a diferença geral não é evidência de melhora nem de piora.
+**Terceiro juiz.** O C02 ficou sem nota porque o primário e o reserva falharam por sobrecarga. Só ele foi julgado pelo `gemini-helium`, trocando `JUDGE_FALLBACK_MODEL` naquela execução; a configuração padrão não mudou. No relatório, os tokens e o custo desse caso (2.500 tokens) estão somados na linha do reserva, com o preço dele. Detalhe: [`comparacao_v1_v2_C06.md`](comparacao_v1_v2_C06.md).
 
 ## 8. "Buscar antes de perguntar" no prompt: testada e revertida (configuração v6)
 
