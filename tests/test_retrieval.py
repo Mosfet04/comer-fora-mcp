@@ -6,7 +6,8 @@ import pytest
 from comer_fora_mcp.adapters.embeddings import FakeEmbedder
 from comer_fora_mcp.application.indices import IndiceLexical, IndiceSemantico
 from comer_fora_mcp.application.retrieval import Buscador, Consulta, Resultado, fundir_rrf
-from comer_fora_mcp.domain.conhecimento import Secao
+from comer_fora_mcp.domain.conhecimento import Categoria, Secao
+from evals.resposta.casos import carregar_casos
 from tests.apoio import IndiceFixo
 
 PERGUNTA_GIFTBACK = "Qual o percentual máximo do Giftback?"
@@ -48,12 +49,61 @@ def test_vigente_vem_antes_do_revogado_do_mesmo_assunto_sem_mover_os_outros(seco
     ordem = ["giftback-politica-v1", "totem-lgpd", "giftback-politica-v2", "reservas-politica-v1"]
     buscador = Buscador(secoes, [IndiceFixo(secoes, ordem)], limiar_cobertura=0.5)
 
-    assert ids(buscador.buscar(Consulta("pergunta", incluir_revogados=True))) == [
+    # As seções que completam as duas versões vêm depois destas quatro.
+    assert ids(buscador.buscar(Consulta("pergunta", incluir_revogados=True)))[:4] == [
         "giftback-politica-v2",
         "totem-lgpd",
         "giftback-politica-v1",
         "reservas-politica-v1",
     ]
+
+
+@pytest.fixture(scope="module")
+def pergunta_c06() -> str:
+    return next(c.pergunta for c in carregar_casos() if c.id == "C06")
+
+
+@pytest.mark.parametrize("categoria", [None, "giftback"])
+@pytest.mark.parametrize("indices", ["bm25", "dois índices"])
+def test_c06_recebe_as_11_secoes_das_duas_versoes(
+    secoes: list[Secao], pergunta_c06: str, indices: str, categoria: Categoria | None
+) -> None:
+    lexical = IndiceLexical(secoes)
+    usados = [lexical] if indices == "bm25" else [IndiceSemantico(secoes, FakeEmbedder()), lexical]
+    resultado = Buscador(secoes, usados, limiar_cobertura=0.09).buscar(
+        Consulta(pergunta_c06, categoria, incluir_revogados=True)
+    )
+
+    recebidas = [t.secao for t in resultado.trechos if t.secao.documento.id.startswith("giftback-politica")]
+    esperadas = [s for s in secoes if s.documento.id.startswith("giftback-politica")]
+    assert len(recebidas) == len(set(recebidas)) == len(esperadas) == 11
+    assert set(recebidas) == set(esperadas)
+
+
+def test_secoes_que_completam_as_versoes_vao_ao_final_com_o_vigente_primeiro(secoes: list[Secao]) -> None:
+    ordem = ["giftback-politica-v2", "totem-lgpd", "giftback-politica-v1"]
+    buscador = Buscador(secoes, [IndiceFixo(secoes, ordem)], limiar_cobertura=0.5)
+
+    resultado = ids(buscador.buscar(Consulta("pergunta", incluir_revogados=True, k=3)))
+
+    assert resultado == [*ordem, *["giftback-politica-v2"] * 5, *["giftback-politica-v1"] * 4]
+
+
+@pytest.mark.parametrize(
+    ("ordem", "incluir_revogados"),
+    [
+        (["giftback-politica-v2", "totem-lgpd"], True),
+        (["giftback-politica-v1", "reservas-politica-v2"], True),
+        (["giftback-politica-v2", "giftback-politica-v1"], False),
+    ],
+    ids=["só a vigente", "versões de assuntos diferentes", "sem a flag"],
+)
+def test_sem_duas_versoes_do_mesmo_assunto_nada_e_acrescentado(
+    secoes: list[Secao], ordem: list[str], incluir_revogados: bool
+) -> None:
+    buscador = Buscador(secoes, [IndiceFixo(secoes, ordem)], limiar_cobertura=0.5)
+    resultado = buscador.buscar(Consulta("pergunta", incluir_revogados=incluir_revogados))
+    assert len(resultado.trechos) == (2 if incluir_revogados else 1)
 
 
 def test_filtra_por_categoria_antes_de_ordenar(buscador: Buscador) -> None:

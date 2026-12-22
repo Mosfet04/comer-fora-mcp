@@ -7,6 +7,7 @@ import pytest
 from evals import repetir_casos as rep
 from evals.repetir_casos import formatar, resumir
 from evals.resposta.cota import Limitador
+from evals.resposta.juiz import NotaJuiz, ResultadoJuiz, SaidaJuiz
 from tests.test_resposta_cli import Orquestrador, ambiente  # noqa: F401  (fixture reaproveitada)
 
 
@@ -94,6 +95,49 @@ def test_executa_n_vezes_cada_caso_com_o_orquestrador_simulado_e_grava_so_o_vere
     assert all(not {"tools_proibidas", "argumentos_do_simulador"} & set(i["reprovados"]) for i in k02)
     assert "texto" not in json.dumps(itens) and "Não sei" not in json.dumps(itens)  # só vereditos
     assert set(ambiente.user_ids) == {"eval-runner-rep-antes"}
+
+
+def test_com_juiz_a_tabela_traz_aprovacao_atual_e_estrita_so_das_julgadas() -> None:
+    notas = {"correcao": 2, "fidelidade_a_fonte": 2, "comportamento": 2}
+    base = item("A02", simulador=False, args_ok=None)
+    antes = [
+        base | {"aprovado": True, "notas": notas},
+        base | {"aprovado": True, "notas": notas | {"correcao": 1}},
+        base | {"aprovado": None, "notas": None},  # o juiz não deu nota
+    ]
+    depois = [base | {"aprovado": False, "notas": notas | {"comportamento": 0}}]
+
+    md = formatar(antes, depois)
+
+    assert "| A02 | 2 de 2 / 0 de 1 | 1 de 2 / 0 de 1 |" in md
+    assert "Com o juiz" not in formatar(ANTES, DEPOIS)
+
+
+def test_com_juiz_grava_as_notas_e_o_texto_so_na_pasta_fora_do_git(
+    ambiente: Orquestrador,  # noqa: F811
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    class JuizFalso:
+        def avaliar(self, *_: Any) -> SaidaJuiz:
+            nota = NotaJuiz(correcao=2, fidelidade_a_fonte=2, comportamento=0, justificativa="não pediu")
+            return SaidaJuiz(ResultadoJuiz(nota=nota, modelo="j"), None, None, None, ("j",))
+
+    monkeypatch.setattr(
+        rep, "Limitador", lambda rpm: Limitador(rpm, relogio=lambda: 0.0, dormir=lambda s: None)
+    )
+    monkeypatch.setattr(rep, "_criar_juiz", lambda *_: JuizFalso())
+    monkeypatch.setattr(rep, "RESULTADOS", tmp_path / "res")
+    monkeypatch.setattr(rep, "PASTA_RUNS", tmp_path / "runs")
+
+    assert rep.main(["--rotulo", "x", "--vezes", "1", "--only", "A02", "--juiz"]) == 0
+
+    texto = next((tmp_path / "res").glob("*.json")).read_text(encoding="utf-8")
+    (gravado,) = json.loads(texto)
+    assert gravado["reprovados"] == [] and gravado["aprovado"] is False  # só o juiz viu a falha
+    assert gravado["notas"]["comportamento"] == 0 and gravado["juiz_modelo"] == "j"
+    assert "Não sei" not in texto
+    assert "Não sei" in next((tmp_path / "runs" / "repeticoes").glob("*.jsonl")).read_text(encoding="utf-8")
 
 
 def test_comparar_le_os_dois_lados_e_escreve_o_markdown(

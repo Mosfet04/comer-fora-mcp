@@ -1,5 +1,6 @@
 """Busca nas regras: filtra por metadados, ordena e avalia se a base cobre a pergunta."""
 
+from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Literal
@@ -64,6 +65,10 @@ class Buscador:
             [Trecho(self._secoes[candidatas[i]], float(finais[i])) for i in melhores if finais[i] > 0]
         )
 
+        if consulta.incluir_revogados:
+            todos = [Trecho(self._secoes[candidatas[i]], float(nota)) for i, nota in enumerate(finais)]
+            trechos += self._completar_versoes(trechos, todos)
+
         confianca = float(notas[0].max(initial=0))
         return Resultado(
             trechos=trechos,
@@ -83,6 +88,19 @@ class Buscador:
             a: iter([t for t in ordenados if self._assuntos[t.secao.documento.id] == a]) for a in assuntos
         }
         return [next(filas[assunto]) for assunto in assuntos]
+
+    def _completar_versoes(self, trechos: Sequence[Trecho], candidatos: Sequence[Trecho]) -> list[Trecho]:
+        """As seções que faltam dos documentos em conflito, o vigente primeiro. Passam do ``k`` de propósito.
+
+        Para dizer o que mudou é preciso comparar as versões inteiras: uma regra que ficou fora dos ``k``
+        primeiros trechos sumiria da comparação sem aviso.
+        """
+        documentos = {t.secao.documento.id for t in trechos}
+        versoes = Counter(self._assuntos[d] for d in documentos)
+        em_conflito = {d for d in documentos if versoes[self._assuntos[d]] > 1}
+        presentes = {t.secao for t in trechos}
+        faltam = [c for c in candidatos if c.secao.documento.id in em_conflito and c.secao not in presentes]
+        return sorted(faltam, key=lambda t: t.secao.documento.status == "revogado")
 
     def _avisar_conflito(self, trechos: Sequence[Trecho]) -> str | None:
         versoes: dict[str, dict[str, Documento]] = {}

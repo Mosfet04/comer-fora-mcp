@@ -295,12 +295,30 @@ def test_cobertura_do_juiz_conta_julgados_e_deixa_as_medias_so_sobre_eles() -> N
     )
     assert "**Cobertura do juiz: 2 de 3 julgados**" in md
     assert "só sobre os casos julgados" in md
-    assert "| Tipo | Checks determinísticos | Julgados | Aprovação final | Sem julgamento |" in md
+    assert (
+        "| Tipo | Checks determinísticos | Julgados | Aprovação atual | Aprovação estrita | Sem julgamento |"
+        in md
+    )
+    assert (linhas["todos"]["final"], linhas["todos"]["estrita"]) == ("0.67 (2/3)", "0.00 (0/2)")
+    assert "**Aprovação atual:**" in md and "**Aprovação estrita:**" in md  # a regra de cada uma, escrita
     # os casos sem nota ficam ao lado da aprovação, por tipo e no total
     assert [linhas[t]["sem_julgamento"] for t in ("simples", "calculo", "todos")] == ["S2", "nenhum", "S2"]
     # o caso sem nota aparece com o motivo em uma linha, truncado
     (linha,) = [x for x in md.splitlines() if x.startswith("- **S2**: provedor indisponível")]
     assert linha.endswith("…") and len(linha) < 160
+
+
+def test_aprovacao_estrita_exige_checks_e_nota_maxima_nos_tres_criterios() -> None:
+    maxima = {"correcao": 2, "fidelidade_a_fonte": 2, "comportamento": 2}
+
+    def d(checks: dict[str, bool], juiz: dict[str, int] | None) -> dict[str, Any]:
+        return {"checks": checks, "juiz": juiz}
+
+    assert resumo.aprovado_estrito(d({"citacao": True}, maxima))
+    assert not resumo.aprovado_estrito(d({"citacao": False}, maxima))
+    assert not resumo.aprovado_estrito(d({"citacao": True}, None))
+    for criterio in maxima:
+        assert not resumo.aprovado_estrito(d({"citacao": True}, maxima | {criterio: 1}))
 
 
 def test_sem_juiz_nao_ha_cobertura_e_o_bloco_diz_que_o_juiz_nao_rodou() -> None:
