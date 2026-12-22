@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from typing import Annotated, NamedTuple, Protocol
 
 import httpx
+import httpx2
 from google import genai
 from google.genai import errors, types
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, ValidationError
@@ -30,6 +31,8 @@ from evals.resposta.parser import RespostaAgente, Tokens
 Nota = Annotated[int, Field(ge=0, le=2, strict=True)]
 DIMENSOES = ("correcao", "fidelidade_a_fonte", "comportamento")
 LIMITE_TRECHO = 6_000  # caracteres por resultado de tool enviados ao juiz
+# O google-genai 3 usa httpx2, cujo timeout não herda do de httpx.
+_TIMEOUTS = (httpx.TimeoutException, httpx2.TimeoutException, TimeoutError)
 _CERCA = re.compile(r"^\s*```(?:json)?\s*|\s*```\s*$", re.IGNORECASE)
 
 
@@ -132,7 +135,7 @@ class GeminiJuiz:
                     "confira JUDGE_MODEL, JUDGE_FALLBACK_MODEL e GEMINI_API_KEY"
                 ) from None
             raise JuizFalhouError(f"HTTP {codigo}") from None
-        except (httpx.TimeoutException, TimeoutError):
+        except _TIMEOUTS:
             raise FalhaRetentavelError("timeout") from None
         uso = resposta.usage_metadata
         tokens = None

@@ -11,7 +11,9 @@ Com ``--juiz``, cada resposta também é julgada e o veredito é a aprovação d
 de ver uma piora nos casos que só o juiz avalia, como pedir esclarecimento (A02 e A05).
 
 Escreve ``evals/resultados/repeticoes_<data>_<rotulo>.json`` só com o veredito e as notas, sem o texto das
-respostas; o texto fica em ``evals/resultados/runs/repeticoes/`` (fora do git). Usa as mesmas variáveis do
+respostas; o texto fica em ``evals/resultados/runs/repeticoes/`` (fora do git). Rodar de novo com o mesmo rótulo
+no mesmo dia continua de onde parou, inclusive para julgar depois o que rodou sem ``--juiz``: mudou o agente,
+mude o rótulo. Usa as mesmas variáveis do
 eval de resposta (``ORQ_BASE_URL``, ``ORQ_RUN_KEY``, ``EVAL_RPM`` e as do juiz).
 """
 
@@ -25,15 +27,15 @@ from pathlib import Path
 from typing import Any
 
 from comer_fora_mcp.adapters.kb_loader import carregar_regra_giftback
+from comer_fora_mcp.domain.simulator import RegraGiftback
 from evals.resposta.agente import ClienteAgente, InterrupcaoNecessariaError
-from evals.resposta.casos import Base, carregar_casos, numeros_esperados
-from evals.resposta.checkpoint import PASTA_RUNS, Checkpoint, RegistroCaso, agora, hash_pergunta
-from evals.resposta.checks import rodar_checks
+from evals.resposta.casos import Base, CasoResposta, carregar_casos
+from evals.resposta.checkpoint import PASTA_RUNS, Checkpoint, RegistroCaso
 from evals.resposta.config import ConfigEval
 from evals.resposta.cota import Backoff, Limitador
 from evals.resposta.juiz import DIMENSOES, GeminiJuiz, Juiz, JuizInvalidoError
 from evals.resposta.relatorio import avaliar
-from evals.resposta.runner import julgar
+from evals.resposta.runner import executar
 
 RESULTADOS = Path(__file__).parent / "resultados"
 KB_DIR = Path(__file__).parents[1] / "kb"
@@ -182,7 +184,6 @@ def repetir(casos_ids: tuple[str, ...], vezes: int, rotulo: str, com_juiz: bool 
     base, regra = Base.carregar(KB_DIR), carregar_regra_giftback(KB_DIR)
     limitador, backoff = Limitador(config.eval_rpm), Backoff(base_s=config.eval_backoff_base_s)
     juiz = _criar_juiz(config, limitador, backoff) if com_juiz else None
-    respostas = Checkpoint(f"{date.today()}_{rotulo}", PASTA_RUNS / "repeticoes")
     agente = ClienteAgente(
         base_url=config.orq_base_url,
         chave=config.orq_run_key,
@@ -192,54 +193,45 @@ def repetir(casos_ids: tuple[str, ...], vezes: int, rotulo: str, com_juiz: bool 
         backoff=backoff,
         segredos=config.segredos(),
     )
+    casos = [todos[i] for i in casos_ids]
     itens: list[Item] = []
     try:
         for vez in range(1, vezes + 1):
-            for caso_id in casos_ids:
-                caso = todos[caso_id]
-                saida = agente.executar(caso.pergunta)
-                if saida.erro is not None or saida.resposta is None:
-                    itens.append({"rep": vez, "caso": caso_id, "erro_infra": True})
-                    print(f"rep{vez} {caso_id}: erro_infra")
-                    continue
-                checks = {
-                    c.nome: c.aprovado
-                    for c in rodar_checks(caso, saida.resposta, numeros_esperados(caso, regra), base)
-                }
-                item = {
-                    "rep": vez,
-                    "caso": caso_id,
-                    "erro_infra": False,
-                    "chamou_simulador": bool(saida.resposta.chamadas({"simular_giftback"})),
-                    "argumentos_do_simulador": checks["argumentos_do_simulador"],
-                    "reprovados": [n for n, ok in checks.items() if ok is False],
-                }
-                if juiz is not None:
-                    registro = RegistroCaso(
-                        caso_id=caso_id,
-                        pergunta_hash=hash_pergunta(caso.pergunta),
-                        desfecho="ok",
-                        tentativas=saida.tentativas,
-                        resposta=saida.resposta,
-                        registrado_em=agora(),
-                    )
-                    registro = julgar(caso, registro, juiz)
-                    respostas.anexar(registro)
-                    nota = registro.juiz.nota if registro.juiz else None
-                    item["aprovado"] = avaliar(caso, registro, base, regra, True).aprovado if nota else None
-                    item["notas"] = {d: getattr(nota, d) for d in DIMENSOES} if nota else None
-                    item["juiz_modelo"] = registro.judge_model_used
-                itens.append(item)
-                sim = "sim" if item["chamou_simulador"] else "nao"
-                print(
-                    f"rep{vez} {caso_id}: simulador={sim} reprovados={item['reprovados']}"
-                    + (f" aprovado={item['aprovado']} notas={item['notas']}" if juiz else "")
-                )
+            checkpoint = Checkpoint(f"{date.today()}_{rotulo}_r{vez}", PASTA_RUNS / "repeticoes")
+            resultado = executar(
+                casos, checkpoint, agente, juiz, avisar=lambda m, v=vez: print(f"rep{v} {m}")
+            )
+            registros = checkpoint.ler()[1]
+            itens += [_item(vez, c, registros[c.id], base, regra) for c in casos if c.id in registros]
+            if resultado.parou_por:
+                print("Parou: erro_infra em sequência. Rode de novo para continuar.", file=sys.stderr)
+                break
     except (InterrupcaoNecessariaError, JuizInvalidoError) as erro:
         print(f"Interrompido: {erro}", file=sys.stderr)
     finally:
         agente.fechar()
     return itens
+
+
+def _item(vez: int, caso: CasoResposta, registro: RegistroCaso, base: Base, regra: RegraGiftback) -> Item:
+    if registro.resposta is None:
+        return {"rep": vez, "caso": caso.id, "erro_infra": True}
+    avaliacao = avaliar(caso, registro, base, regra, juiz_pedido=registro.juiz is not None)
+    checks = {c.nome: c.aprovado for c in avaliacao.checks}
+    item: Item = {
+        "rep": vez,
+        "caso": caso.id,
+        "erro_infra": False,
+        "chamou_simulador": bool(registro.resposta.chamadas({"simular_giftback"})),
+        "argumentos_do_simulador": checks["argumentos_do_simulador"],
+        "reprovados": [n for n, ok in checks.items() if ok is False],
+    }
+    if registro.juiz_estado != "nao_executado":  # só com --juiz; None: o juiz não deu nota
+        nota = registro.juiz.nota if registro.juiz else None
+        item["aprovado"] = avaliacao.aprovado if nota else None
+        item["notas"] = {d: getattr(nota, d) for d in DIMENSOES} if nota else None
+        item["juiz_modelo"] = registro.judge_model_used
+    return item
 
 
 def _rotulo(valor: str) -> str:

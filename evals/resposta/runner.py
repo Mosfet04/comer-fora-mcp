@@ -45,7 +45,7 @@ def executar(
         if anterior is not None and atual and anterior.desfecho == "ok":
             pulados += 1
             if juiz is not None and anterior.juiz_estado != "ok":
-                checkpoint.anexar(julgar(caso, anterior, juiz))
+                checkpoint.anexar(_julgar(caso, anterior, juiz))
                 avisar(f"{etiqueta} só o juiz, de novo")
             else:
                 avisar(f"{etiqueta} já feito")
@@ -82,13 +82,13 @@ def executar(
             registrado_em=agora(),
         )
         if juiz is not None:
-            registro = julgar(caso, registro, juiz)
+            registro = _julgar(caso, registro, juiz)
         checkpoint.anexar(registro)
         avisar(f"{etiqueta} ok em {registro.latencia_s} s, juiz: {registro.juiz_estado}")
     return ResultadoRun(executados, pulados, infra, None)
 
 
-def julgar(caso: CasoResposta, registro: RegistroCaso, juiz: Juiz) -> RegistroCaso:
+def _julgar(caso: CasoResposta, registro: RegistroCaso, juiz: Juiz) -> RegistroCaso:
     assert registro.resposta is not None
     saida = juiz.avaliar(caso, registro.resposta)
     return registro.model_copy(
