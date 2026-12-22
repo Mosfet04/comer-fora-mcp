@@ -11,10 +11,10 @@ Com ``--juiz``, cada resposta também é julgada e o veredito é a aprovação d
 de ver uma piora nos casos que só o juiz avalia, como pedir esclarecimento (A02 e A05).
 
 Escreve ``evals/resultados/repeticoes_<data>_<rotulo>.json`` só com o veredito e as notas, sem o texto das
-respostas; o texto fica em ``evals/resultados/runs/repeticoes/`` (fora do git). Rodar de novo com o mesmo rótulo
-no mesmo dia continua de onde parou, inclusive para julgar depois o que rodou sem ``--juiz``: mudou o agente,
-mude o rótulo. Usa as mesmas variáveis do
-eval de resposta (``ORQ_BASE_URL``, ``ORQ_RUN_KEY``, ``EVAL_RPM`` e as do juiz).
+respostas; o texto fica em ``evals/resultados/runs/repeticoes/`` (fora do git). Rodar de novo com o mesmo
+rótulo no mesmo dia continua de onde parou, inclusive para julgar depois o que rodou sem ``--juiz``: mudou o
+agente, mude o rótulo. Usa as mesmas variáveis do eval de resposta (``ORQ_BASE_URL``, ``ORQ_RUN_KEY``,
+``EVAL_RPM`` e as do juiz).
 """
 
 import argparse

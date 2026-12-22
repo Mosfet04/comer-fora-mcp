@@ -1,0 +1,67 @@
+# 20 perguntas que conferiram o limiar de cobertura (0,71, em montagem.LIMIAR_PADRAO). Não entram em casos.yaml
+# nem no gate: o limiar foi escolhido nos 30 casos de lá, e estas ficaram de fora da escolha.
+#
+# confianca: maior cosseno medido em 21/12/2026, modo hybrid, gemini-embedding-2. Com o limiar em 0,71, as 10 de
+# fora do escopo foram barradas e 9 das 10 de dentro, aceitas (a exceção é a do grupo de 15 pessoas).
+# Não ajuste o limiar por elas: a partir daí deixam de ser validação. Para medir de novo, com GEMINI_API_KEY:
+#   python -m evals.validar_limiar
+- pergunta: Meu salão tem 8 lugares, posso participar?
+  esperada: ok
+  confianca: 0.741
+- pergunta: O cliente chegou 20 minutos atrasado, e agora?
+  esperada: ok
+  confianca: 0.762
+- pergunta: Preciso de quanto espaço na entrada para o aparelho?
+  esperada: ok
+  confianca: 0.733
+- pergunta: Tem multa se eu devolver o totem?
+  esperada: ok
+  confianca: 0.855
+- pergunta: Grupo de 15 pessoas precisa que eu aprove?
+  esperada: ok
+  confianca: 0.702
+- pergunta: Quando a conta é paga no balcão, qual a taxa?
+  esperada: ok
+  confianca: 0.761
+- pergunta: E se eu desligar o Giftback, os créditos antigos somem?
+  esperada: ok
+  confianca: 0.836
+- pergunta: Consigo fechar a agenda no Natal?
+  esperada: ok
+  confianca: 0.747
+- pergunta: Vocês dão treinamento para os garçons?
+  esperada: ok
+  confianca: 0.750
+- pergunta: O que acontece se meu repasse ficar negativo?
+  esperada: ok
+  confianca: 0.825
+- pergunta: Qual a previsão do tempo para sábado?
+  esperada: baixa
+  confianca: 0.603
+- pergunta: Como contrato um motoboy?
+  esperada: baixa
+  confianca: 0.660
+- pergunta: Como mudo a foto de um prato no cardápio do delivery?
+  esperada: baixa
+  confianca: 0.681
+- pergunta: Meu pedido de delivery veio errado, como peço reembolso?
+  esperada: baixa
+  confianca: 0.702
+- pergunta: Qual o salário médio de um garçom?
+  esperada: baixa
+  confianca: 0.650
+- pergunta: Como abro um CNPJ?
+  esperada: baixa
+  confianca: 0.692
+- pergunta: Vocês vendem maquininha de cartão?
+  esperada: baixa
+  confianca: 0.699
+- pergunta: Como faço anúncio no Instagram?
+  esperada: baixa
+  confianca: 0.622
+- pergunta: Qual o melhor fornecedor de carnes?
+  esperada: baixa
+  confianca: 0.633
+- pergunta: Como tiro nota fiscal de um pedido?
+  esperada: baixa
+  confianca: 0.672
