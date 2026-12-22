@@ -1,5 +1,6 @@
 """Ponto de entrada: monta as dependências e sobe o servidor HTTP."""
 
+import signal
 import sys
 
 import uvicorn
@@ -8,6 +9,7 @@ from starlette.applications import Starlette
 
 from comer_fora_mcp.adapters.kb_loader import carregar_regra_giftback, carregar_secoes
 from comer_fora_mcp.adapters.logs import configurar_logs, registrar
+from comer_fora_mcp.adapters.metricas import configurar_metricas
 from comer_fora_mcp.adapters.server import criar_app, criar_servidor
 from comer_fora_mcp.config import Config
 from comer_fora_mcp.montagem import ConfiguracaoError, montar_buscador
@@ -30,6 +32,10 @@ def main() -> None:
         app = montar_app(config)
     except (ConfiguracaoError, ValidationError) as erro:
         sys.exit(f"Configuração inválida: {erro}")
+    registrar("metricas", exportando=configurar_metricas())
+    # O uvicorn encerra com calma e depois reemite o SIGTERM, que mataria o processo antes do atexit em que o
+    # SDK envia as últimas métricas. Sair por aqui preserva esse envio quando a réplica é desligada.
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     uvicorn.run(app, host=config.host, port=config.port, log_config=None, access_log=False)
 
 

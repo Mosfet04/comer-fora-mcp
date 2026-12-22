@@ -65,7 +65,18 @@ az containerapp update -n comer-fora-mcp -g rg-orq --image ghcr.io/mosfet04/come
 | `EMBEDDING_MODEL` | em `embedding` e `hybrid` | Modelo de embedding. Em 12/2026, o vigente é `gemini-embedding-2`. |
 | `RETRIEVAL_MODE` | não | `bm25`, `embedding` ou `hybrid` (padrão). |
 | `COVERAGE_THRESHOLD` | não | Limiar de cobertura, de 0 a 1. Vazio usa o padrão de cada modo. |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | não | URL base OTLP por HTTP. Liga as métricas de negócio; vazia, nada é exportado. Só vale no ambiente do processo, não no `.env`. |
+| `OTEL_EXPORTER_OTLP_HEADERS` | se o destino exigir | Credencial do destino, ex.: `Authorization=Basic%20...`. É segredo. |
 | `KB_DIR`, `EMBEDDING_CACHE_DIR`, `HOST`, `PORT` | não | Padrões: `kb`, `.cache/embeddings`, `0.0.0.0`, `8000`. |
+
+## Métricas de negócio
+
+| Métrica | Atributos | O que conta |
+|---|---|---|
+| `comer_fora_consultas_total` | `cobertura` (`ok` ou `baixa`), `regra` (id do documento mais relevante, ou `nenhuma`) | Buscas nas regras |
+| `comer_fora_simulacoes_total` | `situacao` (`completa` ou `faltando_dados`) | Simulações de Giftback concluídas |
+
+Só saem valores de lista fechada: nem a pergunta, nem o hash dela, nem os números da simulação. Os evals de resposta chamam o mesmo servidor e entram na conta. O painel está em `ops/grafana-dashboard-negocio.json`.
 
 ## Hash do schema
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "comer-fora-mcp"
-version = "0.2.0"
+version = "0.3.0"
 description = "Servidor MCP de conhecimento e cálculo do Comer Fora Parceiro (dados fictícios)"
 requires-python = ">=3.12"
 # mcp e pydantic geram o inputSchema das tools: mudar a versão pode mudar o hash fixado no orquestrador.
@@ -15,6 +15,7 @@ dependencies = [
     "google-genai==3.12.0",
     "rank-bm25==0.2.2",
     "numpy==2.5.5",
+    "opentelemetry-exporter-otlp-proto-http",
     "pyyaml",
     "uvicorn",
 ]
