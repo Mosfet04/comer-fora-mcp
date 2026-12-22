@@ -34,6 +34,7 @@ from comer_fora_mcp.adapters.contrato import (
     TicketMedio,
 )
 from comer_fora_mcp.adapters.logs import descrever_erro, registrar
+from comer_fora_mcp.adapters.metricas import contar_consulta, contar_simulacao
 from comer_fora_mcp.application.retrieval import Buscador, Consulta
 from comer_fora_mcp.domain.simulator import Cenario, PercentualAcimaDoMaximoError, RegraGiftback, simular
 
@@ -96,6 +97,7 @@ def criar_servidor(buscador: Buscador, regra: RegraGiftback) -> FastMCP[None]:
             conflito=resultado.aviso_conflito is not None,
             regras=sorted({f"{t.secao.documento.id}@{t.secao.documento.versao}" for t in resultado.trechos}),
         )
+        contar_consulta(resultado)
         return BuscaSaida.de(resultado)
 
     @servidor.tool(description=DESCRICAO_SIMULACAO, annotations=SOMENTE_LEITURA)
@@ -122,6 +124,7 @@ def criar_servidor(buscador: Buscador, regra: RegraGiftback) -> FastMCP[None]:
             faltando=simulacao.faltando,
             regras=[f"{regra.doc_id}@{regra.versao}"],
         )
+        contar_simulacao(simulacao.faltando)
         return SimulacaoSaida.de(simulacao, regra)
 
     @servidor.custom_route(CAMINHO_SAUDE, methods=["GET"])  # type: ignore[untyped-decorator]

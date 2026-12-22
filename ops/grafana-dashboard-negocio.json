@@ -1,0 +1,426 @@
+{
+  "uid": "copiloto-comer-fora-negocio",
+  "title": "Copiloto Comer Fora: negócio",
+  "description": "O que os parceiros perguntam e simulam, e quanto custa responder. Os evals de resposta também entram na conta.",
+  "tags": [
+    "comer-fora"
+  ],
+  "timezone": "America/Sao_Paulo",
+  "schemaVersion": 39,
+  "editable": true,
+  "graphTooltip": 1,
+  "refresh": "5m",
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "datasource",
+        "label": "Fonte de dados",
+        "type": "datasource",
+        "query": "prometheus",
+        "regex": "/-prom$/",
+        "current": {},
+        "hide": 0
+      },
+      {
+        "name": "preco_entrada",
+        "label": "US$ por 1M de tokens de entrada",
+        "type": "textbox",
+        "query": "0.30",
+        "current": {
+          "text": "0.30",
+          "value": "0.30"
+        },
+        "hide": 0
+      },
+      {
+        "name": "preco_saida",
+        "label": "US$ por 1M de tokens de saída",
+        "type": "textbox",
+        "query": "2.50",
+        "current": {
+          "text": "2.50",
+          "value": "2.50"
+        },
+        "hide": 0
+      }
+    ]
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Perguntas com e sem cobertura na base",
+      "description": "Buscas nas regras, por dia. Sem cobertura: a base não tinha regra relevante o bastante, sinal de conteúdo a escrever. Uma resposta pode fazer mais de uma busca.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "interval": "1d",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (cobertura) (last_over_time(comer_fora_consultas_total{service_name=\"comer-fora-mcp\"}[$__interval] offset -$__interval) - (last_over_time(comer_fora_consultas_total{service_name=\"comer-fora-mcp\"}[5m]) or last_over_time(comer_fora_consultas_total{service_name=\"comer-fora-mcp\"}[$__interval] offset -$__interval) * 0))",
+          "legendFormat": "{{cobertura}}",
+          "range": true,
+          "instant": false,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "noValue": "Sem dados no período",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#338ced"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 0,
+            "fillOpacity": 85,
+            "pointSize": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisSoftMin": 0,
+            "barAlignment": 1,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            }
+          },
+          "decimals": 0
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ok"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#338ced"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "com cobertura"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "baixa"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#e76624"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "sem cobertura"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "sum"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "timeFrom": "7d"
+    },
+    {
+      "id": 2,
+      "type": "bargauge",
+      "title": "Regras mais consultadas",
+      "description": "Documento mais relevante de cada busca com cobertura, no período escolhido. Os 10 primeiros.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sort_desc(topk(10, sum by (regra) (last_over_time(comer_fora_consultas_total{service_name=\"comer-fora-mcp\",cobertura=\"ok\"}[$__range]) - (last_over_time(comer_fora_consultas_total{service_name=\"comer-fora-mcp\",cobertura=\"ok\"}[5m] offset $__range) or last_over_time(comer_fora_consultas_total{service_name=\"comer-fora-mcp\",cobertura=\"ok\"}[$__range]) * 0)) > 0))",
+          "legendFormat": "{{regra}}",
+          "range": false,
+          "instant": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "noValue": "Sem dados no período",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#338ced"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "showUnfilled": false,
+        "valueMode": "text",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Simulações de Giftback",
+      "description": "Por dia. Faltando dados: o parceiro não informou a taxa de retorno, então só o custo foi calculado. Percentual acima do máximo é recusado e não entra.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "interval": "1d",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (situacao) (last_over_time(comer_fora_simulacoes_total{service_name=\"comer-fora-mcp\"}[$__interval] offset -$__interval) - (last_over_time(comer_fora_simulacoes_total{service_name=\"comer-fora-mcp\"}[5m]) or last_over_time(comer_fora_simulacoes_total{service_name=\"comer-fora-mcp\"}[$__interval] offset -$__interval) * 0))",
+          "legendFormat": "{{situacao}}",
+          "range": true,
+          "instant": false,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "noValue": "Sem dados no período",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#338ced"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 0,
+            "fillOpacity": 85,
+            "pointSize": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisSoftMin": 0,
+            "barAlignment": 1,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            }
+          },
+          "decimals": 0
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "completa"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#338ced"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "completas"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "faltando_dados"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#e76624"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "faltando dados"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "sum"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "timeFrom": "7d"
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Custo de IA por resposta (US$)",
+      "description": "Tokens do agente vezes o preço por 1 milhão (variáveis no topo), dividido pelos runs do dia. Estimativa por baixo: não inclui tokens de raciocínio nem embeddings.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "interval": "1d",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "(sum (last_over_time(llm_tokens_total{service_name=\"orquestrador-ia\",direction=\"input\"}[$__interval] offset -$__interval) - (last_over_time(llm_tokens_total{service_name=\"orquestrador-ia\",direction=\"input\"}[5m]) or last_over_time(llm_tokens_total{service_name=\"orquestrador-ia\",direction=\"input\"}[$__interval] offset -$__interval) * 0)) * $preco_entrada + sum (last_over_time(llm_tokens_total{service_name=\"orquestrador-ia\",direction=\"output\"}[$__interval] offset -$__interval) - (last_over_time(llm_tokens_total{service_name=\"orquestrador-ia\",direction=\"output\"}[5m]) or last_over_time(llm_tokens_total{service_name=\"orquestrador-ia\",direction=\"output\"}[$__interval] offset -$__interval) * 0)) * $preco_saida) / 1e6 / (sum (last_over_time(agent_requests_total{service_name=\"orquestrador-ia\"}[$__interval] offset -$__interval) - (last_over_time(agent_requests_total{service_name=\"orquestrador-ia\"}[5m]) or last_over_time(agent_requests_total{service_name=\"orquestrador-ia\"}[$__interval] offset -$__interval) * 0)) > 0)",
+          "legendFormat": "custo por resposta",
+          "range": true,
+          "instant": false,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "min": 0,
+          "noValue": "Sem dados no período",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#338ced"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 0,
+            "fillOpacity": 85,
+            "pointSize": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisSoftMin": 0,
+            "barAlignment": 1,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            }
+          },
+          "decimals": 5
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "custo por resposta"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#338ced"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": false,
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": [
+            "sum"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "timeFrom": "7d"
+    }
+  ]
+}

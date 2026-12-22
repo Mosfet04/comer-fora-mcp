@@ -59,6 +59,10 @@ google-genai==3.12.0
     # via
     #   -c requirements.txt
     #   comer-fora-mcp (pyproject.toml)
+googleapis-common-protos==1.76.0
+    # via
+    #   -c requirements.txt
+    #   opentelemetry-exporter-otlp-proto-http
 h11==0.16.0
     # via
     #   -c requirements.txt
@@ -120,12 +124,54 @@ numpy==2.5.5
     #   -c requirements.txt
     #   comer-fora-mcp (pyproject.toml)
     #   rank-bm25
+opentelemetry-api==1.46.2
+    # via
+    #   -c requirements.txt
+    #   opentelemetry-exporter-http-transport
+    #   opentelemetry-exporter-otlp-proto-http
+    #   opentelemetry-sdk
+    #   opentelemetry-semantic-conventions
+opentelemetry-exporter-http-transport==0.67b2
+    # via
+    #   -c requirements.txt
+    #   opentelemetry-exporter-otlp-proto-http
+opentelemetry-exporter-otlp-common==0.67b2
+    # via
+    #   -c requirements.txt
+    #   opentelemetry-exporter-otlp-proto-http
+opentelemetry-exporter-otlp-proto-common==1.46.2
+    # via
+    #   -c requirements.txt
+    #   opentelemetry-exporter-otlp-proto-http
+opentelemetry-exporter-otlp-proto-http==1.46.2
+    # via
+    #   -c requirements.txt
+    #   comer-fora-mcp (pyproject.toml)
+opentelemetry-proto==1.46.2
+    # via
+    #   -c requirements.txt
+    #   opentelemetry-exporter-otlp-proto-common
+    #   opentelemetry-exporter-otlp-proto-http
+opentelemetry-sdk==1.46.2
+    # via
+    #   -c requirements.txt
+    #   opentelemetry-exporter-otlp-common
+    #   opentelemetry-exporter-otlp-proto-http
+opentelemetry-semantic-conventions==0.67b2
+    # via
+    #   -c requirements.txt
+    #   opentelemetry-sdk
 packaging==26.4
     # via pytest
 pathspec==1.1.1
     # via mypy
 pluggy==1.7.0
     # via pytest
+protobuf==7.37.1
+    # via
+    #   -c requirements.txt
+    #   googleapis-common-protos
+    #   opentelemetry-proto
 pyasn1==0.6.5
     # via
     #   -c requirements.txt
@@ -188,6 +234,8 @@ requests==2.34.2
     #   -c requirements.txt
     #   google-auth
     #   google-genai
+    #   opentelemetry-exporter-http-transport
+    #   opentelemetry-exporter-otlp-proto-http
 rpds-py==2026.9.1
     # via
     #   -c requirements.txt
@@ -227,6 +275,10 @@ typing-extensions==4.16.0
     #   httpx2
     #   mcp
     #   mypy
+    #   opentelemetry-api
+    #   opentelemetry-exporter-otlp-proto-http
+    #   opentelemetry-sdk
+    #   opentelemetry-semantic-conventions
     #   pydantic
     #   pydantic-core
     #   pydantic-settings

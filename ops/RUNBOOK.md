@@ -1,0 +1,131 @@
+# Runbook do copiloto
+
+Operação do agente `copiloto-comer-fora`: orquestrador e servidor MCP no Azure Container Apps (`rg-orq`), métricas no Grafana Cloud.
+
+| Sintoma | Vá para |
+|---|---|
+| Cobrança no Azure, ou réplica ligada sem uso | [Voltar a min-replicas 0](#voltar-a-min-replicas-0) |
+| Taxa de erro alta com Gemini 503 | [Trocar o modelo](#trocar-o-modelo-se-o-gemini-der-503) |
+| Respostas piores depois de mudar o prompt | [Rollback do prompt](#rollback-do-prompt) |
+| Painel vazio com o agente respondendo | [Painel sem dados](#painel-sem-dados) |
+
+## Antes de qualquer mudança
+
+Um eval em andamento chama o agente. Mudar o Container App cria uma revisão e pode derrubar o run; mudar modelo ou prompt mistura duas configurações no mesmo resultado. Este comando não deve listar nada:
+
+```bash
+pgrep -af 'evals.run_response_eval|evals.repetir_casos'
+```
+
+Os comandos de modelo e de prompt usam a API de administração e o `jq` (`sudo apt install jq`). Prepare o terminal na raiz do repositório, com `ORQ_BASE_URL` e `ORQ_ADMIN_KEY` no `.env`. A função passa a chave por um descritor, então ela não aparece no `ps`:
+
+```bash
+set -a; . ./.env; set +a
+AGENTE="$ORQ_BASE_URL/admin/config/agents/copiloto-comer-fora"
+orq() { curl -sS --fail-with-body --max-time 90 -H @<(printf 'Authorization: Bearer %s' "$ORQ_ADMIN_KEY") "$@"; }
+versao() { orq "$AGENTE" | jq -r .version; }
+```
+
+A primeira chamada pode demorar: com min-replicas 0, o container liga sob demanda.
+
+## Voltar a min-replicas 0
+
+Zero é o padrão dos dois apps: parados, não há cobrança de uso. O preço é a partida a frio na primeira chamada.
+
+1. Veja o valor atual:
+
+   ```bash
+   az containerapp list -g rg-orq --query "[].{app:name, min:properties.template.scale.minReplicas, max:properties.template.scale.maxReplicas}" -o table
+   ```
+
+2. Volte para zero o app que estiver acima. Cada comando cria uma revisão:
+
+   ```bash
+   az containerapp update -n orquestrador -g rg-orq --min-replicas 0
+   az containerapp update -n comer-fora-mcp -g rg-orq --min-replicas 0
+   ```
+
+3. Depois de uns 5 minutos sem chamadas (`cooldownPeriod` de 300 s), confira se a revisão ativa está em `ScaledToZero`:
+
+   ```bash
+   az containerapp revision list -n orquestrador -g rg-orq --query "[?properties.active].{revisao:name, estado:properties.runningState, replicas:properties.replicas}" -o table
+   ```
+
+## Trocar o modelo se o Gemini der 503
+
+O 503 é sobrecarga do modelo no provedor e costuma passar sozinho. Troque só se persistir por alguns minutos.
+
+O orquestrador pode responder HTTP 200 com `"status": "ERROR"` no corpo quando o modelo falha. No painel, isso aparece em "Taxa de erro dos runs".
+
+1. Confirme a causa no log:
+
+   ```bash
+   az containerapp logs show -n orquestrador -g rg-orq --tail 200 --format text | grep -E '503|UNAVAILABLE|overloaded'
+   ```
+
+2. Guarde a versão atual e troque só o campo `model`. O `If-Match` impede sobrescrever a mudança de outra pessoa (412):
+
+   ```bash
+   V=$(versao); echo "versão antes da troca: $V"
+   orq "$AGENTE" | jq '.model = "gemini-3.8-flash"' \
+     | orq -X PUT -H 'Content-Type: application/json' -H "If-Match: \"$V\"" --data-binary @- "$AGENTE" \
+     | jq '{version, model}'
+   ```
+
+   A troca vale na hora, sem reiniciar. O `gemini-3.8-flash` custa mais que o `gemini-3.5-flash-lite` do dia a dia, e o preço dele sobe em 01/01/2027 (tabela em [OPERACAO.md](../docs/OPERACAO.md)).
+
+3. Faça uma pergunta ao copiloto e confira se a taxa de erro cai.
+
+4. Quando o modelo original voltar, restaure a versão anotada no passo 2:
+
+   ```bash
+   orq -X POST -H "If-Match: \"$(versao)\"" "$AGENTE/history/$V/restore" | jq '{version, model}'
+   ```
+
+Os resultados dos evals valem para o `gemini-3.5-flash-lite`. Se a troca for durar, rode o eval de resposta com o modelo novo.
+
+## Rollback do prompt
+
+O prompt fica na configuração do agente, e o orquestrador guarda cada versão.
+
+1. Liste as versões e o que mudou em cada uma:
+
+   ```bash
+   orq "$AGENTE/history" | jq -r '.items[] | "v\(.version)  \(.at)  modelo=\(.document.model)  mudou: \(.diff | keys | join(", "))"'
+   ```
+
+2. Leia o prompt da versão desejada:
+
+   ```bash
+   ALVO=4
+   orq "$AGENTE/history" | jq -r --argjson v "$ALVO" 'first(.items[] | select(.version == $v)) | .document.prompt'
+   ```
+
+3. Restaure:
+
+   ```bash
+   orq -X POST -H "If-Match: \"$(versao)\"" "$AGENTE/history/$ALVO/restore" | jq '{version, model}'
+   ```
+
+O restore volta o documento **inteiro**, inclusive modelo e tools, e grava uma versão nova. Confira a coluna `modelo=` antes. Para desfazer, restaure a versão que estava no ar.
+
+Em 22/12/2026, a versão no ar é a 5. A 4 tem o prompt anterior à regra que proíbe inventar a taxa de retorno; a 3 e a 5 têm o mesmo prompt.
+
+Depois do rollback, meça os casos afetados (gasta cota do Gemini):
+
+```bash
+.venv/bin/python -m evals.run_response_eval --no-judge --only K02 K05 S11 A04
+```
+
+## Painel sem dados
+
+As métricas saem a cada 30 s, só com a réplica ligada. Sem chamadas no período, painel vazio é o esperado. Com o agente respondendo, procure falha de exportação:
+
+```bash
+az containerapp logs show -n orquestrador -g rg-orq --tail 200 --format text | grep 'Failed to export'
+```
+
+- **401:** o secret `otlp-headers` está errado ou o token foi revogado. O valor é `Authorization=Basic%20<base64 de instanceID:token>`. Corrija no portal do Azure (**Secrets**) e reinicie a revisão ativa: `az containerapp revision restart -n orquestrador -g rg-orq --revision <revisão>`.
+- **Desligar a telemetria:** `az containerapp update -n orquestrador -g rg-orq --set-env-vars OTEL_ENABLED=false`. O agente não depende dela.
+
+Para recriar o painel, importe [`grafana-dashboard.json`](grafana-dashboard.json) em **Dashboards → New → Import** e escolha a fonte de dados que termina em `-prom`. As consultas somam por réplica em vez de usar `increase()`: com min-replicas 0, cada réplica começa uma série nova, e o `increase()` perde o primeiro valor.
