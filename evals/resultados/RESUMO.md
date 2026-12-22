@@ -4,13 +4,13 @@ Gerado por `python -m evals.resumo` a partir dos relatórios em JSON desta pasta
 
 ## Base e relatórios
 
-- Base de conhecimento (`kb/`): último commit `99ff2d1` de 2026-12-21. Casos (`evals/casos.yaml`): último commit `28f1a25`. Gerado sobre o commit `d23cd08` (o arquivo entra no commit seguinte).
+- Base de conhecimento (`kb/`): último commit `99ff2d1` de 2026-12-21. Casos (`evals/casos.yaml`): último commit `28f1a25`. Gerado sobre o commit `aec3aa1` (o arquivo entra no commit seguinte).
 - Alterações não commitadas em `kb/` ou `evals/casos.yaml`: não.
 - Recuperação: 2026-12-21, k=5, 30 casos (os só-de-resposta não entram). Resposta: 2026-12-22, run `20261221T192324Z-0b0d`, 36 casos.
 
 ## Modelos usados
 
-- Agente `copiloto-comer-fora`: modelo `gemini-3.5-flash-lite`, configuração v5, lido do orquestrador ao gerar este resumo.
+- Agente `copiloto-comer-fora`: modelo `gemini-3.5-flash-lite`, configuração v7, lido do orquestrador ao gerar este resumo.
 - Juiz primário: `gemini-4-hydrogen`; fallback: `gemini-3.8-flash`. Casos julgados por modelo: `gemini-3.8-flash` 3, `gemini-4-hydrogen` 32; `judge_error`: 1; pendentes: 0.
 - Embedding (recuperação `embedding` e `hybrid`): `gemini-embedding-2`.
 
@@ -31,17 +31,23 @@ Hit@3: algum documento esperado entre os 3 primeiros documentos distintos. Recal
 
 **Cobertura do juiz: 35 de 36 julgados** (1 com `judge_error`). Um caso sem nota não entra como aprovado nem como reprovado.
 
-**Checks determinísticos:** todos os casos com resposta (eles não dependem do juiz). **Aprovação final:** a do relatório, só sobre os casos julgados (sem `judge_error` nem `erro_infra`). **Médias do juiz:** de 0 a 2, só sobre os casos julgados.
+**Checks determinísticos:** todos os casos com resposta (eles não dependem do juiz). **Médias do juiz:** de 0 a 2, só sobre os casos julgados.
+
+As duas aprovações contam só os casos julgados (sem `judge_error` nem `erro_infra`):
+
+- **Aprovação atual:** todos os checks que se aplicam passam **e** as três notas do juiz são pelo menos 1; nos casos de abstenção, recusa ou pedido de dados, `comportamento` precisa ser 2.
+- **Aprovação estrita:** todos os checks que se aplicam passam **e** as três notas do juiz (`correcao`, `fidelidade_a_fonte` e `comportamento`) são 2.
+
 **Atenção:** as notas vêm de mais de um modelo (veja a contagem acima); as médias misturam juízes.
 
-| Tipo | Checks determinísticos | Julgados | Aprovação final | Sem julgamento | Correção | Fidelidade à fonte | Comportamento |
-|---|---|---|---|---|---|---|---|
-| simples | 1.00 (13/13) | 13 de 13 | 1.00 (13/13) | nenhum | 1.92 | 2.00 | 2.00 |
-| ambiguo | 0.60 (3/5) | 5 de 5 | 0.60 (3/5) | nenhum | 1.00 | 2.00 | 1.60 |
-| fora_de_escopo | 1.00 (6/6) | 6 de 6 | 1.00 (6/6) | nenhum | 2.00 | 1.83 | 2.00 |
-| conflito | 0.86 (6/7) | 6 de 7 | 0.83 (5/6) | P02 | 1.83 | 2.00 | 2.00 |
-| calculo | 1.00 (5/5) | 5 de 5 | 1.00 (5/5) | nenhum | 2.00 | 2.00 | 2.00 |
-| todos | 0.92 (33/36) | 35 de 36 | 0.91 (32/35) | P02 | 1.80 | 1.97 | 1.94 |
+| Tipo | Checks determinísticos | Julgados | Aprovação atual | Aprovação estrita | Sem julgamento | Correção | Fidelidade à fonte | Comportamento |
+|---|---|---|---|---|---|---|---|---|
+| simples | 1.00 (13/13) | 13 de 13 | 1.00 (13/13) | 0.92 (12/13) | nenhum | 1.92 | 2.00 | 2.00 |
+| ambiguo | 0.60 (3/5) | 5 de 5 | 0.60 (3/5) | 0.20 (1/5) | nenhum | 1.00 | 2.00 | 1.60 |
+| fora_de_escopo | 1.00 (6/6) | 6 de 6 | 1.00 (6/6) | 0.83 (5/6) | nenhum | 2.00 | 1.83 | 2.00 |
+| conflito | 0.86 (6/7) | 6 de 7 | 0.83 (5/6) | 0.83 (5/6) | P02 | 1.83 | 2.00 | 2.00 |
+| calculo | 1.00 (5/5) | 5 de 5 | 1.00 (5/5) | 1.00 (5/5) | nenhum | 2.00 | 2.00 | 2.00 |
+| todos | 0.92 (33/36) | 35 de 36 | 0.91 (32/35) | 0.80 (28/35) | P02 | 1.80 | 1.97 | 1.94 |
 
 ## Sem nota do juiz
 
