@@ -49,14 +49,14 @@ K02 passou a aprovar. D01 e S10 também, e A04 e C06 passaram a reprovar; nenhum
 
 **Amostra pequena.** 0 de 5 tem intervalo de confiança de 95% de 0% a 43% (Wilson; 52% pelo método exato). Os dois casos juntos, 0 de 10, vão até 28%. A ampliação do K02 para 20 repetições foi iniciada e cancelada; o número fica em 0 de 5. Cinco repetições não mostram que a taxa de invenção é zero. Mostram que a mudança tirou a falha de uma situação em que ela acontecia em 5 de 5.
 
-**O argumento principal é estrutural, não estatístico.** Antes, a tool exigia a taxa, e quem a chamasse para dar só o custo era obrigado a inventar um valor. Agora a taxa não é exigida. O resultado não depende de sorte de amostragem: ele muda a pergunta que o agente enfrenta.
+**O que mudou no contrato.** Antes, a tool exigia a taxa, e quem a chamasse para dar só o custo era obrigado a inventar um valor. Agora a taxa não é exigida: o motivo para inventar saiu, a possibilidade não. O 0 de 5 é o que foi observado, não uma garantia.
 
-**Duas ressalvas ao argumento estrutural:**
+**Duas ressalvas:**
 
 - O contrato remove a obrigação. Não impede o agente de passar uma taxa: o parâmetro continua aceito, e a descrição ainda traz "0.20 é 20%", justamente o valor que o agente inventava.
-- `argumentos_do_simulador` roda no eval, não em produção. Ele detecta a invenção em todo run do eval, mas não a bloqueia para um usuário real. Se isso precisar ser barrado em produção, é outro mecanismo.
+- `argumentos_do_simulador` roda no eval, não em produção. Só o eval pega uma invenção; para um usuário real, nada a detecta nem bloqueia. Se isso precisar ser barrado em produção, é outro mecanismo.
 
-**Não medido.** Se a resposta final pede a taxa ao usuário depende do juiz, que não rodou aqui. Numa chamada ao vivo e nas respostas lidas ela dá o custo e pede a taxa, mas é uma amostra.
+**Medido uma vez só.** Se a resposta final pede a taxa ao usuário depende do juiz, que não rodou nas repetições acima. No run com juiz ([`RESUMO.md`](RESUMO.md)), K02 e K05 receberam 2, 2 e 2, mas é uma resposta de cada.
 
 ## Por que checks deterministas para números e juiz só para tom e completude
 
@@ -64,5 +64,5 @@ O mesmo problema passou despercebido pelo juiz. Numa chamada ao vivo sobre o K05
 
 ## Próximos passos
 
-- Rodar o eval com o juiz quando o provedor estabilizar, para medir se a resposta pede a taxa.
+- Repetir K02 e K05 com o juiz, para medir com que frequência a resposta pede a taxa.
 - Decidir se a descrição do parâmetro deve manter o exemplo `0.20`: é o valor que o agente copiava, e nenhum run isolou o efeito dele.
