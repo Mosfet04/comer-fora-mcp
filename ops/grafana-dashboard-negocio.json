@@ -197,6 +197,7 @@
       "fieldConfig": {
         "defaults": {
           "unit": "short",
+          "displayName": "${__field.labels.regra}",
           "decimals": 0,
           "min": 0,
           "noValue": "Sem dados no período",
@@ -212,6 +213,14 @@
         "displayMode": "basic",
         "showUnfilled": false,
         "valueMode": "text",
+        "namePlacement": "top",
+        "sizing": "manual",
+        "minVizHeight": 16,
+        "maxVizHeight": 28,
+        "text": {
+          "titleSize": 14,
+          "valueSize": 14
+        },
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
