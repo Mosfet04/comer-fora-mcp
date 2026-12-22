@@ -162,7 +162,7 @@ O juiz usa o modelo primário `gemini-4-hydrogen` e, se ele esgotar os retries d
 
 A diferença são quatro casos aprovados com uma nota 1: S02, A01, A02 e F04. Tabela por tipo no [`RESUMO.md`](evals/resultados/RESUMO.md).
 
-**O que mudou da v1 para a v2 (C06).** A busca entregava 5 das 11 seções das duas versões da política de Giftback, e a resposta omitia, sem avisar, o fim do acúmulo e o limite semanal (4 de 4 repetições). O servidor 0.3.1 entrega as 11, e a resposta citou os dois pontos em 5 de 5 ([nota](evals/resultados/comparacao_v1_v2_C06.md)).
+**O que mudou da v1 para a v2 (C06).** A busca entregava 5 das 11 seções das duas versões da política de Giftback, e a resposta omitia, sem avisar, o fim do acúmulo e o limite semanal (4 de 4 repetições). O servidor 0.3.1 entrega as 11, e a resposta citou os dois pontos em 5 de 5 ([nota](evals/resultados/comparacao_v1_v2_C06.md)). No run completo com esse servidor, só com checks em código, passaram [32 de 36](evals/resultados/resposta_2026-12-22_sem-juiz_busca-completa.md): conflito foi de 6 para 7 de 7, e reprovaram A01, A03, A04 e D01. O juiz ainda não avaliou esse run.
 
 **Mudança de prompt revertida.** Mandar o agente buscar antes de concluir que a pergunta é vaga levou o A04 de 3 para 5 de 5 nos checks, mas o A02 ("Posso cancelar?") deixou de pedir esclarecimento em 3 de 5 ([detalhe](evals/resultados/mudanca_prompt_buscar_antes_de_perguntar.md)). A configuração no ar está em [`ops/agente-copiloto-comer-fora.json`](ops/agente-copiloto-comer-fora.json).
 
