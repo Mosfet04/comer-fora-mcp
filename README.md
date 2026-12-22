@@ -155,7 +155,20 @@ O juiz usa o modelo primário `gemini-4-hydrogen` e, se ele esgotar os retries d
 
 **Com o juiz** (run do contrato 0.2.0, `resposta_2026-12-22_contrato-depois.json`): aprovação final de **32 de 35** casos julgados; **sem julgamento: P02**, porque os dois modelos falharam por sobrecarga. Foram 32 casos julgados pelo primário e 3 pelo reserva, então as médias misturam juízes. Reprovaram A03, A04 e C06, os mesmos dos checks em código. Tabela por tipo no [`RESUMO.md`](evals/resultados/RESUMO.md).
 
-## 7. Métricas de produto
+## 7. Métricas e observabilidade
+
+### Painéis no Grafana Cloud
+
+| Painel | O que mostra | Definição |
+|---|---|---|
+| [**Operação**](https://curioushickory2094.grafana.net/public-dashboards/06f039336d484ef38ead1ed7e07d3a1e) | latência p50 e p95 dos runs, taxa de erro, chamadas de tool MCP por resultado e tokens por dia | [`ops/grafana-dashboard.json`](ops/grafana-dashboard.json) |
+| [**Negócio**](https://curioushickory2094.grafana.net/public-dashboards/f6450c5d282e419da5aa74d9888c40e0) | perguntas com e sem cobertura na base, regras mais consultadas, simulações de Giftback e custo de IA por resposta | [`ops/grafana-dashboard-negocio.json`](ops/grafana-dashboard-negocio.json) |
+
+Os links são públicos e só de leitura, sem login. O de operação mostra as últimas 24 horas (tokens, 7 dias) e o de negócio, os últimos 7 dias; sem uso no período, os gráficos ficam vazios. Para importar os JSON em outro Grafana, troque a fonte de dados `grafanacloud-prom` pela de lá: painel público não aceita variáveis, por isso ela e os preços por token são fixos.
+
+O orquestrador e este servidor enviam as métricas por OpenTelemetry (OTLP/HTTP). As deste servidor só levam categorias fixas, nunca o texto da pergunta. Os evals de resposta chamam os mesmos serviços e entram na conta, e o custo é estimado por baixo, sem tokens de raciocínio nem embeddings. O roteiro de operação está em [`ops/RUNBOOK.md`](ops/RUNBOOK.md).
+
+### Métricas de produto
 
 Medidas no BFF ([comer-fora-web](https://github.com/Mosfet04/comer-fora-web)), não neste repositório:
 
@@ -163,14 +176,14 @@ Medidas no BFF ([comer-fora-web](https://github.com/Mosfet04/comer-fora-web)), n
 |---|---|---|
 | **Proxy de resolução** | 👍/👎 por resposta, um voto por `run_id`. Proxy = `util / (util + nao_util)` | coletado. Os totais não têm chave por dia e só contam quem votou |
 | **Erros por código** | contador por dia e por código (`overloaded`, `quota`, `timeout`, `other`) e contador de runs; taxa do dia = erros ÷ runs | coletado, sem TTL |
-| **p95 de latência** | a linha de log `chat` traz `latency_ms` (tempo total do stream) | **não calculado em produção**; os p95 da seção 6 são de eval |
+| **p95 de latência** | a linha de log `chat` traz `latency_ms` (tempo total do stream) | **não calculado no BFF**; o painel de operação mostra o p95 do run no orquestrador, e os p95 da seção 6 são de eval |
 
 Não há números de uso aqui: os contadores de produção de 21/12/2026 têm chamadas de teste misturadas. Este repositório contribui com um log por chamada de tool (`tool_ok`, `tool_recusada` ou `tool_falhou`) com `tool`, `latencia_ms` e, no erro, o tipo e a linha de origem.
 
 ## 8. Segurança e LGPD
 
 - **Dados sintéticos.** Não há dado de parceiro, de pedido nem de cliente.
-- **Segredos.** `.env*` fica fora do git (só o `.env.example` entra). A CI não usa nenhum secret, e as credenciais dos evals vêm do ambiente. `ORQ_RUN_KEY` tem escopo de run: nas rotas admin do orquestrador ela recebe 403. `MCP_BEARER_TOKEN` e `GEMINI_API_KEY` são secrets do Container App.
+- **Segredos.** `.env*` fica fora do git (só o `.env.example` entra). A CI não usa nenhum secret, e as credenciais dos evals vêm do ambiente. `ORQ_RUN_KEY` tem escopo de run: nas rotas admin do orquestrador ela recebe 403. `MCP_BEARER_TOKEN`, `GEMINI_API_KEY` e a credencial de envio das métricas são secrets do Container App.
 - **Acesso.** `/mcp` exige bearer comparado em tempo constante; só `/healthz` é público. Erros ao cliente têm texto próprio, sem stack trace nem mensagem de exceção.
 - **Logs sem texto.** Os logs do servidor trazem o tamanho e um hash da pergunta, nunca o texto, e de uma exceção só o tipo e a linha. O hash serve para achar perguntas repetidas e não anonimiza, porque uma pergunta conhecida pode ser conferida contra ele. O BFF só loga escalares.
 - **Hash do schema MCP.** O orquestrador só aceita uma tool cujo SHA-256 de `{name, description, inputSchema}` bata com o fixado na configuração dele. Um teste compara as tools com `tests/snapshots/tools.json`, e `scripts/schema_hash.py` calcula os hashes. As versões de `mcp` e `pydantic` são exatas porque o schema vem delas.
@@ -222,7 +235,7 @@ O eval de resposta chama o orquestrador de verdade: defina `ORQ_BASE_URL` e `ORQ
 **Próximos passos**
 
 1. Definir a retenção do que o orquestrador grava, filtrar ou avisar sobre dado pessoal no texto livre e pôr um aviso de privacidade na UI.
-2. Calcular o p95 de produção a partir de `latency_ms` e guardar o 👍/👎 por dia.
+2. Calcular o p95 visto pelo usuário a partir de `latency_ms` e guardar o 👍/👎 por dia.
 3. Calibrar o juiz contra rótulos humanos, repetir o run com ele para medir a variação e ampliar os casos, com um conjunto separado para escolher o limiar.
 4. Medir em produção se o agente passa taxa que o usuário não deu, registrando só os nomes dos argumentos da tool, nunca os valores.
 5. Uma tool de perfil de restaurante sintético.

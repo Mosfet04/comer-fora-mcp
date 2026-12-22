@@ -15,39 +15,7 @@
     "to": "now"
   },
   "templating": {
-    "list": [
-      {
-        "name": "datasource",
-        "label": "Fonte de dados",
-        "type": "datasource",
-        "query": "prometheus",
-        "regex": "/-prom$/",
-        "current": {},
-        "hide": 0
-      },
-      {
-        "name": "preco_entrada",
-        "label": "US$ por 1M de tokens de entrada",
-        "type": "textbox",
-        "query": "0.30",
-        "current": {
-          "text": "0.30",
-          "value": "0.30"
-        },
-        "hide": 0
-      },
-      {
-        "name": "preco_saida",
-        "label": "US$ por 1M de tokens de saída",
-        "type": "textbox",
-        "query": "2.50",
-        "current": {
-          "text": "2.50",
-          "value": "2.50"
-        },
-        "hide": 0
-      }
-    ]
+    "list": []
   },
   "annotations": {
     "list": []
@@ -60,7 +28,7 @@
       "description": "Buscas nas regras, por dia. Sem cobertura: a base não tinha regra relevante o bastante, sinal de conteúdo a escrever. Uma resposta pode fazer mais de uma busca.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${datasource}"
+        "uid": "grafanacloud-prom"
       },
       "gridPos": {
         "h": 9,
@@ -74,7 +42,7 @@
           "refId": "A",
           "datasource": {
             "type": "prometheus",
-            "uid": "${datasource}"
+            "uid": "grafanacloud-prom"
           },
           "expr": "sum by (cobertura) (last_over_time(comer_fora_consultas_total{service_name=\"comer-fora-mcp\"}[$__interval] offset -$__interval) - (last_over_time(comer_fora_consultas_total{service_name=\"comer-fora-mcp\"}[5m]) or last_over_time(comer_fora_consultas_total{service_name=\"comer-fora-mcp\"}[$__interval] offset -$__interval) * 0))",
           "legendFormat": "{{cobertura}}",
@@ -172,7 +140,7 @@
       "description": "Documento mais relevante de cada busca com cobertura, no período escolhido. Os 10 primeiros.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${datasource}"
+        "uid": "grafanacloud-prom"
       },
       "gridPos": {
         "h": 9,
@@ -185,7 +153,7 @@
           "refId": "A",
           "datasource": {
             "type": "prometheus",
-            "uid": "${datasource}"
+            "uid": "grafanacloud-prom"
           },
           "expr": "sort_desc(topk(10, sum by (regra) (last_over_time(comer_fora_consultas_total{service_name=\"comer-fora-mcp\",cobertura=\"ok\"}[$__range]) - (last_over_time(comer_fora_consultas_total{service_name=\"comer-fora-mcp\",cobertura=\"ok\"}[5m] offset $__range) or last_over_time(comer_fora_consultas_total{service_name=\"comer-fora-mcp\",cobertura=\"ok\"}[$__range]) * 0)) > 0))",
           "legendFormat": "{{regra}}",
@@ -237,7 +205,7 @@
       "description": "Por dia. Faltando dados: o parceiro não informou a taxa de retorno, então só o custo foi calculado. Percentual acima do máximo é recusado e não entra.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${datasource}"
+        "uid": "grafanacloud-prom"
       },
       "gridPos": {
         "h": 9,
@@ -251,7 +219,7 @@
           "refId": "A",
           "datasource": {
             "type": "prometheus",
-            "uid": "${datasource}"
+            "uid": "grafanacloud-prom"
           },
           "expr": "sum by (situacao) (last_over_time(comer_fora_simulacoes_total{service_name=\"comer-fora-mcp\"}[$__interval] offset -$__interval) - (last_over_time(comer_fora_simulacoes_total{service_name=\"comer-fora-mcp\"}[5m]) or last_over_time(comer_fora_simulacoes_total{service_name=\"comer-fora-mcp\"}[$__interval] offset -$__interval) * 0))",
           "legendFormat": "{{situacao}}",
@@ -346,10 +314,10 @@
       "id": 4,
       "type": "timeseries",
       "title": "Custo de IA por resposta (US$)",
-      "description": "Tokens do agente vezes o preço por 1 milhão (variáveis no topo), dividido pelos runs do dia. Estimativa por baixo: não inclui tokens de raciocínio nem embeddings.",
+      "description": "Tokens do agente vezes o preço por 1 milhão do gemini-3.5-flash-lite (US$ 0,30 de entrada e US$ 2,50 de saída), dividido pelos runs do dia. Estimativa por baixo: não inclui tokens de raciocínio nem embeddings.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${datasource}"
+        "uid": "grafanacloud-prom"
       },
       "gridPos": {
         "h": 9,
@@ -363,9 +331,9 @@
           "refId": "A",
           "datasource": {
             "type": "prometheus",
-            "uid": "${datasource}"
+            "uid": "grafanacloud-prom"
           },
-          "expr": "(sum (last_over_time(llm_tokens_total{service_name=\"orquestrador-ia\",direction=\"input\"}[$__interval] offset -$__interval) - (last_over_time(llm_tokens_total{service_name=\"orquestrador-ia\",direction=\"input\"}[5m]) or last_over_time(llm_tokens_total{service_name=\"orquestrador-ia\",direction=\"input\"}[$__interval] offset -$__interval) * 0)) * $preco_entrada + sum (last_over_time(llm_tokens_total{service_name=\"orquestrador-ia\",direction=\"output\"}[$__interval] offset -$__interval) - (last_over_time(llm_tokens_total{service_name=\"orquestrador-ia\",direction=\"output\"}[5m]) or last_over_time(llm_tokens_total{service_name=\"orquestrador-ia\",direction=\"output\"}[$__interval] offset -$__interval) * 0)) * $preco_saida) / 1e6 / (sum (last_over_time(agent_requests_total{service_name=\"orquestrador-ia\"}[$__interval] offset -$__interval) - (last_over_time(agent_requests_total{service_name=\"orquestrador-ia\"}[5m]) or last_over_time(agent_requests_total{service_name=\"orquestrador-ia\"}[$__interval] offset -$__interval) * 0)) > 0)",
+          "expr": "(sum (last_over_time(llm_tokens_total{service_name=\"orquestrador-ia\",direction=\"input\"}[$__interval] offset -$__interval) - (last_over_time(llm_tokens_total{service_name=\"orquestrador-ia\",direction=\"input\"}[5m]) or last_over_time(llm_tokens_total{service_name=\"orquestrador-ia\",direction=\"input\"}[$__interval] offset -$__interval) * 0)) * 0.30 + sum (last_over_time(llm_tokens_total{service_name=\"orquestrador-ia\",direction=\"output\"}[$__interval] offset -$__interval) - (last_over_time(llm_tokens_total{service_name=\"orquestrador-ia\",direction=\"output\"}[5m]) or last_over_time(llm_tokens_total{service_name=\"orquestrador-ia\",direction=\"output\"}[$__interval] offset -$__interval) * 0)) * 2.50) / 1e6 / (sum (last_over_time(agent_requests_total{service_name=\"orquestrador-ia\"}[$__interval] offset -$__interval) - (last_over_time(agent_requests_total{service_name=\"orquestrador-ia\"}[5m]) or last_over_time(agent_requests_total{service_name=\"orquestrador-ia\"}[$__interval] offset -$__interval) * 0)) > 0)",
           "legendFormat": "custo por resposta",
           "range": true,
           "instant": false,
