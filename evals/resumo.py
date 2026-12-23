@@ -21,6 +21,7 @@ from typing import Any
 import httpx
 from dotenv import dotenv_values
 
+from evals.resposta.juiz import DIMENSOES
 from evals.run_retrieval_eval import Caso, carregar_casos
 
 RAIZ = Path(__file__).parents[1]
@@ -28,6 +29,7 @@ RESULTADOS = Path(__file__).parent / "resultados"
 TIPOS = ("simples", "ambiguo", "fora_de_escopo", "conflito", "calculo")
 MODOS = ("bm25", "embedding", "hybrid")
 HIT_EM = 3
+NOTA_MAXIMA = 2
 LIMITE_MOTIVO = 130
 AGENTE = "copiloto-comer-fora"
 
@@ -107,9 +109,20 @@ def falhas_recuperacao(retrieval: Mapping[str, Any]) -> list[str]:
 # --- resposta --------------------------------------------------------------------------------------------
 
 
+def aprovado_estrito(detalhe: Mapping[str, Any]) -> bool:
+    """Todos os checks que se aplicam passam e o juiz deu a nota máxima nos três critérios."""
+    nota = detalhe["juiz"]
+    return (
+        nota is not None
+        and all(detalhe["checks"].values())
+        and all(nota[d] == NOTA_MAXIMA for d in DIMENSOES)
+    )
+
+
 def linhas_resposta(resposta: Mapping[str, Any]) -> list[dict[str, str]]:
     """Por tipo: aprovação só nos checks determinísticos (todo caso com resposta, já que os checks não
-    dependem do juiz), aprovação final do relatório (checks e notas do juiz) e as médias do juiz."""
+    dependem do juiz), aprovação atual do relatório (checks e notas do juiz), aprovação estrita
+    (nota máxima nos três critérios) e as médias do juiz."""
     detalhes = resposta["casos_detalhe"]
     medias = resposta["juiz"]["medias"]
     linhas = []
@@ -123,6 +136,7 @@ def linhas_resposta(resposta: Mapping[str, Any]) -> list[dict[str, str]]:
         resumo = (
             resposta["aprovacao"]["geral"] if tipo == "todos" else resposta["aprovacao"]["por_tipo"][tipo]
         )
+        estritos = sum(aprovado_estrito(d) for d in grupo)
         m = medias["geral"] if tipo == "todos" else medias["por_tipo"].get(tipo)
         linhas.append(
             {
@@ -130,6 +144,7 @@ def linhas_resposta(resposta: Mapping[str, Any]) -> list[dict[str, str]]:
                 "deterministico": _fracao(deterministico, len(grupo)),
                 "julgados": "-" if resposta["so_checks_deterministicos"] else f"{julgados} de {len(grupo)}",
                 "final": _fracao(resumo["aprovados"], resumo["avaliados"]),
+                "estrita": "-" if resposta["so_checks_deterministicos"] else _fracao(estritos, julgados),
                 "sem_julgamento": "-"
                 if resposta["so_checks_deterministicos"]
                 else ", ".join(sem_nota) or "nenhum",
@@ -271,7 +286,8 @@ def formatar(
                 "Tipo",
                 "Checks determinísticos",
                 "Julgados",
-                "Aprovação final",
+                "Aprovação atual",
+                "Aprovação estrita",
                 "Sem julgamento",
                 "Correção",
                 "Fidelidade à fonte",
@@ -283,6 +299,7 @@ def formatar(
                     r["deterministico"],
                     r["julgados"],
                     r["final"],
+                    r["estrita"],
                     r["sem_julgamento"],
                     r["correcao"],
                     r["fidelidade"],
@@ -354,17 +371,22 @@ def cobertura_do_juiz(resposta: Mapping[str, Any]) -> str | None:
 def _texto_do_juiz(resposta: Mapping[str, Any]) -> list[str]:
     base = [
         "**Checks determinísticos:** todos os casos com resposta (eles não dependem do juiz). "
-        "**Aprovação final:** a do relatório, só sobre os casos julgados "
-        "(sem `judge_error` nem `erro_infra`). "
-        "**Médias do juiz:** de 0 a 2, só sobre os casos julgados."
+        "**Médias do juiz:** de 0 a 2, só sobre os casos julgados.",
+        "",
+        "As duas aprovações contam só os casos julgados (sem `judge_error` nem `erro_infra`):",
+        "",
+        "- **Aprovação atual:** todos os checks que se aplicam passam **e** as três notas do juiz são pelo "
+        "menos 1; nos casos de abstenção, recusa ou pedido de dados, `comportamento` precisa ser 2.",
+        "- **Aprovação estrita:** todos os checks que se aplicam passam **e** as três notas do juiz "
+        "(`correcao`, `fidelidade_a_fonte` e `comportamento`) são 2.",
     ]
     if (cobertura := cobertura_do_juiz(resposta)) is not None:
         base.insert(0, cobertura + " Um caso sem nota não entra como aprovado nem como reprovado.\n")
     if resposta["so_checks_deterministicos"] or resposta["juiz"]["medias"]["geral"] is None:
-        base.append("Sem notas do juiz neste relatório: as colunas dele ficam em `-`.")
+        base.append("\nSem notas do juiz neste relatório: as colunas dele ficam em `-`.")
     elif len(resposta["juiz"]["julgados_por_modelo"]) > 1:
         base.append(
-            "**Atenção:** as notas vêm de mais de um modelo (veja a contagem acima); "
+            "\n**Atenção:** as notas vêm de mais de um modelo (veja a contagem acima); "
             "as médias misturam juízes."
         )
     return base

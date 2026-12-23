@@ -1,6 +1,8 @@
 import json
 from typing import Any
 
+import httpx
+import httpx2
 import pytest
 from google.genai import errors, types
 from pydantic import SecretStr
@@ -424,3 +426,11 @@ def test_gemini_devolve_a_model_version_da_resposta(monkeypatch: pytest.MonkeyPa
     saida = juiz_gemini(monkeypatch, bruta).gerar("p")
 
     assert saida.versao == "gemini-3.8-flash"
+
+
+@pytest.mark.parametrize("erro", [httpx.ReadTimeout("lento"), httpx2.ReadTimeout("lento"), TimeoutError()])
+def test_timeout_do_provedor_e_retentavel_nas_duas_bibliotecas_http(
+    monkeypatch: pytest.MonkeyPatch, erro: Exception
+) -> None:
+    with pytest.raises(FalhaRetentavelError):
+        juiz_gemini(monkeypatch, erro).gerar("p")

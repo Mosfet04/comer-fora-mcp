@@ -82,7 +82,9 @@ def test_busca_devolve_o_contrato(cliente: TestClient) -> None:
     assert json.loads(resultado["content"][0]["text"]) == saida
     assert saida["cobertura"] == "ok"
     assert "revogado" in saida["aviso_conflito"]
-    assert len(saida["trechos"]) == 5
+    # 5 trechos do k e o que falta das duas versões da política: 6 seções da v2 e 5 da v1 ao todo.
+    politica = [(t["doc_id"], t["secao"]) for t in saida["trechos"] if "politica" in t["doc_id"]]
+    assert len(politica) == len(set(politica)) == 11
     assert set(saida["trechos"][0]) == {
         "doc_id", "titulo", "secao", "versao", "status", "vigente_desde", "score", "trecho",
     }  # fmt: skip

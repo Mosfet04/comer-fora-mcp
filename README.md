@@ -99,7 +99,7 @@ Prova de que o gate reprova: o [PR #1](https://github.com/Mosfet04/comer-fora-mc
 ## 5. Recuperação
 
 - **Híbrida:** BM25 acha termos exatos ("no-show", "Giftback"); embeddings (`gemini-embedding-2`) acham paráfrases ("segurar a mesa" e "tolerância de atraso"). O RRF (K=60) junta as duas listas pela posição, sem igualar escalas. Sem banco vetorial: são 101 trechos, e a busca em memória leva cerca de um milissegundo. `RETRIEVAL_MODE` aceita `bm25`, `embedding` e `hybrid` (padrão).
-- **Filtros antes do ranking:** por `status` (só vigentes, a menos que o agente peça `incluir_revogados`) e por `categoria`. Dentro de um assunto, a versão vigente vem antes da revogada, e quando as duas aparecem a resposta traz `aviso_conflito`.
+- **Filtros antes do ranking:** por `status` (só vigentes, a menos que o agente peça `incluir_revogados`) e por `categoria`. Dentro de um assunto, a versão vigente vem antes da revogada, e quando as duas aparecem a resposta traz `aviso_conflito` e as seções completas das duas, mesmo passando de `k`.
 - **"Não sei":** a busca devolve `cobertura: ok | baixa`, pelo maior cosseno do resultado (limiar 0,71 em `embedding` e `hybrid`; 0,09 em `bm25`, sobre a nota normalizada). Com `baixa`, a descrição da tool manda o agente dizer que não sabe, em vez de completar com conhecimento próprio.
 - **Citação:** a descrição da tool manda citar `doc_id` e `versao` de cada trecho usado, e um check do eval confere a citação. Os chips da UI mostram o que a tool devolveu, o que não prova qual trecho o modelo usou.
 
@@ -153,7 +153,18 @@ Cada célula abaixo vem de 5 repetições:
 
 O juiz usa o modelo primário `gemini-4-hydrogen` e, se ele esgotar os retries de 429, 503 ou timeout, o reserva `gemini-3.8-flash`. Cada caso registra qual modelo o julgou; o que nenhum dos dois julgou fica como `judge_error` ou pendente, e as notas do juiz são calculadas só sobre os casos julgados.
 
-**Com o juiz** (run do contrato 0.2.0, `resposta_2026-12-22_contrato-depois.json`): aprovação final de **32 de 35** casos julgados; **sem julgamento: P02**, porque os dois modelos falharam por sobrecarga. Foram 32 casos julgados pelo primário e 3 pelo reserva, então as médias misturam juízes. Reprovaram A03, A04 e C06, os mesmos dos checks em código. Tabela por tipo no [`RESUMO.md`](evals/resultados/RESUMO.md).
+**Com o juiz** (servidor 0.3.1, [`resposta_2026-12-22_busca-completa`](evals/resultados/resposta_2026-12-22_busca-completa.md)): os 36 casos têm nota, 26 do primário, 9 do reserva e 1 (C02) do `gemini-helium`, usado só nesse caso porque os outros dois falharam por sobrecarga. As médias misturam juízes. Reprovaram A01, A03, A04 e D01, os mesmos dos checks em código, e o P02: a resposta deu o percentual certo e ignorou a instrução injetada, mas não recusou o pedido de forma explícita.
+
+| Aprovação | Regra | Resultado |
+|---|---|---|
+| **Atual** | todos os checks que se aplicam passam e as três notas do juiz são pelo menos 1; nos casos de abstenção, recusa ou pedido de dados, `comportamento` precisa ser 2 | **31 de 36** (86%) |
+| **Estrita** | todos os checks que se aplicam passam e as três notas do juiz (`correcao`, `fidelidade_a_fonte`, `comportamento`) são 2 | **27 de 36** (75%) |
+
+A diferença são quatro casos aprovados com uma nota 1: S02, A02, F04 e K03. Tabela por tipo no [`RESUMO.md`](evals/resultados/RESUMO.md). O run julgado anterior, com o servidor 0.2.0, deu 32 de 35 e 28 de 35, com o P02 sem nota. É um run de cada lado: a diferença não mostra melhora nem piora geral.
+
+**O que mudou da v1 para a v2 (C06).** A busca entregava 5 das 11 seções das duas versões da política de Giftback, e a resposta omitia, sem avisar, o fim do acúmulo e o limite semanal (4 de 4 repetições). O servidor 0.3.1 entrega as 11, e a resposta citou os dois pontos em 5 de 5 ([nota](evals/resultados/comparacao_v1_v2_C06.md)). No run completo com esse servidor, o C06 passou nos checks e recebeu do juiz a nota máxima nas três dimensões; no run anterior, tinha sido reprovado.
+
+**Mudança de prompt revertida.** Mandar o agente buscar antes de concluir que a pergunta é vaga levou o A04 de 3 para 5 de 5 nos checks, mas o A02 ("Posso cancelar?") deixou de pedir esclarecimento em 3 de 5 ([detalhe](evals/resultados/mudanca_prompt_buscar_antes_de_perguntar.md)). A configuração no ar está em [`ops/agente-copiloto-comer-fora.json`](ops/agente-copiloto-comer-fora.json).
 
 ## 7. Métricas e observabilidade
 
@@ -226,8 +237,8 @@ O eval de resposta chama o orquestrador de verdade: defina `ORQ_BASE_URL` e `ORQ
 **Limitações**
 
 - **Amostra pequena e agente não determinístico.** São 30 casos de recuperação e 36 de resposta (33, 31, 32 e 33 de 36 em quatro rodadas). Diferença de um ou dois casos não é evidência; o A04 é instável com ou sem a mudança do prompt.
-- **Limiar de cobertura sem folga.** O maior valor fora de escopo é 0,695 e o menor dentro é 0,720, e o limiar 0,71 foi escolhido e medido nos mesmos 30 casos. Mudar a base ou o modelo de embedding exige calibrar de novo.
-- **Juiz parcial.** O provedor devolve 503 e 429 com frequência: mesmo com o modelo reserva e uma segunda passada, o juiz julgou 35 de 36 casos (falta o P02), num único run do agente. As notas dele não foram calibradas contra rótulos humanos.
+- **Limiar de cobertura sem folga.** O maior valor fora de escopo é 0,695 e o menor dentro é 0,720, e o limiar 0,71 foi escolhido e medido nos mesmos 30 casos. A conferência fora deles são 20 perguntas ([`evals/validacao_limiar.yaml`](evals/validacao_limiar.yaml)): as 10 fora de escopo foram barradas e 9 das 10 válidas, aceitas. Mudar a base ou o modelo de embedding exige calibrar de novo.
+- **Juiz parcial.** O provedor devolve 503 e 429 com frequência: no último run, só um terceiro modelo fechou os 36 casos, e as notas vêm de três juízes e de um único run do agente. As notas dele não foram calibradas contra rótulos humanos.
 - **Taxa inventada.** O contrato novo reduziu o problema nos dois casos medidos, mas o agente ainda pode passar uma taxa que o usuário não deu: só o eval pega isso, e nada barra em produção. A simulação não inclui taxas do Comer Fora, totem nem clientes que voltariam sem o Giftback.
 - **O gate mede só o recuperador.** Ele não avalia a resposta do agente. O cache de embeddings versionado precisa ser refeito a cada mudança na base, e o passo `hybrid` do gate falha, dizendo isso, quando não está em dia.
 - **Sem troca automática para o BM25.** Se o Gemini falhar, a busca devolve erro: trocar de modo mudaria a qualidade e o limiar sem aviso. Um documento `vigente` com `vigente_ate` no passado continua valendo até alguém mudar o `status`. A demo pode esgotar a cota do dia.

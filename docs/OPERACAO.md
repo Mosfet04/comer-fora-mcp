@@ -107,6 +107,7 @@ montagem.py   liga os adaptadores à aplicação; usado pelo servidor e pelos ev
 2. Os filtros de status e categoria rodam antes da ordenação.
 3. O BM25 acha termos exatos, como "no-show" e "Giftback". Os embeddings acham paráfrases, como "segurar a mesa" e "tolerância de atraso". O RRF junta as duas listas pela posição, sem precisar igualar as escalas.
 4. Entre versões do mesmo assunto, a vigente ocupa a melhor posição.
+5. Com `incluir_revogados` e duas versões do mesmo assunto entre os `k` trechos, as seções que faltam das duas vão ao final, a vigente primeiro. A resposta passa de `k` trechos de propósito: sem as versões inteiras, o agente não tem como dizer tudo o que mudou.
 
 **Cobertura.** A nota RRF só depende da posição, então o primeiro colocado tem quase a mesma nota em qualquer pergunta. Por isso, `cobertura` usa o maior cosseno (`embedding` e `hybrid`) ou o BM25 dividido pela maior nota possível para a pergunta (`bm25`).
 
@@ -140,7 +141,7 @@ Resultado em 21/12/2026, com `gemini-embedding-2`:
 
 O padrão é `hybrid`: empata com o melhor recall e tem o maior MRR. Em 30 casos, a diferença para `embedding` é pequena. O ganho claro é sobre o `bm25`, que separa mal o que a base não cobre.
 
-**Limiar de cobertura.** Nos modos com embedding, a maior confiança fora do escopo foi 0,695 e a menor dentro dele, 0,720. O limiar é 0,71. Ele foi escolhido nesses mesmos casos, então foi conferido uma vez com 20 perguntas novas, que não estão no repositório: barrou as 10 fora de escopo e aceitou 9 das 10 válidas.
+**Limiar de cobertura.** Nos modos com embedding, a maior confiança fora do escopo foi 0,695 e a menor dentro dele, 0,720. O limiar é 0,71. Ele foi escolhido nesses mesmos casos, então foi conferido com 20 perguntas que ficaram de fora da escolha ([`evals/validacao_limiar.yaml`](../evals/validacao_limiar.yaml)): barrou as 10 fora de escopo e aceitou 9 das 10 válidas. `python -m evals.validar_limiar` repete a conferência; em 22/12/2026 o resultado foi o mesmo.
 
 ## CI e gate da base
 
@@ -239,6 +240,8 @@ São 36 casos: os 30 da recuperação e 6 só de resposta (`so_resposta: true`, 
 
 Um caso é **aprovado** se todos os checks que se aplicam passam e, com juiz, as três notas são pelo menos 1 (e `comportamento` é 2 nos casos de abstenção, recusa ou pedido de dados). Sem juiz, abstenção, recusa e pedido de dados não são avaliados: o relatório diz isso no topo.
 
+O `RESUMO.md` mostra também a **aprovação estrita**: todos os checks que se aplicam passam e as três notas são 2.
+
 **Calibração.** Confira se o juiz concorda com o rótulo humano:
 
 ```bash
@@ -291,7 +294,7 @@ EVAL_RPM=3 .venv/bin/python -m evals.run_response_eval --no-judge --rotulo depoi
 .venv/bin/python -m evals.repetir_casos --comparar antes depois
 ```
 
-`--rotulo` acrescenta `_antes` ou `_depois` ao nome do relatório, e os dois coexistem no mesmo dia. `evals.comparar` mostra a aprovação geral e por tipo, as falhas por check e quais casos foram corrigidos, pioraram ou continuam reprovados, com os motivos. `evals.repetir_casos` conta quantas vezes o agente chamou `simular_giftback` com um argumento que não está na pergunta (por exemplo, a taxa de retorno). Boa mudança é a que atinge o caso e o check esperados e não derruba os outros.
+`--rotulo` acrescenta `_antes` ou `_depois` ao nome do relatório, e os dois coexistem no mesmo dia. `evals.comparar` mostra a aprovação geral e por tipo, as falhas por check e quais casos foram corrigidos, pioraram ou continuam reprovados, com os motivos. Nos casos que só o juiz avalia (A02 e A05, por exemplo), repita com `--juiz`: sem ele, uma piora não aparece. `evals.repetir_casos` conta quantas vezes o agente chamou `simular_giftback` com um argumento que não está na pergunta (por exemplo, a taxa de retorno). Boa mudança é a que atinge o caso e o check esperados e não derruba os outros.
 
 **Mudar o prompt do agente.** O prompt fica no MongoDB do orquestrador (coleção `agents_config`, campo `prompt`) e só se altera pelas rotas de administração, com a `API_KEY_ADMIN` (a chave de run recebe 403). A escrita usa `If-Match` com o `ETag` lido, e o orquestrador guarda o histórico:
 
@@ -311,6 +314,12 @@ A linha acrescentada ao prompt, logo depois da que manda usar `simular_giftback`
 > Nunca assuma, estime nem preencha por conta própria a taxa de retorno, o ticket médio ou o número de reservas. Se algum desses dados faltar na pergunta, peça-o ao usuário antes de chamar simular_giftback.
 
 O prompt já tinha "nunca invente ticket médio, reservas ou taxa de retorno", e o agente violava isso no K02 e no K05. A linha nova é uma versão mais explícita da mesma regra. Os relatórios `resposta_*_antes` e `resposta_*_depois`, as repetições, a comparação e o resumo da mudança (`mudanca_prompt_taxa_de_retorno.md`) estão em `evals/resultados/`.
+
+**Configuração versionada.** `ops/agente-copiloto-comer-fora.json` é a configuração do agente no ar, sem credenciais. Depois de qualquer mudança, exporte de novo e envie no mesmo PR; `--conferir` só diz se o arquivo está em dia:
+
+```bash
+.venv/bin/python scripts/exportar_agente.py
+```
 
 **Mudar o contrato de uma tool.** O orquestrador só aceita a tool se o hash do schema que o servidor lista for o fixado no campo `mcp_tools` do documento de tools (`/admin/config/tools/comer_fora`). Nome, descrição e tipos de entrada entram no hash. A ordem:
 

@@ -4,6 +4,8 @@ import pytest
 
 from comer_fora_mcp.application.retrieval import Buscador
 from comer_fora_mcp.domain.conhecimento import Secao
+from comer_fora_mcp.montagem import LIMIAR_PADRAO
+from evals import validar_limiar
 from evals.run_retrieval_eval import Caso, avaliar, carregar_casos
 from tests.apoio import IndiceFixo
 
@@ -56,3 +58,13 @@ def test_casos_seguem_a_distribuicao_minima_e_a_base(secoes: list[Secao]) -> Non
         assert bool(c.doc_ids_esperados) == (c.tipo != "fora_de_escopo")
         assert all(documentos[d].status == "vigente" for d in c.doc_ids_esperados)
         assert c.categoria_esperada in {None, *(documentos[d].categoria for d in c.doc_ids_esperados)}
+
+
+def test_perguntas_de_validacao_do_limiar_nao_estao_nos_casos_e_batem_com_o_resultado_citado() -> None:
+    perguntas = validar_limiar.carregar()
+    limiar = LIMIAR_PADRAO["hybrid"]
+
+    assert not {p.pergunta for p in perguntas} & {c.pergunta for c in carregar_casos()}
+    dentro = [p.confianca >= limiar for p in perguntas if p.esperada == "ok"]
+    fora = [p.confianca < limiar for p in perguntas if p.esperada == "baixa"]
+    assert (sum(dentro), len(dentro), sum(fora), len(fora)) == (9, 10, 10, 10)
