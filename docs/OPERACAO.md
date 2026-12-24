@@ -267,13 +267,14 @@ O relatório estima o custo a partir dos tokens que o orquestrador e o juiz devo
 
 | Papel | Modelo | Entrada | Saída |
 |---|---|---|---|
-| Agente | `gemini-3.5-flash-lite` | 0.30 | 2.50 |
+| Agente | `gemini-4-hydrogen` | 1.50 | 7.50 |
+| Agente até 23/12/2026 | `gemini-3.5-flash-lite` | 0.30 | 2.50 |
 | Juiz | `gemini-4-hydrogen` | 1.50 | 7.50 |
 | Juiz reserva | `gemini-3.8-flash` | 0.75 | 3.75 |
 
-Nenhum dos três preços tem faixa por tamanho de prompt. O do `gemini-3.8-flash` vale até 31/12/2026: a partir de 01/01/2027 a página o dá como 1.50 de entrada e 7.50 de saída, e os valores de `PRECO_JUIZ_FALLBACK_*` precisam ser atualizados nessa data. A página também avisa que, a partir de 12/01/2027, a escrita em cache dos modelos Gemini 4 custa 1,25 vez a entrada base; o eval não usa cache explícito. O custo é uma estimativa: não inclui tentativas que falharam nem chamadas que o orquestrador não contou, e vale só para quem usa a tabela Standard.
+Nenhum desses preços tem faixa por tamanho de prompt. O do `gemini-3.8-flash` vale até 31/12/2026: a partir de 01/01/2027 a página o dá como 1.50 de entrada e 7.50 de saída, e os valores de `PRECO_JUIZ_FALLBACK_*` precisam ser atualizados nessa data. A página também avisa que, a partir de 12/01/2027, a escrita em cache dos modelos Gemini 4 custa 1,25 vez a entrada base; o eval não usa cache explícito. O custo é uma estimativa: não inclui tentativas que falharam nem chamadas que o orquestrador não contou, e vale só para quem usa a tabela Standard.
 
-**Sobre o juiz.** O primário é o `gemini-4-hydrogen` e o reserva é o `gemini-3.8-flash`; ambos estão na página de preços do Google. A página de descontinuações (<https://aistudio.google.com/docs/deprecations>) não foi consultada para esses dois. Em 21/12/2026 o `gemini-helium`, usado antes como primário, respondia 429 (cota excedida na chave) e o `gemini-2.5-flash` respondia 404 ("no longer available to new users"), e por isso nenhum dos dois foi escolhido; os modelos do Gemini 4 e o 3.8 deram 503 intermitente no mesmo dia, daí o reserva. O `gemini-2.5-pro` não serve: a página de descontinuações o dá como descontinuado e, desde 01/12/2026, roteia as chamadas dele para o `gemini-3.8-flash`, apesar de a API ainda descrevê-lo como "Stable". Confira a página de descontinuações antes de trocar de modelo, e se a chave em uso tem cota para ele.
+**Sobre o juiz.** Desde 23/12/2026, o agente usa o mesmo modelo do juiz primário: antes de um novo run com juiz, troque `JUDGE_MODEL`, para o modelo não avaliar as próprias respostas. O primário é o `gemini-4-hydrogen` e o reserva é o `gemini-3.8-flash`; ambos estão na página de preços do Google. A página de descontinuações (<https://aistudio.google.com/docs/deprecations>) não foi consultada para esses dois. Em 21/12/2026 o `gemini-helium`, usado antes como primário, respondia 429 (cota excedida na chave) e o `gemini-2.5-flash` respondia 404 ("no longer available to new users"), e por isso nenhum dos dois foi escolhido; os modelos do Gemini 4 e o 3.8 deram 503 intermitente no mesmo dia, daí o reserva. O `gemini-2.5-pro` não serve: a página de descontinuações o dá como descontinuado e, desde 01/12/2026, roteia as chamadas dele para o `gemini-3.8-flash`, apesar de a API ainda descrevê-lo como "Stable". Confira a página de descontinuações antes de trocar de modelo, e se a chave em uso tem cota para ele.
 
 ### Medir uma mudança no agente: antes e depois
 

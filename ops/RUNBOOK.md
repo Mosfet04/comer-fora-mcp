@@ -72,7 +72,7 @@ O orquestrador pode responder HTTP 200 com `"status": "ERROR"` no corpo quando o
      | jq '{version, model}'
    ```
 
-   A troca vale na hora, sem reiniciar. O `gemini-3.8-flash` custa mais que o `gemini-3.5-flash-lite` do dia a dia, e o preço dele sobe em 01/01/2027 (tabela em [OPERACAO.md](../docs/OPERACAO.md)).
+   A troca vale na hora, sem reiniciar. O `gemini-3.8-flash` custa metade do `gemini-4-hydrogen` do dia a dia até 31/12/2026, e o mesmo a partir de 01/01/2027 (tabela em [OPERACAO.md](../docs/OPERACAO.md)).
 
 3. Faça uma pergunta ao copiloto e confira se a taxa de erro cai.
 
@@ -82,7 +82,7 @@ O orquestrador pode responder HTTP 200 com `"status": "ERROR"` no corpo quando o
    orq -X POST -H "If-Match: \"$(versao)\"" "$AGENTE/history/$V/restore" | jq '{version, model}'
    ```
 
-Os resultados dos evals valem para o `gemini-3.5-flash-lite`. Se a troca for durar, rode o eval de resposta com o modelo novo.
+Os resultados atuais dos evals valem para o `gemini-4-hydrogen`; o `gemini-3.5-flash-lite` também foi medido, com o mesmo prompt ([comparação](../evals/resultados/troca_modelo_hydrogen.md)). Se a troca for durar, rode o eval de resposta com o modelo novo.
 
 ## Rollback do prompt
 
@@ -109,7 +109,7 @@ O prompt fica na configuração do agente, e o orquestrador guarda cada versão.
 
 O restore volta o documento **inteiro**, inclusive modelo e tools, e grava uma versão nova. Confira a coluna `modelo=` antes. Para desfazer, restaure a versão que estava no ar.
 
-Em 22/12/2026, a versão no ar é a 7, com o mesmo prompt da 3 e da 5. A 6 testou "buscar antes de perguntar" e foi revertida; a 4 tem o prompt anterior à regra que proíbe inventar a taxa de retorno. A configuração no ar está em [`agente-copiloto-comer-fora.json`](agente-copiloto-comer-fora.json).
+Em 23/12/2026, a versão no ar é a 11: `gemini-4-hydrogen`, com o mesmo prompt da 3, da 5 e da 7. Para voltar ao `gemini-3.5-flash-lite` com esse prompt, restaure a 9. A 10 testou um tom consultivo e foi descartada; a 6 testou "buscar antes de perguntar" e foi revertida; a 4 tem o prompt anterior à regra que proíbe inventar a taxa de retorno. A configuração no ar está em [`agente-copiloto-comer-fora.json`](agente-copiloto-comer-fora.json).
 
 Depois do rollback, meça os casos afetados (gasta cota do Gemini):
 

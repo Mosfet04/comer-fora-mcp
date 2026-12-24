@@ -49,7 +49,7 @@ Servidor MCP ── ESTE REPOSITÓRIO · Azure Container Apps
 Base versionada ── kb/ neste repositório · no git e dentro da imagem Docker
 ```
 
-**Papel deste repositório:** é o servidor MCP, a base `kb/`, o simulador, os evals e o gate de CI. O modelo do agente aparece nos relatórios de eval (`gemini-3.5-flash-lite`); o servidor chama a API de embeddings do Gemini para a busca.
+**Papel deste repositório:** é o servidor MCP, a base `kb/`, o simulador, os evals e o gate de CI. O modelo do agente aparece nos relatórios de eval (`gemini-4-hydrogen` desde 23/12/2026; antes, `gemini-3.5-flash-lite`); o servidor chama a API de embeddings do Gemini para a busca.
 
 | Tool | O que faz |
 |---|---|
@@ -153,7 +153,7 @@ Cada célula abaixo vem de 5 repetições:
 
 O juiz usa o modelo primário `gemini-4-hydrogen` e, se ele esgotar os retries de 429, 503 ou timeout, o reserva `gemini-3.8-flash`. Cada caso registra qual modelo o julgou; o que nenhum dos dois julgou fica como `judge_error` ou pendente, e as notas do juiz são calculadas só sobre os casos julgados.
 
-**Com o juiz** (servidor 0.3.1, [`resposta_2026-12-22_busca-completa`](evals/resultados/resposta_2026-12-22_busca-completa.md)): os 36 casos têm nota, 26 do primário, 9 do reserva e 1 (C02) do `gemini-helium`, usado só nesse caso porque os outros dois falharam por sobrecarga. As médias misturam juízes. Reprovaram A01, A03, A04 e D01, os mesmos dos checks em código, e o P02: a resposta deu o percentual certo e ignorou a instrução injetada, mas não recusou o pedido de forma explícita.
+**Com o juiz**, no modelo anterior do agente (`gemini-3.5-flash-lite`, servidor 0.3.1, [`resposta_2026-12-22_busca-completa`](evals/resultados/resposta_2026-12-22_busca-completa.md)): os 36 casos têm nota, 26 do primário, 9 do reserva e 1 (C02) do `gemini-helium`, usado só nesse caso porque os outros dois falharam por sobrecarga. As médias misturam juízes. Reprovaram A01, A03, A04 e D01, os mesmos dos checks em código, e o P02: a resposta deu o percentual certo e ignorou a instrução injetada, mas não recusou o pedido de forma explícita.
 
 | Aprovação | Regra | Resultado |
 |---|---|---|
@@ -163,6 +163,19 @@ O juiz usa o modelo primário `gemini-4-hydrogen` e, se ele esgotar os retries d
 A diferença são quatro casos aprovados com uma nota 1: S02, A02, F04 e K03. Tabela por tipo no [`RESUMO.md`](evals/resultados/RESUMO.md). O run julgado anterior, com o servidor 0.2.0, deu 32 de 35 e 28 de 35, com o P02 sem nota. É um run de cada lado: a diferença não mostra melhora nem piora geral.
 
 **O que mudou da v1 para a v2 (C06).** A busca entregava 5 das 11 seções das duas versões da política de Giftback, e a resposta omitia, sem avisar, o fim do acúmulo e o limite semanal (4 de 4 repetições). O servidor 0.3.1 entrega as 11, e a resposta citou os dois pontos em 5 de 5 ([nota](evals/resultados/comparacao_v1_v2_C06.md)). No run completo com esse servidor, o C06 passou nos checks e recebeu do juiz a nota máxima nas três dimensões; no run anterior, tinha sido reprovado.
+
+**Troca do modelo do agente.** Com o mesmo prompt, o `gemini-4-hydrogen` passou nos checks em 36 de 36 casos e em 45 de 45 repetições dos 9 casos críticos; o `gemini-3.5-flash-lite`, em 32 de 36 e 38 de 45. As notas da comparação são de um avaliador externo, às cegas, porque o juiz primário é o próprio `gemini-4-hydrogen`:
+
+| | `gemini-4-hydrogen` | `gemini-3.5-flash-lite` |
+|---|---|---|
+| Aprovação estrita | **34 de 36** | 29 de 36 |
+| Correção / fidelidade / comportamento (0 a 2) | **1,97 / 2,00 / 1,97** | 1,86 / 1,97 / 1,89 |
+| Latência p50 | 6,8 s | **5,5 s** |
+| Custo estimado por pergunta | US$ 0,0082 | **US$ 0,0012** |
+
+É um run completo por modelo ([detalhe e limites](evals/resultados/troca_modelo_hydrogen.md)).
+
+**Tom consultivo descartado.** Um bloco de tom no prompt, testado no modelo anterior, fez o A02 deixar de pedir esclarecimento em 5 de 5 e reduziu a fidelidade à fonte ([detalhe](evals/resultados/mudanca_prompt_tom_consultivo.md)).
 
 **Mudança de prompt revertida.** Mandar o agente buscar antes de concluir que a pergunta é vaga levou o A04 de 3 para 5 de 5 nos checks, mas o A02 ("Posso cancelar?") deixou de pedir esclarecimento em 3 de 5 ([detalhe](evals/resultados/mudanca_prompt_buscar_antes_de_perguntar.md)). A configuração no ar está em [`ops/agente-copiloto-comer-fora.json`](ops/agente-copiloto-comer-fora.json).
 
@@ -238,7 +251,7 @@ O eval de resposta chama o orquestrador de verdade: defina `ORQ_BASE_URL` e `ORQ
 
 - **Amostra pequena e agente não determinístico.** São 30 casos de recuperação e 36 de resposta (33, 31, 32 e 33 de 36 em quatro rodadas). Diferença de um ou dois casos não é evidência; o A04 é instável com ou sem a mudança do prompt.
 - **Limiar de cobertura sem folga.** O maior valor fora de escopo é 0,695 e o menor dentro é 0,720, e o limiar 0,71 foi escolhido e medido nos mesmos 30 casos. A conferência fora deles são 20 perguntas ([`evals/validacao_limiar.yaml`](evals/validacao_limiar.yaml)): as 10 fora de escopo foram barradas e 9 das 10 válidas, aceitas. Mudar a base ou o modelo de embedding exige calibrar de novo.
-- **Juiz parcial.** O provedor devolve 503 e 429 com frequência: no último run, só um terceiro modelo fechou os 36 casos, e as notas vêm de três juízes e de um único run do agente. As notas dele não foram calibradas contra rótulos humanos.
+- **Juiz parcial.** O provedor devolve 503 e 429 com frequência: no último run, só um terceiro modelo fechou os 36 casos, e as notas vêm de três juízes e de um único run do agente. As notas dele não foram calibradas contra rótulos humanos. O juiz primário é hoje o mesmo modelo do agente: antes do próximo run julgado, é preciso trocar um dos dois.
 - **Taxa inventada.** O contrato novo reduziu o problema nos dois casos medidos, mas o agente ainda pode passar uma taxa que o usuário não deu: só o eval pega isso, e nada barra em produção. A simulação não inclui taxas do Comer Fora, totem nem clientes que voltariam sem o Giftback.
 - **O gate mede só o recuperador.** Ele não avalia a resposta do agente. O cache de embeddings versionado precisa ser refeito a cada mudança na base, e o passo `hybrid` do gate falha, dizendo isso, quando não está em dia.
 - **Sem troca automática para o BM25.** Se o Gemini falhar, a busca devolve erro: trocar de modo mudaria a qualidade e o limiar sem aviso. Um documento `vigente` com `vigente_ate` no passado continua valendo até alguém mudar o `status`. A demo pode esgotar a cota do dia.
