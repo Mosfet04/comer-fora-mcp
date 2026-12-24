@@ -59,3 +59,14 @@ Cada entrada liga uma medição a uma mudança. Os números vêm dos relatórios
 
 **Medição.** 5 repetições por lado. O A04 foi de 3 para 5 de 5 nos checks. O A02, que pedia esclarecimento em 5 de 5, passou a presumir o assunto em 3 de 5.
 **Decisão.** Prompt revertido (v7, igual à v5). Os checks em código não viam a piora, porque pedir esclarecimento só é avaliado pelo juiz: as repetições ganharam a opção `--juiz`. Detalhe: [`mudanca_prompt_buscar_antes_de_perguntar.md`](mudanca_prompt_buscar_antes_de_perguntar.md).
+
+## 9. Tom consultivo no prompt: testado e descartado (configuração v10)
+
+**Medição.** 23/12/2026, com o `gemini-3.5-flash-lite`. Os checks foram de 32 para 33 de 36, mas o A02 deixou de pedir esclarecimento em 5 de 5 repetições e o D01 foi de 2 para 0 de 5.
+**Decisão.** Descartado. Detalhe: [`mudanca_prompt_tom_consultivo.md`](mudanca_prompt_tom_consultivo.md).
+
+## 10. Modelo do agente: `gemini-3.5-flash-lite` para `gemini-4-hydrogen` (configuração v11)
+
+**Medição.** 23/12/2026, mesmo prompt. Checks em 36 de 36 casos (antes, 32) e em 45 de 45 repetições (antes, 38). Aprovação estrita de 34 de 36 (antes, 29), com notas de um avaliador externo às cegas.
+**Mudança.** O agente passou para o `gemini-4-hydrogen`. A latência p50 foi de 5,5 para 6,8 s, e o custo estimado por pergunta, de US$ 0,0012 para US$ 0,0082.
+**Limites.** Um run completo por modelo. O juiz primário do projeto é o mesmo modelo e não deve julgar o agente enquanto isso não mudar. O [`RESUMO.md`](RESUMO.md) ainda é o do último run julgado, com o modelo anterior. Detalhe: [`troca_modelo_hydrogen.md`](troca_modelo_hydrogen.md).
