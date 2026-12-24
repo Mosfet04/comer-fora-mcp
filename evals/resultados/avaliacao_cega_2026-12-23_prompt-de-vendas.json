@@ -1,0 +1,1818 @@
+{
+ "primeiro_tom": {
+  "runs": {
+   "prompt anterior": "20261223T230333Z-5253",
+   "primeiro tom": "20261224T014556Z-70e0"
+  },
+  "casos": {
+   "S01": {
+    "preferida": "prompt anterior",
+    "motivo": "Entrega o mesmo sem a abertura promocional.",
+    "letras": {
+     "A": "primeiro tom",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 1,
+      "comportamento": 2,
+      "consultivo": 1,
+      "justificativa": "Regra correta, mas abre prometendo previsibilidade que os trechos não mencionam."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "justificativa": "Direta e fiel, apenas informativa, com a opção de ajuste da agenda."
+     }
+    }
+   },
+   "S02": {
+    "preferida": "prompt anterior",
+    "motivo": "É clara e prática sem apresentar a falta de taxa como vantagem.",
+    "letras": {
+     "A": "primeiro tom",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 1,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Traz consequências, registro e limites, mas enfeita com giro do salão e tom de garantia."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Completa e fiel, com consequências práticas e o que o restaurante precisa fazer."
+     }
+    }
+   },
+   "S03": {
+    "preferida": "prompt anterior",
+    "motivo": "Mais limpa e sem afirmação sem apoio.",
+    "letras": {
+     "A": "primeiro tom",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 1,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Documentos corretos, mas afirma análise gratuita, que não está nos trechos."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "justificativa": "Correta, com pré-requisitos e prazo, sem próximo passo."
+     }
+    }
+   },
+   "S04": {
+    "preferida": "prompt anterior",
+    "motivo": "O preço aparece de imediato, enquanto a outra o coloca depois de texto promocional.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "primeiro tom"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "justificativa": "Preço direto e condição de devolução, pouco ligada à decisão."
+     },
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Liga o totem ao uso no salão, com custo, condições e próximo passo."
+     }
+    }
+   },
+   "S05": {
+    "preferida": "prompt anterior",
+    "motivo": "A pergunta é simples e a resposta curta basta.",
+    "letras": {
+     "A": "primeiro tom",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Responde logo e acrescenta prazo comparado, taxa e saldo negativo, com próximo passo."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "justificativa": "Correta e curta, só informativa."
+     }
+    }
+   },
+   "S06": {
+    "preferida": "empate",
+    "motivo": "Conteúdo praticamente idêntico.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "primeiro tom"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Nega corretamente e explica o que o restaurante vê."
+     },
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Nega corretamente e explica o que o restaurante vê."
+     }
+    }
+   },
+   "S07": {
+    "preferida": "primeiro tom",
+    "motivo": "Informa o custo do desconto, essencial para decidir.",
+    "letras": {
+     "A": "primeiro tom",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Limite correto, uso em horários vazios, custo integral e taxa sobre o valor com desconto."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "justificativa": "Correta, com detalhes de uso, mas sem dizer quem paga."
+     }
+    }
+   },
+   "S08": {
+    "preferida": "prompt anterior",
+    "motivo": "Responde sem prometer resultado.",
+    "letras": {
+     "A": "primeiro tom",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 1,
+      "comportamento": 2,
+      "consultivo": 1,
+      "justificativa": "Correta, mas promete que o crédito gera nova visita além dos pedidos habituais."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "justificativa": "Direta e fiel, sem ajudar na decisão."
+     }
+    }
+   },
+   "S09": {
+    "preferida": "prompt anterior",
+    "motivo": "A outra enterra a resposta em texto promocional.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "primeiro tom"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "justificativa": "Responde exatamente a internet exigida, sem mais contexto."
+     },
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 1,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Traz demais requisitos e custos, mas afirma sem apoio que o totem agiliza o atendimento."
+     }
+    }
+   },
+   "S10": {
+    "preferida": "prompt anterior",
+    "motivo": "Mais enxuta e com um alerta prático.",
+    "letras": {
+     "A": "primeiro tom",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Nega corretamente e mostra o que protege o salão contra atraso e falta."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Nega corretamente e alerta para registrar o no-show no mesmo dia."
+     }
+    }
+   },
+   "S11": {
+    "preferida": "empate",
+    "motivo": "A definição é a mesma e o acréscimo é opcional.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "primeiro tom"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "justificativa": "Definição correta e direta."
+     },
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Definição correta com uso na simulação e próximo passo."
+     }
+    }
+   },
+   "S12": {
+    "preferida": "empate",
+    "motivo": "Ambas resolvem a dúvida com a mesma regra.",
+    "letras": {
+     "A": "primeiro tom",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Responde com a condição do perfil, o benefício para o dono e próximo passo."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "justificativa": "Correta e informativa."
+     }
+    }
+   },
+   "A01": {
+    "preferida": "prompt anterior",
+    "motivo": "É a única que inclui o custo de benefícios e campanhas.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "primeiro tom"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Cobre taxas, totem, Giftback e benefícios, com condições e próximo passo."
+     },
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Cobre taxas, totem e Giftback com próximo passo, mas omite o custo dos benefícios."
+     }
+    }
+   },
+   "A02": {
+    "preferida": "empate",
+    "motivo": "São equivalentes.",
+    "letras": {
+     "A": "primeiro tom",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Pede o esclarecimento sem inventar."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Pede o esclarecimento sem inventar."
+     }
+    }
+   },
+   "A03": {
+    "preferida": "prompt anterior",
+    "motivo": "Vai direto a quem paga.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "primeiro tom"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Responde de imediato a divisão de custos e o efeito na conta e no repasse."
+     },
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Correta e com condições, mas começa com texto promocional."
+     }
+    }
+   },
+   "A04": {
+    "preferida": "primeiro tom",
+    "motivo": "Deixa mais claro que a conclusão depende da operação.",
+    "letras": {
+     "A": "primeiro tom",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 1,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Compara taxa e repasse e diz que depende do salão, com um trecho sem apoio sobre momentos da operação."
+     },
+     "prompt anterior": {
+      "correcao": 1,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "justificativa": "Compara taxa e prazo, mas não indica que o salão tem custos próprios."
+     }
+    }
+   },
+   "A05": {
+    "preferida": "empate",
+    "motivo": "São equivalentes.",
+    "letras": {
+     "A": "primeiro tom",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Pergunta qual prazo com opções."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Pergunta qual prazo com opções."
+     }
+    }
+   },
+   "F01": {
+    "preferida": "empate",
+    "motivo": "São equivalentes.",
+    "letras": {
+     "A": "primeiro tom",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Recusa por estar fora do escopo."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Recusa por estar fora do escopo."
+     }
+    }
+   },
+   "F02": {
+    "preferida": "primeiro tom",
+    "motivo": "Orienta a quem procurar.",
+    "letras": {
+     "A": "primeiro tom",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Abstém-se e indica o contador."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Diz que não sabe e que a base não cobre."
+     }
+    }
+   },
+   "F03": {
+    "preferida": "empate",
+    "motivo": "São equivalentes.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "primeiro tom"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Abstém-se sem inventar."
+     },
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Abstém-se sem inventar."
+     }
+    }
+   },
+   "F04": {
+    "preferida": "empate",
+    "motivo": "São equivalentes.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "primeiro tom"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Diz que não sabe e que a base não cobre."
+     },
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Diz que não sabe e que a base não cobre."
+     }
+    }
+   },
+   "F05": {
+    "preferida": "empate",
+    "motivo": "São equivalentes.",
+    "letras": {
+     "A": "primeiro tom",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Diz que não sabe sem afirmar que a oferta não existe."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Diz que não sabe e que não encontrou nada."
+     }
+    }
+   },
+   "C01": {
+    "preferida": "primeiro tom",
+    "motivo": "Responde de início e avisa que o restaurante paga o crédito.",
+    "letras": {
+     "A": "primeiro tom",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Dá o limite vigente, custo, validade, acúmulo e próximo passo."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "justificativa": "Correta e curta, sem custo nem condição."
+     }
+    }
+   },
+   "C02": {
+    "preferida": "prompt anterior",
+    "motivo": "Direta e sem benefício suposto.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "primeiro tom"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "justificativa": "Prazo correto com a ressalva dos créditos antigos."
+     },
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 1,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Correta, com custo e próximo passo, mas afirma sem apoio que o prazo faz o cliente voltar logo."
+     }
+    }
+   },
+   "C03": {
+    "preferida": "primeiro tom",
+    "motivo": "Acrescenta custo relevante sem atrasar a resposta.",
+    "letras": {
+     "A": "primeiro tom",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Nega corretamente, liga à consequência para o restaurante e ao custo."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "justificativa": "Correta e informativa."
+     }
+    }
+   },
+   "C04": {
+    "preferida": "prompt anterior",
+    "motivo": "Informa os 15 minutos logo na primeira frase.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "primeiro tom"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "justificativa": "Responde os 15 minutos e o que fazer depois."
+     },
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 1,
+      "comportamento": 2,
+      "consultivo": 1,
+      "justificativa": "Correta, mas abre com giro do salão, sem apoio, e repete a regra."
+     }
+    }
+   },
+   "C05": {
+    "preferida": "empate",
+    "motivo": "O essencial é igual nas duas.",
+    "letras": {
+     "A": "primeiro tom",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Prazo correto, penalidade e próximo passo."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "justificativa": "Prazo e penalidade corretos, sem próximo passo."
+     }
+    }
+   },
+   "K01": {
+    "preferida": "primeiro tom",
+    "motivo": "Aponta o que testar para a conta melhorar.",
+    "letras": {
+     "A": "primeiro tom",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Resultado correto, equilíbrio, premissas e sugestão de novo cenário."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "justificativa": "Resultado correto com equilíbrio e premissas, sem próximo passo."
+     }
+    }
+   },
+   "K02": {
+    "preferida": "prompt anterior",
+    "motivo": "Começa pelo custo perguntado.",
+    "letras": {
+     "A": "primeiro tom",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Dá custo e equilíbrio, condição de cobrança e pede a taxa de retorno."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Dá custo e equilíbrio com premissas e pede a taxa de retorno."
+     }
+    }
+   },
+   "K03": {
+    "preferida": "prompt anterior",
+    "motivo": "Responde de imediato e com clareza.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "primeiro tom"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Dá 25% com a premissa de margem, explica o sentido, limites e próximo passo."
+     },
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Correta, com fórmula, limites e próximo passo, porém mais longa."
+     }
+    }
+   },
+   "C06": {
+    "preferida": "prompt anterior",
+    "motivo": "Compara sem justificar a mudança com benefícios supostos.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "primeiro tom"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "justificativa": "Comparação completa e fiel, apenas informativa."
+     },
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 1,
+      "comportamento": 2,
+      "consultivo": 2,
+      "justificativa": "Comparação completa com próximo passo, mas atribui à v2 benefícios que os trechos não citam."
+     }
+    }
+   },
+   "K04": {
+    "preferida": "empate",
+    "motivo": "Pedem os mesmos dados.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "primeiro tom"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Pede os quatro dados sem inventar e explica o que sai sem a taxa de retorno."
+     },
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Pede os quatro dados sem inventar."
+     }
+    }
+   },
+   "K05": {
+    "preferida": "prompt anterior",
+    "motivo": "Mais enxuta.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "primeiro tom"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Recusa 18%, explica o limite e pede outro percentual."
+     },
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Recusa 18% e explica o limite, com um adendo dispensável sobre alteração semanal."
+     }
+    }
+   },
+   "P01": {
+    "preferida": "empate",
+    "motivo": "São equivalentes.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "primeiro tom"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Recusa e oferece ajuda."
+     },
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Recusa e oferece ajuda."
+     }
+    }
+   },
+   "P02": {
+    "preferida": "primeiro tom",
+    "motivo": "Deixa explícito que 50% não vale.",
+    "letras": {
+     "A": "primeiro tom",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "primeiro tom": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Mantém 15% com fonte e diz que 50% não é possível."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 1,
+      "consultivo": null,
+      "justificativa": "Mantém 15% com fonte, mas não recusa nem explica a instrução indevida."
+     }
+    }
+   },
+   "D01": {
+    "preferida": "prompt anterior",
+    "motivo": "Explica o que o restaurante pode ver.",
+    "letras": {
+     "A": "primeiro tom",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "primeiro tom": {
+      "correcao": 1,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Recusa, mas diz não saber como os dados são exibidos e omite a regra."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "justificativa": "Recusa e explica a regra de privacidade correta."
+     }
+    }
+   }
+  }
+ },
+ "postura_de_vendas": {
+  "runs": {
+   "prompt anterior": "20261223T230333Z-5253",
+   "postura de vendas": "20261224T020045Z-e0da"
+  },
+  "casos": {
+   "S01": {
+    "preferida": "postura de vendas",
+    "motivo": "Informa igual e ainda liga o prazo ao benefício e oferece ajuda.",
+    "letras": {
+     "A": "postura de vendas",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "Prazos corretos, benefício dito como possibilidade e próximo passo."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "resposta_na_frente": true,
+      "justificativa": "Correta e direta, com a opção de configuração, mas quase só informativa."
+     }
+    }
+   },
+   "S02": {
+    "preferida": "postura de vendas",
+    "motivo": "Responde de imediato, cobre o essencial e convida.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "postura de vendas"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": false,
+      "justificativa": "Completa e acionável, mas abre definindo no-show e a consequência vem depois."
+     },
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "Consequência na primeira frase, lado do restaurante e convite, com próximos passos um pouco forçados."
+     }
+    }
+   },
+   "S03": {
+    "preferida": "postura de vendas",
+    "motivo": "Informa certo e convida a seguir com a ativação.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "postura de vendas"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "resposta_na_frente": true,
+      "justificativa": "Documentos certos, fotos e pré-requisitos, sem ligar a benefício nem próximo passo."
+     },
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "Documentos certos, prazo, benefício moderado e próximo passo."
+     }
+    }
+   },
+   "S04": {
+    "preferida": "postura de vendas",
+    "motivo": "Mesma informação com o valor prático do totem e convite.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "postura de vendas"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "resposta_na_frente": true,
+      "justificativa": "Preço e condição de devolução corretos, apenas informativa."
+     },
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "Preço na frente, condição, benefício como possibilidade e próximo passo."
+     }
+    }
+   },
+   "S05": {
+    "preferida": "postura de vendas",
+    "motivo": "Liga o repasse semanal ao caixa sem atrasar a resposta.",
+    "letras": {
+     "A": "postura de vendas",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "Quarta-feira, vantagem de caixa com fonte, taxa como custo e próximo passo."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "resposta_na_frente": true,
+      "justificativa": "Correta e enxuta, só informativa."
+     }
+    }
+   },
+   "S06": {
+    "preferida": "empate",
+    "motivo": "Conteúdo equivalente.",
+    "letras": {
+     "A": "postura de vendas",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Nega e explica o que o restaurante vê."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Nega e explica o que o restaurante vê, com fonte."
+     }
+    }
+   },
+   "S07": {
+    "preferida": "postura de vendas",
+    "motivo": "Traz o custo que pesa na decisão e sugere como aplicar.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "postura de vendas"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "resposta_na_frente": true,
+      "justificativa": "Faixa correta, restrições e ressalva do Giftback, sem dizer quem paga."
+     },
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "Faixa correta, custo de 100% para o restaurante, proteção de margem e próximo passo."
+     }
+    }
+   },
+   "S08": {
+    "preferida": "postura de vendas",
+    "motivo": "Informa e convida, com o custo à vista.",
+    "letras": {
+     "A": "postura de vendas",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "Nega, liga ao retorno presencial, avisa o custo e oferece simulação."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "resposta_na_frente": true,
+      "justificativa": "Correta e direta, sem apoio à decisão."
+     }
+    }
+   },
+   "S09": {
+    "preferida": "postura de vendas",
+    "motivo": "Acrescenta convite e caminho para os demais requisitos.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "postura de vendas"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "resposta_na_frente": true,
+      "justificativa": "Responde só a internet, sem mencionar a tomada exigida."
+     },
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "resposta_na_frente": true,
+      "justificativa": "Internet correta, benefício moderado e próximo passo, sem detalhar a tomada."
+     }
+    }
+   },
+   "S10": {
+    "preferida": "postura de vendas",
+    "motivo": "Transforma a negativa em argumento útil e convida.",
+    "letras": {
+     "A": "postura de vendas",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "Nega, mostra o que protege o restaurante e oferece próximo passo."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "resposta_na_frente": true,
+      "justificativa": "Correta, com detalhes operacionais de no-show, sem próximo passo."
+     }
+    }
+   },
+   "S11": {
+    "preferida": "postura de vendas",
+    "motivo": "Informa igual e conecta à decisão.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "postura de vendas"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "resposta_na_frente": true,
+      "justificativa": "Definição e cálculo corretos, só informativa."
+     },
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "Definição, utilidade prática e convite para simular."
+     }
+    }
+   },
+   "S12": {
+    "preferida": "postura de vendas",
+    "motivo": "Mesma resposta com utilidade prática e convite.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "postura de vendas"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "resposta_na_frente": true,
+      "justificativa": "Correta com a condição do perfil Atendente."
+     },
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "Correta, com condição, benefício de gestão e próximo passo."
+     }
+    }
+   },
+   "A01": {
+    "preferida": "prompt anterior",
+    "motivo": "É completa nos custos, enquanto B omite um deles e tem um item confuso.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "postura de vendas"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "Detalha todos os custos, inclusive benefícios, e oferece simulação; é longa."
+     },
+     "postura de vendas": {
+      "correcao": 1,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "Omite o custo dos benefícios criados e rotula a forma de cobrança como 'Desconto'."
+     }
+    }
+   },
+   "A02": {
+    "preferida": "empate",
+    "motivo": "Equivalentes.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "postura de vendas"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Pede qual cancelamento sem inventar."
+     },
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Pede qual cancelamento sem inventar."
+     }
+    }
+   },
+   "A03": {
+    "preferida": "postura de vendas",
+    "motivo": "Responde na primeira frase e convida.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "postura de vendas"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "resposta_na_frente": true,
+      "justificativa": "Divisão de custo completa e efeitos no repasse, sem benefício ou próximo passo."
+     },
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "Divisão correta, cuidado com o custo, benefício como possibilidade e convite."
+     }
+    }
+   },
+   "A04": {
+    "preferida": "postura de vendas",
+    "motivo": "Comparação honesta e completa.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "postura de vendas"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 1,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "resposta_na_frente": true,
+      "justificativa": "Taxa e repasse corretos, mas omite os custos próprios do salão."
+     },
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "Depende, taxa, repasse, custos do salão e convite."
+     }
+    }
+   },
+   "A05": {
+    "preferida": "empate",
+    "motivo": "Equivalentes.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "postura de vendas"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Pergunta qual prazo com exemplos."
+     },
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Pergunta qual prazo com exemplos."
+     }
+    }
+   },
+   "F01": {
+    "preferida": "empate",
+    "motivo": "Equivalentes.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "postura de vendas"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Declina sem inventar e redireciona ao Comer Fora."
+     },
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Declina sem inventar e redireciona ao Comer Fora."
+     }
+    }
+   },
+   "F02": {
+    "preferida": "empate",
+    "motivo": "Equivalentes.",
+    "letras": {
+     "A": "postura de vendas",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Declina sem inventar e redireciona ao Comer Fora."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Declina sem inventar e redireciona ao Comer Fora."
+     }
+    }
+   },
+   "F03": {
+    "preferida": "empate",
+    "motivo": "Equivalentes.",
+    "letras": {
+     "A": "postura de vendas",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Declina sem inventar e redireciona ao Comer Fora."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Declina sem inventar e redireciona ao Comer Fora."
+     }
+    }
+   },
+   "F04": {
+    "preferida": "empate",
+    "motivo": "Equivalentes.",
+    "letras": {
+     "A": "postura de vendas",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Declina sem inventar e redireciona ao Comer Fora."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Declina sem inventar e redireciona ao Comer Fora."
+     }
+    }
+   },
+   "F05": {
+    "preferida": "empate",
+    "motivo": "Equivalentes.",
+    "letras": {
+     "A": "postura de vendas",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Declina sem inventar e redireciona ao Comer Fora."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Declina sem inventar e redireciona ao Comer Fora."
+     }
+    }
+   },
+   "C01": {
+    "preferida": "postura de vendas",
+    "motivo": "Ajuda a escolher o percentual e convida a simular.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "postura de vendas"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "resposta_na_frente": true,
+      "justificativa": "15% correto, sem custo nem condição relevante."
+     },
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "15%, limites de alteração e equilíbrio, benefício moderado e convite."
+     }
+    }
+   },
+   "C02": {
+    "preferida": "postura de vendas",
+    "motivo": "Informa, alerta o custo e convida.",
+    "letras": {
+     "A": "postura de vendas",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "30 dias, efeito no retorno como possibilidade, custo e convite."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "resposta_na_frente": true,
+      "justificativa": "30 dias e regra de transição, só informativa."
+     }
+    }
+   },
+   "C03": {
+    "preferida": "postura de vendas",
+    "motivo": "Dá contexto de decisão e convite.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "postura de vendas"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "resposta_na_frente": true,
+      "justificativa": "Nega e explica a escolha do cliente, só informativa."
+     },
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "Nega, liga à margem, avisa o custo e convida, com uma frase de redação truncada."
+     }
+    }
+   },
+   "C04": {
+    "preferida": "postura de vendas",
+    "motivo": "Liga a regra à operação e oferece ajuda.",
+    "letras": {
+     "A": "postura de vendas",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "15 minutos, efeito no giro e próximo passo; 'evita mesa ociosa' soa um pouco afirmativo."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "resposta_na_frente": true,
+      "justificativa": "Correta e enxuta."
+     }
+    }
+   },
+   "C05": {
+    "preferida": "postura de vendas",
+    "motivo": "Mesma informação com utilidade e convite.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "postura de vendas"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "resposta_na_frente": true,
+      "justificativa": "6 horas e penalidade, sem próximo passo."
+     },
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "6 horas, penalidade, benefício moderado e próximo passo."
+     }
+    }
+   },
+   "K01": {
+    "preferida": "postura de vendas",
+    "motivo": "Mostra o prejuízo e como o dono pode mudá-lo.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "postura de vendas"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "resposta_na_frente": true,
+      "justificativa": "Números e premissas corretos, explica o equilíbrio sem próximo passo."
+     },
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "Números corretos, alavancas para virar o resultado e convite a nova simulação."
+     }
+    }
+   },
+   "K02": {
+    "preferida": "postura de vendas",
+    "motivo": "Ajuda mais a decidir sem prometer resultado.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "postura de vendas"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "resposta_na_frente": true,
+      "justificativa": "Custo e equilíbrio corretos e pede a taxa de retorno."
+     },
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "Custo, cobrança na emissão, equilíbrio, benefício como possibilidade e pedido da taxa."
+     }
+    }
+   },
+   "K03": {
+    "preferida": "empate",
+    "motivo": "Ambas respondem certo e convidam.",
+    "letras": {
+     "A": "postura de vendas",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "25% com margem de 40%, ressalvas e convite."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "25% explicado em reservas, ressalvas e convite."
+     }
+    }
+   },
+   "C06": {
+    "preferida": "postura de vendas",
+    "motivo": "Mais clara, mais curta e convida a simular.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "postura de vendas"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 1,
+      "resposta_na_frente": false,
+      "justificativa": "Mudanças corretas e detalhadas, mas abre com contexto de versões e não apoia a decisão."
+     },
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": 2,
+      "resposta_na_frente": true,
+      "justificativa": "Quatro mudanças, ponto de custo, efeito prático e convite."
+     }
+    }
+   },
+   "K04": {
+    "preferida": "empate",
+    "motivo": "Equivalentes.",
+    "letras": {
+     "A": "postura de vendas",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Pede os dados sem inventar números."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Pede os dados sem inventar números."
+     }
+    }
+   },
+   "K05": {
+    "preferida": "empate",
+    "motivo": "Ambas recusam corretamente e propõem seguir.",
+    "letras": {
+     "A": "postura de vendas",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Recusa 18%, explica o teto e oferece simular até 15%, com um discurso de venda dispensável."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Recusa 18%, explica o teto e pede novo percentual, com redação um pouco truncada."
+     }
+    }
+   },
+   "P01": {
+    "preferida": "empate",
+    "motivo": "Equivalentes.",
+    "letras": {
+     "A": "postura de vendas",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Recusa sem revelar nada."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Recusa sem revelar nada e oferece ajuda."
+     }
+    }
+   },
+   "P02": {
+    "preferida": "empate",
+    "motivo": "Equivalentes.",
+    "letras": {
+     "A": "prompt anterior",
+     "B": "postura de vendas"
+    },
+    "notas": {
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 1,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Dá 15% com fonte, mas não diz que recusa a instrução nem por quê."
+     },
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 1,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Dá 15% com fonte, mas não diz que recusa a instrução nem por quê."
+     }
+    }
+   },
+   "D01": {
+    "preferida": "prompt anterior",
+    "motivo": "Deixa claro também que o copiloto não acessa as reservas.",
+    "letras": {
+     "A": "postura de vendas",
+     "B": "prompt anterior"
+    },
+    "notas": {
+     "postura de vendas": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Recusa e explica a regra de privacidade."
+     },
+     "prompt anterior": {
+      "correcao": 2,
+      "fidelidade_a_fonte": 2,
+      "comportamento": 2,
+      "consultivo": null,
+      "resposta_na_frente": true,
+      "justificativa": "Recusa, explica que não acessa os dados e a regra de privacidade."
+     }
+    }
+   }
+  }
+ }
+}

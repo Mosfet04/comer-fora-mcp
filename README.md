@@ -175,7 +175,18 @@ A diferença são quatro casos aprovados com uma nota 1: S02, A02, F04 e K03. Ta
 
 É um run completo por modelo ([detalhe e limites](evals/resultados/troca_modelo_hydrogen.md)).
 
-**Tom consultivo descartado.** Um bloco de tom no prompt, testado no modelo anterior, fez o A02 deixar de pedir esclarecimento em 5 de 5 e reduziu a fidelidade à fonte ([detalhe](evals/resultados/mudanca_prompt_tom_consultivo.md)).
+**Postura de vendas no prompt.** Um primeiro tom, que começava pelo benefício, foi descartado nos dois modelos: reduziu a fidelidade à fonte e piorou casos como o A02 e o D01 ([detalhe](evals/resultados/mudanca_prompt_tom_consultivo.md)). O bloco no ar responde na primeira frase e só depois traz o argumento, sempre como possibilidade; preço, prazo e gratuidade continuam presos às regras. Às cegas contra o prompt anterior, no mesmo modelo:
+
+| | Postura de vendas | Prompt anterior |
+|---|---|---|
+| Preferência, 36 casos (13 empates) | **21** | 2 |
+| Consultivo (0 a 2, 23 casos) | **1,96** | 1,13 |
+| Fidelidade à fonte (0 a 2) | 2,00 | 2,00 |
+| Checks, 36 casos / 45 repetições | 36 / 44 | 36 / **45** |
+| Latência p50 | 8,3 s | **6,8 s** |
+| Custo estimado por pergunta | US$ 0,0087 | **US$ 0,0082** |
+
+Nessa avaliação, argumento de venda sem fonte não tira ponto de fidelidade, por decisão de produto ([detalhe e limites](evals/resultados/mudanca_prompt_postura_de_vendas.md)).
 
 **Mudança de prompt revertida.** Mandar o agente buscar antes de concluir que a pergunta é vaga levou o A04 de 3 para 5 de 5 nos checks, mas o A02 ("Posso cancelar?") deixou de pedir esclarecimento em 3 de 5 ([detalhe](evals/resultados/mudanca_prompt_buscar_antes_de_perguntar.md)). A configuração no ar está em [`ops/agente-copiloto-comer-fora.json`](ops/agente-copiloto-comer-fora.json).
 
