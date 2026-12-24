@@ -70,3 +70,9 @@ Cada entrada liga uma medição a uma mudança. Os números vêm dos relatórios
 **Medição.** 23/12/2026, mesmo prompt. Checks em 36 de 36 casos (antes, 32) e em 45 de 45 repetições (antes, 38). Aprovação estrita de 34 de 36 (antes, 29), com notas de um avaliador externo às cegas.
 **Mudança.** O agente passou para o `gemini-4-hydrogen`. A latência p50 foi de 5,5 para 6,8 s, e o custo estimado por pergunta, de US$ 0,0012 para US$ 0,0082.
 **Limites.** Um run completo por modelo. O juiz primário do projeto é o mesmo modelo e não deve julgar o agente enquanto isso não mudar. O [`RESUMO.md`](RESUMO.md) ainda é o do último run julgado, com o modelo anterior. Detalhe: [`troca_modelo_hydrogen.md`](troca_modelo_hydrogen.md).
+
+## 11. Postura de vendas no prompt (configuração v14)
+
+**Medição.** 23/12/2026, com o `gemini-4-hydrogen`. O tom do item 9 também falhou neste modelo (v12): D01 de 5 para 1 de 5 e fidelidade de 2,00 para 1,75. O novo bloco, com a resposta na primeira frase, passou em 36 de 36 casos e em 44 de 45 repetições. Às cegas contra o prompt anterior, foi preferido em 21 casos, contra 2, com 13 empates; o critério `consultivo` foi de 1,13 para 1,96.
+**Mudança.** Bloco adotado. A rubrica de fidelidade dessa avaliação passou a tratar só de fatos: argumento de venda dito como possibilidade é permitido, por decisão de produto.
+**Limites.** Um run por prompt, um avaliador, e o bloco foi ajustado sobre os mesmos casos. A latência p50 foi de 6,8 para 8,3 s. Detalhe: [`mudanca_prompt_postura_de_vendas.md`](mudanca_prompt_postura_de_vendas.md).

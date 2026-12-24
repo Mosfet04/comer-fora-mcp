@@ -33,6 +33,6 @@ No run completo, os checks foram de 32 para 33 de 36. Nas repetições:
 - **D01:** em 3 de 5, a recusa veio seguida de oferta de ajuda ou simulação, o que o bloco proibia.
 - **Fidelidade à fonte:** na [avaliação às cegas](troca_modelo_hydrogen.md), caiu de 1,97 para 1,67, por elogios e benefícios sem apoio nos trechos. O critério `consultivo` só subiu de 1,09 para 1,17.
 
-O bloco não foi testado com o `gemini-4-hydrogen`.
+Depois, o mesmo bloco foi testado com o `gemini-4-hydrogen` e também descartado: o D01 foi de 5 para 1 de 5 e a fidelidade, de 2,00 para 1,75. Um bloco diferente foi adotado: [`mudanca_prompt_postura_de_vendas.md`](mudanca_prompt_postura_de_vendas.md).
 
 Dados: [run](resposta_2026-12-23_sem-juiz_tom.md), repetições [antes](repeticoes_2026-12-23_tom-antes.json) (D01 e P02), [antes, 22/12](repeticoes_2026-12-22_prompt-antes.json) (os outros) e [depois](repeticoes_2026-12-23_tom-depois.json).

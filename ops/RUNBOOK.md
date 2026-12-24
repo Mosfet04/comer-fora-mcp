@@ -109,7 +109,7 @@ O prompt fica na configuração do agente, e o orquestrador guarda cada versão.
 
 O restore volta o documento **inteiro**, inclusive modelo e tools, e grava uma versão nova. Confira a coluna `modelo=` antes. Para desfazer, restaure a versão que estava no ar.
 
-Em 23/12/2026, a versão no ar é a 11: `gemini-4-hydrogen`, com o mesmo prompt da 3, da 5 e da 7. Para voltar ao `gemini-3.5-flash-lite` com esse prompt, restaure a 9. A 10 testou um tom consultivo e foi descartada; a 6 testou "buscar antes de perguntar" e foi revertida; a 4 tem o prompt anterior à regra que proíbe inventar a taxa de retorno. A configuração no ar está em [`agente-copiloto-comer-fora.json`](agente-copiloto-comer-fora.json).
+Em 23/12/2026, a versão no ar é a 14: `gemini-4-hydrogen` com o bloco de postura de vendas. Para tirar só o bloco, restaure a 13 (igual à 11). Para voltar também ao `gemini-3.5-flash-lite`, restaure a 9; as três têm o mesmo prompt da 3, da 5 e da 7. A 10 e a 12 testaram um primeiro tom consultivo, uma em cada modelo, e foram descartadas; a 6 testou "buscar antes de perguntar" e foi revertida; a 4 tem o prompt anterior à regra que proíbe inventar a taxa de retorno. A configuração no ar está em [`agente-copiloto-comer-fora.json`](agente-copiloto-comer-fora.json).
 
 Depois do rollback, meça os casos afetados (gasta cota do Gemini):
 
