@@ -175,7 +175,7 @@ A diferença são quatro casos aprovados com uma nota 1: S02, A02, F04 e K03. Ta
 
 É um run completo por modelo ([detalhe e limites](evals/resultados/troca_modelo_hydrogen.md)).
 
-**Postura de vendas no prompt.** Um primeiro tom, que começava pelo benefício, foi descartado nos dois modelos: reduziu a fidelidade à fonte e piorou casos como o A02 e o D01 ([detalhe](evals/resultados/mudanca_prompt_tom_consultivo.md)). O bloco no ar responde na primeira frase e só depois traz o argumento, sempre como possibilidade; preço, prazo e gratuidade continuam presos às regras. Às cegas contra o prompt anterior, no mesmo modelo:
+**Postura de vendas no prompt.** Um primeiro tom, que começava pelo benefício, foi descartado nos dois modelos: reduziu a fidelidade à fonte e piorou casos como o A02 e o D01 ([detalhe](evals/resultados/mudanca_prompt_tom_consultivo.md)). O bloco adotado responde na primeira frase e só depois traz o argumento, sempre como possibilidade; preço, prazo e gratuidade continuam presos às regras. Às cegas contra o prompt anterior, no mesmo modelo:
 
 | | Postura de vendas | Prompt anterior |
 |---|---|---|
@@ -188,6 +188,8 @@ A diferença são quatro casos aprovados com uma nota 1: S02, A02, F04 e K03. Ta
 
 Nessa avaliação, argumento de venda sem fonte não tira ponto de fidelidade, por decisão de produto ([detalhe e limites](evals/resultados/mudanca_prompt_postura_de_vendas.md)).
 
+**Respostas curtas no prompt.** Num teste com uma pessoa leiga, uma pergunta aberta recebeu 310 palavras e a leitura cansou. O prompt passou a limitar o tamanho e a juntar as fontes numa linha no fim: a mediana foi de 103 para 54 palavras, com 36 de 36 casos e 50 de 50 repetições nos checks. Às cegas, a primeira versão curta foi preferida em 28 de 36 casos, contra 2 da anterior; a versão no ar acrescenta a lista completa de custos e não passou por essa avaliação. A contrapartida é a latência p50, de 8,3 para 11,1 s ([detalhe e limites](evals/resultados/mudanca_prompt_respostas_curtas.md)).
+
 **Mudança de prompt revertida.** Mandar o agente buscar antes de concluir que a pergunta é vaga levou o A04 de 3 para 5 de 5 nos checks, mas o A02 ("Posso cancelar?") deixou de pedir esclarecimento em 3 de 5 ([detalhe](evals/resultados/mudanca_prompt_buscar_antes_de_perguntar.md)). A configuração no ar está em [`ops/agente-copiloto-comer-fora.json`](ops/agente-copiloto-comer-fora.json).
 
 ## 7. Métricas e observabilidade
@@ -197,9 +199,11 @@ Nessa avaliação, argumento de venda sem fonte não tira ponto de fidelidade, p
 | Painel | O que mostra | Definição |
 |---|---|---|
 | [**Operação**](https://curioushickory2094.grafana.net/public-dashboards/06f039336d484ef38ead1ed7e07d3a1e) | latência p50 e p95 dos runs, taxa de erro, chamadas de tool MCP por resultado e tokens por dia | [`ops/grafana-dashboard.json`](ops/grafana-dashboard.json) |
-| [**Negócio**](https://curioushickory2094.grafana.net/public-dashboards/f6450c5d282e419da5aa74d9888c40e0) | perguntas com e sem cobertura na base, regras mais consultadas, simulações de Giftback e custo de IA por resposta | [`ops/grafana-dashboard-negocio.json`](ops/grafana-dashboard-negocio.json) |
+| [**Uso do copiloto**](https://curioushickory2094.grafana.net/public-dashboards/f6450c5d282e419da5aa74d9888c40e0) | perguntas com e sem cobertura na base, regras mais consultadas, simulações de Giftback e custo de IA por resposta | [`ops/grafana-dashboard-negocio.json`](ops/grafana-dashboard-negocio.json) |
 
-Os links são públicos e só de leitura, sem login. O de operação mostra as últimas 24 horas (tokens, 7 dias) e o de negócio, os últimos 7 dias; sem uso no período, os gráficos ficam vazios. Para importar os JSON em outro Grafana, troque a fonte de dados `grafanacloud-prom` pela de lá: painel público não aceita variáveis, por isso ela e os preços por token são fixos.
+**Os dados atuais são de teste e de evals, não de uso real. A ativação de restaurantes ainda não é medida.**
+
+Os links são públicos e só de leitura, sem login. O de operação mostra as últimas 24 horas (tokens, 7 dias) e o de uso do copiloto, os últimos 7 dias; sem uso no período, os gráficos ficam vazios. Para importar os JSON em outro Grafana, troque a fonte de dados `grafanacloud-prom` pela de lá: painel público não aceita variáveis, por isso ela e os preços por token são fixos.
 
 O orquestrador e este servidor enviam as métricas por OpenTelemetry (OTLP/HTTP). As deste servidor só levam categorias fixas, nunca o texto da pergunta. Os evals de resposta chamam os mesmos serviços e entram na conta, e o custo é estimado por baixo, sem tokens de raciocínio nem embeddings. O roteiro de operação está em [`ops/RUNBOOK.md`](ops/RUNBOOK.md).
 

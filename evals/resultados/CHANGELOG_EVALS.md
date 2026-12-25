@@ -76,3 +76,9 @@ Cada entrada liga uma medição a uma mudança. Os números vêm dos relatórios
 **Medição.** 23/12/2026, com o `gemini-4-hydrogen`. O tom do item 9 também falhou neste modelo (v12): D01 de 5 para 1 de 5 e fidelidade de 2,00 para 1,75. O novo bloco, com a resposta na primeira frase, passou em 36 de 36 casos e em 44 de 45 repetições. Às cegas contra o prompt anterior, foi preferido em 21 casos, contra 2, com 13 empates; o critério `consultivo` foi de 1,13 para 1,96.
 **Mudança.** Bloco adotado. A rubrica de fidelidade dessa avaliação passou a tratar só de fatos: argumento de venda dito como possibilidade é permitido, por decisão de produto.
 **Limites.** Um run por prompt, um avaliador, e o bloco foi ajustado sobre os mesmos casos. A latência p50 foi de 6,8 para 8,3 s. Detalhe: [`mudanca_prompt_postura_de_vendas.md`](mudanca_prompt_postura_de_vendas.md).
+
+## 12. Respostas curtas no prompt (configurações v15 e v16)
+
+**Medição.** 25/12/2026. Num teste com uma pessoa leiga, uma pergunta aberta recebeu 310 palavras e a leitura cansou. Com limite de tamanho e as fontes numa linha no fim, a mediana foi de 103 para 56 palavras (v15), com 36 de 36 casos e 45 de 45 repetições nos checks. Às cegas contra a v14, foi preferida em 28 casos, contra 2, com 6 empates.
+**Mudança.** Adotada com um ajuste (v16): pergunta sobre custos recebe todos os tipos de custo, porque a v15 omitia o Giftback e os benefícios no A01. A v16 passou em 36 de 36 e em 50 de 50, com mediana de 54 palavras.
+**Limites.** A v16 não teve avaliação às cegas. A latência p50 foi de 8,3 para 11,1 s. Detalhe: [`mudanca_prompt_respostas_curtas.md`](mudanca_prompt_respostas_curtas.md).

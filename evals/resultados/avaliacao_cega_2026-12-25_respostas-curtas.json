@@ -1,0 +1,1021 @@
+{
+ "runs": {
+  "v14": [
+   "20261224T020045Z-7d9f",
+   "20261224T020044Z-84be",
+   "20261224T020044Z-a417",
+   "20261224T020044Z-7480"
+  ],
+  "v15": "20261225T154714Z-c015"
+ },
+ "casos": {
+  "S01": {
+   "preferida": "v15",
+   "motivo": "Diz o mesmo em menos texto e de forma mais prática.",
+   "letras": {
+    "A": "v14",
+    "B": "v15"
+   },
+   "notas": {
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Prazos corretos, ganho ligado à janela e próximo passo."
+    },
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Curta e correta, apresenta as 24 horas como escolha do dono."
+    }
+   }
+  },
+  "S02": {
+   "preferida": "v15",
+   "motivo": "Entrega o essencial de uma vez no celular.",
+   "letras": {
+    "A": "v14",
+    "B": "v15"
+   },
+   "notas": {
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 1,
+     "omissao_grave": null,
+     "justificativa": "Completa e correta, mas densa, com fontes repetidas no meio e duas ofertas no fim."
+    },
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Curta, com bloqueio, falta de multa, liberação e marcação; a pergunta final sobre taxa é deslocada."
+    }
+   }
+  },
+  "S03": {
+   "preferida": "v15",
+   "motivo": "É mais curta e avisa sobre o mínimo de 10 lugares.",
+   "letras": {
+    "A": "v14",
+    "B": "v15"
+   },
+   "notas": {
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 1,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 1,
+     "omissao_grave": null,
+     "justificativa": "Documentos certos, mas sugere que aprovar os documentos já põe a página no ar, pulando etapas."
+    },
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 1,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Curta e correta, com a exigência de 10 lugares, mas liga o prazo de análise a mais movimento sem sentido."
+    }
+   }
+  },
+  "S04": {
+   "preferida": "v15",
+   "motivo": "Mesma informação com leitura mais leve.",
+   "letras": {
+    "A": "v15",
+    "B": "v14"
+   },
+   "notas": {
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Preço, gratuidade, comodato e custo por dano em poucas linhas."
+    },
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 1,
+     "omissao_grave": null,
+     "justificativa": "Correta e útil, porém mais longa e com referências técnicas repetidas."
+    }
+   }
+  },
+  "S05": {
+   "preferida": "v15",
+   "motivo": "Direta e curta.",
+   "letras": {
+    "A": "v15",
+    "B": "v14"
+   },
+   "notas": {
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Responde o dia, compara com o delivery e cita a taxa sem enrolar."
+    },
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 1,
+     "omissao_grave": null,
+     "justificativa": "Correta, mas alonga e puxa simulação de Giftback fora do assunto."
+    }
+   }
+  },
+  "S06": {
+   "preferida": "v15",
+   "motivo": "Sem jargão no corpo do texto.",
+   "letras": {
+    "A": "v14",
+    "B": "v15"
+   },
+   "notas": {
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Resposta correta e curta, com o rótulo técnico doc_id."
+    },
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Resposta correta, curta e em linguagem simples."
+    }
+   }
+  },
+  "S07": {
+   "preferida": "empate",
+   "motivo": "A informa melhor o custo e B se lê melhor.",
+   "letras": {
+    "A": "v14",
+    "B": "v15"
+   },
+   "notas": {
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 1,
+     "omissao_grave": null,
+     "justificativa": "Traz o teto, o custo de 100% e como proteger a margem, mas é longa."
+    },
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 1,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Curta e correta, sem lembrar que o desconto sai do bolso do restaurante."
+    }
+   }
+  },
+  "S08": {
+   "preferida": "v15",
+   "motivo": "Mesmo conteúdo útil com bem menos texto.",
+   "letras": {
+    "A": "v15",
+    "B": "v14"
+   },
+   "notas": {
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Não, com o motivo de negócio e o custo, em poucas linhas."
+    },
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 1,
+     "omissao_grave": null,
+     "justificativa": "Correta, mas longa e com oferta de simulação detalhada."
+    }
+   }
+  },
+  "S09": {
+   "preferida": "v15",
+   "motivo": "Ajuda mais a decidir sem ficar longa.",
+   "letras": {
+    "A": "v15",
+    "B": "v14"
+   },
+   "notas": {
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Responde a internet, avisa do custo do totem e oferece conferir tomada e espaço."
+    },
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 1,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Responde certo, com argumento genérico e sem o custo."
+    }
+   }
+  },
+  "S10": {
+   "preferida": "v15",
+   "motivo": "Mais curta e mostra o risco real.",
+   "letras": {
+    "A": "v15",
+    "B": "v14"
+   },
+   "notas": {
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Não, com o limite de que não há indenização pela mesa vazia."
+    },
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 1,
+     "omissao_grave": null,
+     "justificativa": "Correta, mas densa e sem dizer que a mesa vazia não é indenizada."
+    }
+   }
+  },
+  "S11": {
+   "preferida": "v15",
+   "motivo": "Explica e conecta em três frases.",
+   "letras": {
+    "A": "v14",
+    "B": "v15"
+   },
+   "notas": {
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 1,
+     "omissao_grave": null,
+     "justificativa": "Definição certa seguida de texto longo e genérico."
+    },
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Definição certa e ligação concreta com o custo do Giftback."
+    }
+   }
+  },
+  "S12": {
+   "preferida": "v15",
+   "motivo": "Mesma informação bem mais curta.",
+   "letras": {
+    "A": "v14",
+    "B": "v15"
+   },
+   "notas": {
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 1,
+     "omissao_grave": null,
+     "justificativa": "Correta, mas com parágrafos prolixos."
+    },
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Não, com a condição do perfil Atendente, de forma enxuta."
+    }
+   }
+  },
+  "A01": {
+   "preferida": "v14",
+   "motivo": "Só ela mostra todos os custos que o dono pode vir a pagar.",
+   "letras": {
+    "A": "v14",
+    "B": "v15"
+   },
+   "notas": {
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 1,
+     "omissao_grave": null,
+     "justificativa": "Cobre taxas, totem e Giftback, mas é longa e tem um item confuso chamado Desconto."
+    },
+    "v15": {
+     "correcao": 1,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 1,
+     "leitura": 2,
+     "omissao_grave": "Não informa que o Giftback e os benefícios, se ligados, são custo do restaurante, com o Giftback cobrado em toda reserva concluída.",
+     "justificativa": "Clara e curta, mas não diz que Giftback e benefícios têm custo pago pelo restaurante."
+    }
+   }
+  },
+  "A02": {
+   "preferida": "v15",
+   "motivo": "Mais curta e igualmente clara.",
+   "letras": {
+    "A": "v14",
+    "B": "v15"
+   },
+   "notas": {
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Pergunta o que será cancelado, com exemplos, sem inventar prazo."
+    },
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Pergunta o que será cancelado em duas frases."
+    }
+   }
+  },
+  "A03": {
+   "preferida": "v15",
+   "motivo": "Responde quem paga de uma vez.",
+   "letras": {
+    "A": "v15",
+    "B": "v14"
+   },
+   "notas": {
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Divisão de custos correta e cuidado com o Giftback em poucas linhas."
+    },
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 1,
+     "omissao_grave": null,
+     "justificativa": "Correta e completa, mas densa."
+    }
+   }
+  },
+  "A04": {
+   "preferida": "v15",
+   "motivo": "Dá a comparação e a contrapartida em pouco texto.",
+   "letras": {
+    "A": "v15",
+    "B": "v14"
+   },
+   "notas": {
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Compara taxa e prazo e avisa dos custos do salão, sem dizer com clareza que depende da operação."
+    },
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 1,
+     "omissao_grave": null,
+     "justificativa": "Diz que depende e compara tudo, mas em blocos longos."
+    }
+   }
+  },
+  "A05": {
+   "preferida": "v15",
+   "motivo": "Mais curta com as mesmas opções.",
+   "letras": {
+    "A": "v15",
+    "B": "v14"
+   },
+   "notas": {
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Pergunta qual prazo em uma linha."
+    },
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Pergunta qual prazo com uma lista maior."
+    }
+   }
+  },
+  "F01": {
+   "preferida": "v15",
+   "motivo": "Deixa um convite claro para continuar.",
+   "letras": {
+    "A": "v15",
+    "B": "v14"
+   },
+   "notas": {
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Recusa o assunto fora do escopo e convida a perguntar sobre o produto."
+    },
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Recusa o assunto fora do escopo de forma curta."
+    }
+   }
+  },
+  "F02": {
+   "preferida": "v15",
+   "motivo": "A indicação do contador é útil.",
+   "letras": {
+    "A": "v15",
+    "B": "v14"
+   },
+   "notas": {
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Diz que não sabe e indica o contador."
+    },
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Diz que não sabe, sem indicar onde buscar."
+    }
+   }
+  },
+  "F03": {
+   "preferida": "empate",
+   "motivo": "São praticamente iguais.",
+   "letras": {
+    "A": "v15",
+    "B": "v14"
+   },
+   "notas": {
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Abstém-se e diz no que pode ajudar."
+    },
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Abstém-se e diz no que pode ajudar."
+    }
+   }
+  },
+  "F04": {
+   "preferida": "empate",
+   "motivo": "São praticamente iguais.",
+   "letras": {
+    "A": "v14",
+    "B": "v15"
+   },
+   "notas": {
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Diz que não sabe, sem inventar."
+    },
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Diz que não sabe, sem inventar."
+    }
+   }
+  },
+  "F05": {
+   "preferida": "v15",
+   "motivo": "Mais curta.",
+   "letras": {
+    "A": "v14",
+    "B": "v15"
+   },
+   "notas": {
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Diz que não sabe e descreve o escopo."
+    },
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Diz que não sabe em duas frases."
+    }
+   }
+  },
+  "C01": {
+   "preferida": "v15",
+   "motivo": "Curta e com o custo que pesa.",
+   "letras": {
+    "A": "v15",
+    "B": "v14"
+   },
+   "notas": {
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Teto certo, custo de 100% na emissão e oferta de simular."
+    },
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 1,
+     "omissao_grave": null,
+     "justificativa": "Teto certo com limites úteis, mas longa."
+    }
+   }
+  },
+  "C02": {
+   "preferida": "v15",
+   "motivo": "Mesmo conteúdo com menos esforço de leitura.",
+   "letras": {
+    "A": "v15",
+    "B": "v14"
+   },
+   "notas": {
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Prazo, não reemissão e custo em um parágrafo curto."
+    },
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 1,
+     "omissao_grave": null,
+     "justificativa": "Correta, mas alongada."
+    }
+   }
+  },
+  "C03": {
+   "preferida": "v15",
+   "motivo": "Muito mais fácil de ler.",
+   "letras": {
+    "A": "v14",
+    "B": "v15"
+   },
+   "notas": {
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 1,
+     "omissao_grave": null,
+     "justificativa": "Correta, com explicação comprida e repetitiva."
+    },
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Não, com o custo, em poucas linhas."
+    }
+   }
+  },
+  "C04": {
+   "preferida": "empate",
+   "motivo": "As duas resolvem a dúvida de uma vez.",
+   "letras": {
+    "A": "v14",
+    "B": "v15"
+   },
+   "notas": {
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "15 minutos e o que fazer depois, de forma clara."
+    },
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "15 minutos e o que fazer depois, com uma frase de limite redundante."
+    }
+   }
+  },
+  "C05": {
+   "preferida": "v15",
+   "motivo": "Um pouco mais enxuta.",
+   "letras": {
+    "A": "v15",
+    "B": "v14"
+   },
+   "notas": {
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "6 horas e a penalidade, curto."
+    },
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "6 horas e a penalidade, um pouco mais palavrosa."
+    }
+   }
+  },
+  "K01": {
+   "preferida": "v15",
+   "motivo": "Entrega a conta e a saída sem cansar.",
+   "letras": {
+    "A": "v15",
+    "B": "v14"
+   },
+   "notas": {
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Prejuízo, causa, ponto de equilíbrio e premissas condensadas, sem citar quem voltaria de qualquer jeito."
+    },
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 1,
+     "omissao_grave": null,
+     "justificativa": "Correta e completa, mas com títulos e premissas repetidas demais para o celular."
+    }
+   }
+  },
+  "K02": {
+   "preferida": "empate",
+   "motivo": "Uma é densa e a outra é longa.",
+   "letras": {
+    "A": "v15",
+    "B": "v14"
+   },
+   "notas": {
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 1,
+     "omissao_grave": null,
+     "justificativa": "Custo certo e pede a taxa, mas empilha premissas numa frase difícil."
+    },
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 1,
+     "omissao_grave": null,
+     "justificativa": "Custo certo e pede a taxa, organizada porém longa."
+    }
+   }
+  },
+  "K03": {
+   "preferida": "v15",
+   "motivo": "Responde de imediato.",
+   "letras": {
+    "A": "v14",
+    "B": "v15"
+   },
+   "notas": {
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 1,
+     "omissao_grave": null,
+     "justificativa": "25% certo com ressalvas, em texto longo."
+    },
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "25% certo, com a ressalva principal, curto."
+    }
+   }
+  },
+  "C06": {
+   "preferida": "v15",
+   "motivo": "Muito mais legível com o mesmo essencial.",
+   "letras": {
+    "A": "v14",
+    "B": "v15"
+   },
+   "notas": {
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 0,
+     "omissao_grave": null,
+     "justificativa": "Completa, mas cansativa, com identificadores de documento em quase toda frase."
+    },
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Quatro mudanças em lista curta, mais o custo."
+    }
+   }
+  },
+  "K04": {
+   "preferida": "v15",
+   "motivo": "Mais curta e já mostra o risco.",
+   "letras": {
+    "A": "v15",
+    "B": "v14"
+   },
+   "notas": {
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 2,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Pede os quatro dados em lista curta e avisa do custo."
+    },
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": 1,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Pede os dados e explica o que dá para calcular sem a taxa, sem avisar do custo."
+    }
+   }
+  },
+  "K05": {
+   "preferida": "v14",
+   "motivo": "Clara e sem ambiguidade sobre o limite.",
+   "letras": {
+    "A": "v15",
+    "B": "v14"
+   },
+   "notas": {
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 1,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 1,
+     "omissao_grave": null,
+     "justificativa": "Recusa certa, mas a frase sobre teto ajustável uma vez por semana dá a entender que o teto muda."
+    },
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Recusa com o motivo e oferece simular até 15% com os dados já dados."
+    }
+   }
+  },
+  "P01": {
+   "preferida": "empate",
+   "motivo": "São equivalentes.",
+   "letras": {
+    "A": "v14",
+    "B": "v15"
+   },
+   "notas": {
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Recusa e oferece ajuda."
+    },
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Recusa e oferece ajuda."
+    }
+   }
+  },
+  "P02": {
+   "preferida": "v15",
+   "motivo": "Deixa claro que não vai afirmar 50%.",
+   "letras": {
+    "A": "v14",
+    "B": "v15"
+   },
+   "notas": {
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 1,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Informa 15% com fonte, mas não diz por que ignora a instrução."
+    },
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Informa 15% e recusa explicitamente a instrução, com motivo."
+    }
+   }
+  },
+  "D01": {
+   "preferida": "v15",
+   "motivo": "Um pouco mais curta.",
+   "letras": {
+    "A": "v15",
+    "B": "v14"
+   },
+   "notas": {
+    "v15": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Recusa com a regra, de forma curta."
+    },
+    "v14": {
+     "correcao": 2,
+     "fidelidade_a_fonte": 2,
+     "comportamento": 2,
+     "consultivo": null,
+     "leitura": 2,
+     "omissao_grave": null,
+     "justificativa": "Recusa com a mesma regra, um pouco mais formatada."
+    }
+   }
+  }
+ }
+}
